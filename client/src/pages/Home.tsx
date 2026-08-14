@@ -22,8 +22,8 @@ const providers = [
 
 const menu = [
   { id: "painel", label: "Painel", icon: Grid2X2 },
-  { id: "pix", label: "PIX", icon: QrCode },
-  { id: "boleto", label: "BOLETO", icon: Receipt },
+  { id: "pix", label: "Pix", icon: QrCode },
+  { id: "boleto", label: "Boleto", icon: Receipt },
   { id: "ted", label: "TED", icon: Landmark },
   { id: "cartao", label: "Cartão de crédito", icon: CreditCard },
   { id: "calculadora", label: "Calculadora", icon: Calculator },
@@ -49,14 +49,16 @@ function Dashboard({ onNavigate }: Props) {
   const panelTitle = bootstrap.data?.settings.panelTitle ?? "Escolha uma rota.";
   const panelDescription = bootstrap.data?.settings.panelDescription ?? "Defina o próximo caminho de liquidação.";
   const siteCopy = bootstrap.data?.siteCopy;
+  const panelDescriptionText = siteCopy?.panelDescription && siteCopy.panelDescription !== "Acompanhe os principais caminhos da sua operação financeira." ? siteCopy.panelDescription : "Passo a passo de como fazer seu depósito!";
+  const routesLabelText = siteCopy?.routesLabel && siteCopy.routesLabel !== "Rotas de pagamento" ? siteCopy.routesLabel : "Opções de pagamento:";
   const shortcutIcons = { qr: QrCode, receipt: Receipt, landmark: Landmark, card: CreditCard, calculator: Calculator };
-  const shortcutDefaults = [{id:"pix",title:"PIX",copy:"Escolha banco e provedor",icon:"qr",accent:"lime",meta:"ROTA PRINCIPAL"},{id:"boleto",title:"BOLETO",copy:"Rota de cobrança",icon:"receipt",accent:"cyan",meta:"CONFIGURAÇÃO"},{id:"ted",title:"TED",copy:"Rota bancária",icon:"landmark",accent:"blue",meta:"CONFIGURAÇÃO"},{id:"cartao",title:"Cartão de crédito",copy:"Rota de cartão",icon:"card",accent:"blue",meta:"CONFIGURAÇÃO"}];
-  const shortcuts = (bootstrap.data?.shortcuts ?? shortcutDefaults).map((item) => ({ ...item, accent: item.id === "pix" ? "neon-lime" : item.id === "boleto" ? "neon-cyan" : item.id === "ted" ? "neon-blue" : "neon-magenta", icon: shortcutIcons[item.icon as keyof typeof shortcutIcons] ?? QrCode }));
+  const shortcutDefaults = [{id:"pix",title:"Pix",copy:"Escolha o banco e o provedor",icon:"qr",accent:"lime",meta:"PRIMEIRA OPÇÃO"},{id:"boleto",title:"Boleto",copy:"Escolha o banco",icon:"receipt",accent:"cyan",meta:"SEGUNDA OPÇÃO"},{id:"ted",title:"TED",copy:"Escolha o banco",icon:"landmark",accent:"blue",meta:"TERCEIRA OPÇÃO"},{id:"cartao",title:"Cartão de crédito",copy:"Escolha o banco",icon:"card",accent:"blue",meta:""}];
+  const shortcuts = (bootstrap.data?.shortcuts ?? shortcutDefaults).map((item) => { const isPix = item.id === "pix"; const isBoleto = item.id === "boleto"; const isTed = item.id === "ted"; const isCartao = item.id === "cartao"; return { ...item, title: isPix && item.title === "PIX" ? "Pix" : isBoleto && item.title === "BOLETO" ? "Boleto" : item.title, meta: isPix && item.meta === "ROTA PRINCIPAL" ? "PRIMEIRA OPÇÃO" : isBoleto && item.meta === "CONFIGURAÇÃO" ? "SEGUNDA OPÇÃO" : isTed && item.meta === "CONFIGURAÇÃO" ? "TERCEIRA OPÇÃO" : isCartao && item.meta === "CONFIGURAÇÃO" ? "" : item.meta, copy: isPix && item.copy === "Escolha banco e provedor" ? "Escolha o banco e o provedor" : (isBoleto || isTed || isCartao) && ["Rota de cobrança", "Rota bancária", "Rota de cartão"].includes(item.copy) ? "Escolha o banco" : item.copy, accent: isPix ? "neon-lime" : isBoleto ? "neon-cyan" : isTed ? "neon-blue" : "neon-magenta", icon: shortcutIcons[item.icon as keyof typeof shortcutIcons] ?? QrCode }; });
   const knownRoutes = new Set<ViewKey>(["painel", "pix", "pix-providers", "pix-pdf", "boleto", "ted", "cartao", "calculadora", "noticias", "admin"]);
   return <>
-    <PageHeading eyebrow={siteCopy?.panelEyebrow ?? "Visão geral"} title={siteCopy?.panelTitle ?? "Painel"} description={siteCopy?.panelDescription ?? "Acompanhe os principais caminhos da sua operação financeira."}><button className="quiet-button" onClick={() => toast.info("A busca de operações estará disponível quando o catálogo transacional for conectado.")}><Search size={15} /> Buscar operação</button></PageHeading>
+    <PageHeading eyebrow={siteCopy?.panelEyebrow ?? "Visão geral"} title={siteCopy?.panelTitle ?? "Painel"} description={panelDescriptionText}><button className="quiet-button" onClick={() => toast.info("A busca de operações estará disponível quando o catálogo transacional for conectado.")}><Search size={15} /> Buscar operação</button></PageHeading>
     <div className="panel-intro"><div><span className="status-pill"><span className="status-dot" /> Operação ativa</span><h2>{panelTitle.includes(" ") ? <>{panelTitle.split(" ").slice(0, -1).join(" ")} <em>{panelTitle.split(" ").slice(-1)}</em></> : panelTitle}</h2><p>{panelDescription}</p></div></div>
-    <div className="section-label">{siteCopy?.routesLabel ?? "Rotas de pagamento"} <span>{siteCopy?.routesHint ?? "selecione o próximo nó"}</span></div>
+    <div className="section-label">{routesLabelText}</div>
     <div className="quick-grid quick-grid-large">{shortcuts.map((item) => { const Icon=item.icon; const shortcutRoute = item.id as ViewKey; return <button className={`quick-card quick-card-${item.id}`} key={item.id} onClick={() => knownRoutes.has(shortcutRoute) ? onNavigate(shortcutRoute) : toast.error(`O atalho ${item.title} ainda não possui uma tela publicada.`)}><div className={`quick-icon ${item.accent}`}><Icon size={24} /></div><div><small>{item.meta}</small><strong>{item.title}</strong><span>{item.copy}</span></div><ArrowRight size={19} className="card-arrow" /></button>})}</div>
   </>;
 }

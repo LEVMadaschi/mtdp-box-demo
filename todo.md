@@ -365,3 +365,9 @@
 - [x] Confirmar a intenção da remoção dos contadores no Painel.
 - [x] Remover resíduos de markup vazio se necessário.
 - [x] Validar layout, testes e publicar novo checkpoint.
+
+## Verificação das edições textuais do Painel
+
+- [x] Conferir os textos aplicados no título, descrição e atalhos do Painel.
+- [x] Corrigir manualmente o rótulo da seção para “Opções de pagamento:”.
+- [x] Validar layout, testes e publicar novo checkpoint.
