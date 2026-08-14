@@ -1,42 +1,39 @@
-import { Toaster } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
-import ErrorBoundary from "./components/ErrorBoundary";
-import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
+// Design: Ledger Azul Profundo — estrutura persistente, navegação operacional e acentos funcionais.
+import { useState } from "react";
+import { Bell, ChevronDown, Menu, Moon, Search, Sun } from "lucide-react";
+import Home, { Sidebar } from "./pages/Home";
 
+export type ViewKey = "painel" | "pix" | "pix-providers" | "pix-pdf" | "boleto" | "ted" | "cartao" | "calculadora" | "noticias" | "admin";
 
-function Router() {
+export default function App() {
+  const [view, setView] = useState<ViewKey>("painel");
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
+
   return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
+    <div className={darkMode ? "app-shell dark-shell" : "app-shell light-shell"}>
+      <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
+        <div className="brand-lockup">
+          <img src="/manus-storage/Logo01_8e972b76.jpg" alt="MTDP BOX" className="brand-logo" />
+          <div className="brand-wordmark">MTDP <span>BOX</span></div>
+        </div>
+        <button className="collapse-menu" onClick={() => setMobileOpen(false)} aria-label="Recolher menu">
+          <span>‹</span> Recolher menu
+        </button>
+        <Sidebar active={view} onNavigate={(next: ViewKey) => { setView(next); setMobileOpen(false); }} />
+        <div className="sidebar-footer">
+          <div className="learning-card"><span className="rocket">✦</span><div><strong>Operação simples.</strong><p>Escolha o caminho certo para cada pagamento.</p></div></div>
+          <div className="profile-row"><div className="avatar">EV</div><div><strong>Eduardo Vulca...</strong><span>Administrador</span></div><button aria-label="Mais opções">•••</button></div>
+        </div>
+      </aside>
+      <div className="main-shell">
+        <header className="topbar">
+          <button className="mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Abrir menu"><Menu size={20} /></button>
+          <div className="email">eduardo.vulcanis@<span>n</span>rpmarketing.com</div>
+          <div className="top-actions"><span className="locale">PT&nbsp; Português <ChevronDown size={13} /></span><button onClick={() => setDarkMode((value) => !value)} aria-label="Alternar tema">{darkMode ? <Moon size={18} /> : <Sun size={18} />}</button><button className="bell" aria-label="Notificações"><Bell size={17} /></button><div className="mini-avatar">EV</div></div>
+        </header>
+        <main className="content"><Home view={view} onNavigate={setView} /></main>
+      </div>
+    </div>
   );
 }
-
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
-function App() {
-  return (
-    <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </ThemeProvider>
-    </ErrorBoundary>
-  );
-}
-
-export default App;
