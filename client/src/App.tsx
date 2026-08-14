@@ -1,15 +1,17 @@
 // Design: Ledger Azul Profundo — estrutura persistente, navegação operacional e acentos funcionais.
 import { useState } from "react";
+import { useAuth } from "./_core/hooks/useAuth";
 import { Bell, ChevronDown, Menu, Moon, Search, Sun } from "lucide-react";
 import Home, { Sidebar } from "./pages/Home";
 
 export type ViewKey = "painel" | "pix" | "pix-providers" | "pix-pdf" | "boleto" | "ted" | "cartao" | "calculadora" | "noticias" | "admin";
-
 export default function App() {
   const [view, setView] = useState<ViewKey>("painel");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
+  const { user } = useAuth();
 
+  // make sure to consider if you need authentication for certain routes
   return (
     <div className={darkMode ? "app-shell dark-shell" : "app-shell light-shell"}>
       <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
@@ -23,14 +25,14 @@ export default function App() {
         <Sidebar active={view} onNavigate={(next: ViewKey) => { setView(next); setMobileOpen(false); }} />
         <div className="sidebar-footer">
           <div className="learning-card"><span className="rocket">✦</span><div><strong>Operação simples.</strong><p>Escolha o caminho certo para cada pagamento.</p></div></div>
-          <div className="profile-row"><div className="avatar">EV</div><div><strong>Eduardo Vulca...</strong><span>Administrador</span></div><button aria-label="Mais opções">•••</button></div>
+          <div className="profile-row"><div className="avatar">{(user?.name ?? "MT").slice(0, 2).toUpperCase()}</div><div><strong>{user?.name ?? "Visitante"}</strong><span>{user?.role === "admin" ? "Administrador" : "Acesso público"}</span></div><button aria-label="Mais opções">•••</button></div>
         </div>
       </aside>
       <div className="main-shell">
         <header className="topbar">
           <button className="mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Abrir menu"><Menu size={20} /></button>
-          <div className="email">eduardo.vulcanis@<span>n</span>rpmarketing.com</div>
-          <div className="top-actions"><span className="locale">PT&nbsp; Português <ChevronDown size={13} /></span><button onClick={() => setDarkMode((value) => !value)} aria-label="Alternar tema">{darkMode ? <Moon size={18} /> : <Sun size={18} />}</button><button className="bell" aria-label="Notificações"><Bell size={17} /></button><div className="mini-avatar">EV</div></div>
+          <div className="email">{user?.email ?? "Acesso público MTDP BOX"}</div>
+          <div className="top-actions"><span className="locale">PT&nbsp; Português <ChevronDown size={13} /></span><button onClick={() => setDarkMode((value) => !value)} aria-label="Alternar tema">{darkMode ? <Moon size={18} /> : <Sun size={18} />}</button><button className="bell" aria-label="Notificações"><Bell size={17} /></button><div className="mini-avatar">{(user?.name ?? "MT").slice(0, 2).toUpperCase()}</div></div>
         </header>
         <main className="content"><Home view={view} onNavigate={setView} /></main>
       </div>
