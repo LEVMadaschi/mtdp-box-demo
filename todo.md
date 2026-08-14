@@ -292,3 +292,9 @@
 - [x] Remover a necessidade de escolher a área em um seletor interno para editar cada módulo.
 - [x] Preservar bancos, provedores, imagens, limites, PDFs e salvamento independente por aba.
 - [x] Validar a navegação das abas em desktop/mobile e publicar a reorganização.
+
+## Refinamento visual de neon e logos
+
+- [x] Revisar consistência das cores neon do painel inicial.
+- [x] Refinar enquadramento e tamanho uniforme das logos nos cards das quatro rotas.
+- [x] Validar desktop/mobile e publicar o refinamento visual.
