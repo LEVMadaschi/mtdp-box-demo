@@ -1,0 +1,19 @@
+# Auditoria inicial da calculadora.xlsx
+
+A planilha contém uma única aba chamada `CALCULADORA`, com 39 linhas e 23 colunas no intervalo principal reportado, embora o workbook contenha células até a coluna 87. Não há linhas ocultas, mas as colunas `M:W` estão ocultas. Essas colunas concentram os parâmetros e cálculos internos.
+
+As entradas visíveis identificadas incluem limites de transação em `B2=10000` e `D2=9000`, o cabeçalho `F2=PROVEDOR`, a moeda/taxa `G2=DÓLAR`, faixas de valores em `H2:K2` com `100`, `200`, `500` e `1000`, além de provedores e fórmulas nas colunas ocultas. Os provedores encontrados são `CC`, `PayRetailers`, `SafetyPay`, `PagSmile`, `ZMG`, `PayPros`, `Luxtak` e `Nuvei`.
+
+A estrutura interna usa as colunas ocultas `M:T`: `M` contém o nome do provedor; `P` contém a taxa/base de conversão; `N` calcula o valor equivalente para o limite de 10.000 (`=N$4*P5` etc.); `O` calcula o equivalente para 9.000 (`=O$4/P5`); e `Q:T` calculam os valores para as faixas `100`, `200`, `500` e `1000` (`=P5*Q$4` etc.). Há referências de fórmulas visíveis que replicam os resultados dessas linhas para cartões/blocos da planilha.
+
+As fórmulas `P` usam multiplicadores editáveis ou derivados. Exemplos: `PayRetailers = _FV(U2,"Precio")*103%`, `PagSmile = _FV(U2,"Precio")*108.5%`, `Luxtak = _FV(U2,"Precio")*105%`, `Nuvei = _FV(U2,"Precio")*102.9%`, `CC = (_FV(U4,"Precio")*106.38%)*(100*_FV(U3,"Precio"))/100`, `SafetyPay = 5.7194`, `PayPros = Q10/100`, e `ZMG = P6`. A função `_FV` é personalizada/externa e aparece em `P`, `V` e `W`; por isso, a implementação web deve explicitar os parâmetros que a planilha usa, em vez de depender dessa função proprietária.
+
+Os valores calculados carregados pelo `openpyxl` contêm vários `#VALUE!` em células de apoio (`U2`, `U3`, `U4`, `U5`, `C4`, `F4` etc.), enquanto as células ocultas `V2=5.2173`, `W2=5.1884`, `V3=0.8644`, `V4=6.0349` e `V5=1.1567` preservam números de referência. Isso indica que parte da planilha depende de função personalizada ou de atualização externa e precisa ser confirmada/modelada como regra editável no Admin.
+
+Próxima etapa: extrair as fórmulas completas e os valores/labels visíveis das linhas 1–39, mapear as referências `U/V/W` e definir uma configuração persistente com taxas-base, multiplicadores por provedor, limites e faixas de valor.
+
+## Revisão visual
+
+A tela pública `/calculadora` foi revisada em desktop e mobile. No desktop, a tabela reproduz as colunas de provedor, taxa, base em dólar, base em reais e faixas de 100, 200, 500 e 1000. No mobile, os cartões de base quebram em uma coluna e a tabela permanece em uma área horizontalmente navegável, preservando os cabeçalhos e os resultados.
+
+O Admin foi revisado em desktop e mobile: a nova aba `Calculadora` aparece junto de Conteúdo, PIX, BOLETO, TED, Cartão e Menu; os controles da navegação quebram em duas linhas no mobile sem sobreposição.

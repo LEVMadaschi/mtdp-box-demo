@@ -1,0 +1,28 @@
+import { describe, expect, it } from "vitest";
+import { calculateAll, calculateProvider, defaultCalculatorConfig, normalizeCalculatorConfig, resolveProviderRate } from "./calculator";
+
+describe("calculator rules", () => {
+  it("reproduces the main spreadsheet provider rates", () => {
+    const config = normalizeCalculatorConfig(defaultCalculatorConfig);
+    const payRetailers = config.providers.find((provider) => provider.id === "payretailers")!;
+    const safetyPay = config.providers.find((provider) => provider.id === "safetypay")!;
+    const zmg = config.providers.find((provider) => provider.id === "zmg")!;
+    expect(resolveProviderRate(config, payRetailers)).toBeCloseTo(5.373819, 6);
+    expect(resolveProviderRate(config, safetyPay)).toBeCloseTo(5.7194, 6);
+    expect(resolveProviderRate(config, zmg)).toBeCloseTo(5.373819, 6);
+  });
+
+  it("calculates base and reference amount columns", () => {
+    const config = normalizeCalculatorConfig(defaultCalculatorConfig);
+    const result = calculateProvider(config, config.providers.find((provider) => provider.id === "payretailers")!);
+    expect(result.baseUsdValue).toBeCloseTo(53738.19, 2);
+    expect(result.baseBrlValue).toBeCloseTo(1674.79, 2);
+    expect(result.amounts.map((item) => item.value)).toEqual([537.38, 1074.76, 2686.91, 5373.82]);
+  });
+
+  it("normalizes editable values and excludes inactive providers", () => {
+    const config = normalizeCalculatorConfig({ amounts: [100, -1, 200], providers: [{ id: "x", name: "Teste", rateMode: "fixed", rate: 2, active: false }] });
+    expect(config.amounts).toEqual([100, 200]);
+    expect(calculateAll(config)).toHaveLength(0);
+  });
+});

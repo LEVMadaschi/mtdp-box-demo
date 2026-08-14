@@ -333,3 +333,12 @@
 - [x] Inspecionar o botão e os estilos de recolhimento/expansão da barra lateral.
 - [x] Garantir um controle visível e acessível para expandir o menu novamente.
 - [x] Validar desktop/mobile, tipos, testes e publicação.
+
+## Calculadora baseada em planilha
+
+- [x] Analisar calculadora.xlsx, incluindo fórmulas, abas e células ocultas.
+- [x] Modelar entradas, resultados e regras editáveis da calculadora.
+- [x] Persistir as regras e criar uma aba Calculadora no Admin sem edição de código.
+- [x] Implementar a calculadora pública equivalente à planilha.
+- [x] Adicionar testes de fórmulas, persistência e validação de entradas.
+- [x] Validar desktop/mobile e publicar a calculadora.
