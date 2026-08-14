@@ -221,3 +221,24 @@
 - [x] Permitir adicionar/remover opções e editar nome, imagem, limites, prioridade, rota e textos no Admin.
 - [x] Adicionar testes de persistência, autorização, rotas e documentos das três áreas.
 - [x] Revisar responsividade e concluir tipos, testes, build e publicação.
+
+## Correção estrutural: fluxo por banco e provedor nos módulos
+
+- [x] Modelar catálogos independentes de bancos por módulo: BOLETO, TED e Cartão.
+- [x] Modelar provedores independentes por banco em cada módulo, com limites, prioridade, imagem, rota e PDF.
+- [x] Implementar seleção pública Banco -> Provedor -> PDF em BOLETO, TED e Cartão.
+- [x] Criar rotas públicas individuais por módulo, banco e provedor.
+- [x] Expandir o Admin visual para selecionar módulo, banco e provedor e editar cada configuração sem JSON.
+- [x] Permitir adicionar/remover bancos e provedores nos três módulos, com persistência e associação de PDFs.
+- [x] Adicionar testes específicos e revisar responsividade dos fluxos completos antes da publicação.
+
+## Ajustes finais de navegação e QA
+
+- [x] Fazer as abas e atalhos BOLETO, TED e Cartão abrirem diretamente suas listas de bancos.
+- [x] Validar a navegação completa por clique: módulo -> banco -> provedor -> PDF.
+- [x] Revisar novamente em mobile bancos, provedores e PDF de BOLETO, TED e Cartão após a correção final.
+
+## Evidência final de fluxo
+
+- [ ] Executar por clique o fluxo BOLETO/TED/Cartão: módulo, banco, provedor e PDF.
+- [x] Capturar as telas intermediárias de provedores dos três módulos em mobile.
