@@ -78,7 +78,7 @@ export const appRouter = router({
       const catalogBanks = sortBankNames(readJsonSetting<string[]>(settingMap.catalogBanks, Object.keys(pixByBank)));
       return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: catalogBanks, providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), paymentModules: readPaymentModules(settingMap.paymentModules), pixByBank, pdfAssets: pdfAssets.filter((asset) => asset.mimeType === "application/pdf"), navigation: orderNavigation(navigation.length ? navigation : defaultNavigation) };
     }),
-    updateSetting: adminProcedure.input(z.object({ key: z.string().min(1).max(128), value: z.string().max(100000) })).mutation(async ({ input, ctx }) => {
+    updateSetting: adminProcedure.input(z.object({ key: z.string().min(1).max(128), value: z.string().max(500000) })).mutation(async ({ input, ctx }) => {
       await saveSetting(input.key, input.value, ctx.user.id);
       return { success: true } as const;
     }),

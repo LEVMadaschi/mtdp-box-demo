@@ -256,3 +256,18 @@
 - [x] Preparar e armazenar logos válidas para uso no projeto.
 - [x] Associar as logos aos bancos em PIX, BOLETO, TED e Cartão de crédito.
 - [x] Validar visualmente desktop/mobile, persistência e publicar a atualização.
+
+## Gestão e apresentação visual das logos
+
+- [x] Adicionar no Admin seleção de banco, prévia e upload/substituição de logo.
+- [x] Persistir a nova logo e refletir a alteração nas quatro áreas de pagamento.
+- [x] Padronizar o contêiner das imagens com tamanho uniforme e bordas arredondadas.
+- [x] Adicionar hover/animação suave nos cards e logos dos bancos.
+- [x] Validar Admin, persistência, desktop/mobile e publicar a atualização.
+
+- [x] Aumentar o limite de payload da configuração para suportar `paymentModules` com logos sem falhar nos testes administrativos.
+
+## Fechamento da melhoria de logos
+
+- [x] Fazer upload funcional de uma nova logo no Admin e confirmar a persistência após recarregar.
+- [x] Confirmar a logo atualizada nas quatro áreas e publicar um novo checkpoint.
