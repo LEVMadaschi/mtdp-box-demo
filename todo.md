@@ -117,6 +117,11 @@
 
 ## Validação autenticada e rota do PDF
 
-- [ ] Autenticar no Admin, trocar um PDF, salvar e validar no navegador público o arquivo associado ao provedor.
-- [ ] Cobrir em teste a resolução da rota pública do provedor e o `documentName` atualizado consumido pela tela PIX.
-- [ ] Revisar visual e funcionalmente o SimpleAdmin autenticado para Conteúdo, PIX e Menu.
+- [x] Autenticar no Admin, trocar um PDF, salvar e validar no navegador público o arquivo associado ao provedor.
+- [x] Cobrir em teste a resolução da rota pública do provedor e o `documentName` atualizado consumido pela tela PIX.
+- [x] Revisar visual e funcionalmente o SimpleAdmin autenticado para Conteúdo, PIX e Menu.
+
+## Fechamento da validação do Admin e do cliente
+
+- [x] Adicionar teste de integração/regressão para a resolução da rota pública e para `PdfScreen` usar o `pdf.documentName` atualizado.
+- [x] Validar no navegador autenticado as abas Conteúdo e Menu, incluindo salvamento após a simplificação.

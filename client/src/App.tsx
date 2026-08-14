@@ -4,6 +4,7 @@ import { useAuth } from "./_core/hooks/useAuth";
 import { trpc } from "./lib/trpc";
 import { Bell, ChevronDown, Menu, Moon, Search, Sun } from "lucide-react";
 import { toast } from "sonner";
+import { resolvePixProvider } from "@shared/pix-routing";
 import Home, { Sidebar } from "./pages/Home";
 
 export type ViewKey = "painel" | "pix" | "pix-providers" | "pix-pdf" | "boleto" | "ted" | "cartao" | "calculadora" | "noticias" | "admin";
@@ -18,8 +19,8 @@ export default function App() {
   const { user } = useAuth();
   const content = trpc.content.bootstrap.useQuery();
   const logoUrl = content.data?.settings["asset.logo"] || "/manus-storage/Logo01_8e972b76.jpg";
-  useEffect(() => { const match = window.location.pathname.match(/^\/pix\/([^/]+)\/([^/]+)$/); if (!match || !content.data) return; const bank = decodeURIComponent(match[1]); const route = decodeURIComponent(match[2]); const provider = (content.data.pixByBank?.[bank]?.providers as Array<{ id: string; route?: string }> | undefined)?.find((item) => item.route === route); if (provider) { setSelectedBank(bank); setSelectedProviderId(provider.id); setSelectedProviderRoute(route); setView("pix-pdf"); } }, [content.data]);
-  useEffect(() => { const onPopState = () => { const match = window.location.pathname.match(/^\/pix\/([^/]+)\/([^/]+)$/); if (!match || !content.data) { setView("painel"); return; } const bank = decodeURIComponent(match[1]); const route = decodeURIComponent(match[2]); const provider = (content.data.pixByBank?.[bank]?.providers as Array<{ id: string; route?: string }> | undefined)?.find((item) => item.route === route); if (provider) { setSelectedBank(bank); setSelectedProviderId(provider.id); setSelectedProviderRoute(route); setView("pix-pdf"); } }; window.addEventListener("popstate", onPopState); return () => window.removeEventListener("popstate", onPopState); }, [content.data]);
+  useEffect(() => { const match = window.location.pathname.match(/^\/pix\/([^/]+)\/([^/]+)$/); if (!match || !content.data) return; const bank = decodeURIComponent(match[1]); const route = decodeURIComponent(match[2]); const provider = resolvePixProvider(content.data.pixByBank, bank, route); if (provider) { setSelectedBank(bank); setSelectedProviderId(provider.id); setSelectedProviderRoute(route); setView("pix-pdf"); } }, [content.data]);
+  useEffect(() => { const onPopState = () => { const match = window.location.pathname.match(/^\/pix\/([^/]+)\/([^/]+)$/); if (!match || !content.data) { setView("painel"); return; } const bank = decodeURIComponent(match[1]); const route = decodeURIComponent(match[2]); const provider = resolvePixProvider(content.data.pixByBank, bank, route); if (provider) { setSelectedBank(bank); setSelectedProviderId(provider.id); setSelectedProviderRoute(route); setView("pix-pdf"); } }; window.addEventListener("popstate", onPopState); return () => window.removeEventListener("popstate", onPopState); }, [content.data]);
 
   // make sure to consider if you need authentication for certain routes
   return (
