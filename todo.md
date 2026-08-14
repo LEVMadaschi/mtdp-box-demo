@@ -248,3 +248,11 @@
 - [x] Confirmar clique real de banco e provedor nos três módulos.
 - [x] Registrar a sequência completa por clique até o PDF final.
 - [x] Corrigir ou confirmar o comportamento das URLs publicadas `/boleto`, `/ted`, `/cartao` e `/modulo/{banco}`.
+
+## Atualização de logos dos bancos
+
+- [x] Inventariar `LOGODEBANCOS.zip` e mapear os nomes dos arquivos aos bancos do catálogo.
+- [x] Identificar bancos sem logo e obter apenas fontes oficiais ou confiáveis quando necessário.
+- [x] Preparar e armazenar logos válidas para uso no projeto.
+- [x] Associar as logos aos bancos em PIX, BOLETO, TED e Cartão de crédito.
+- [x] Validar visualmente desktop/mobile, persistência e publicar a atualização.
