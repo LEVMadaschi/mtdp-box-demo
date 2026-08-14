@@ -157,3 +157,24 @@
 
 - [x] Adicionar teste de regressão para `deletePdfAsset` confirmar `documentName` limpo após releitura de `adminData`/`bootstrap`.
 - [x] Reabrir o Admin autenticado após a exclusão e confirmar visualmente que o PDF não reaparece.
+
+## Bug: bancos do Admin não refletem na aba PIX
+
+- [x] Identificar se a aba PIX usa `catalogBanks`, `pixByBank` ou estado local stale.
+- [x] Corrigir invalidação/atualização imediata após adicionar ou remover banco.
+- [x] Garantir persistência consistente e leitura correta após recarregar a página.
+- [x] Adicionar teste de regressão para adicionar/remover banco e atualizar o fluxo PIX.
+- [x] Validar tipos, testes, build e navegação pública antes do checkpoint.
+
+## Ordenação alfanumérica dos bancos
+
+- [x] Ordenar bancos do `0` ao `Z` no catálogo público da aba PIX.
+- [x] Ordenar bancos do `0` ao `Z` no seletor do Admin.
+- [x] Preservar a ordenação após adicionar/remover banco e recarregar o catálogo.
+- [x] Adicionar teste de regressão da ordenação e validar tipos, testes e build.
+
+## Ordem da navegação lateral
+
+- [x] Garantir que Painel seja o primeiro item e PIX o segundo.
+- [x] Preservar essa ordem no bootstrap, no Admin e após recarregar.
+- [x] Adicionar teste de regressão da ordem do menu e validar tipos, testes e build.

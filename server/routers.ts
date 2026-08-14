@@ -6,6 +6,7 @@ import { adminProcedure, publicProcedure, router } from "./_core/trpc";
 import { deleteMediaAssetById, getMediaAssetById, listMediaAssets, listNavigation, listSettings, saveMediaAsset, saveNavigation, saveSetting } from "./db";
 import { storagePut } from "./storage";
 import { clearCatalogPdfReference, clearPdfReferences } from "./pdf-references";
+import { sortBankNames } from "@shared/pix-routing";
 
 const defaultNavigation = [
   { itemKey: "painel", label: "Painel", icon: "grid", route: "painel", displayOrder: 0, visible: 1 },
@@ -26,6 +27,8 @@ const defaultShortcuts = [{ id: "pix", title: "PIX", copy: "Escolha banco e prov
 const defaultSiteCopy = { panelEyebrow: "Visão geral", panelTitle: "Painel", panelDescription: "Acompanhe os principais caminhos da sua operação financeira.", routesLabel: "Rotas de pagamento", routesHint: "selecione o próximo nó", pixHeading: "Escolha o banco", pixDescription: "Selecione o banco de origem para continuar com a operação PIX.", providersHeading: "Escolha o Provedor", providersDescription: "Compare as opções disponíveis e selecione o caminho de liquidação.", pdfHeading: "Informações da operação", pdfDescription: "Confira o documento antes de seguir com a integração." };
 const defaultPixByBank = Object.fromEntries(defaultBanks.map((bank) => [bank, { providers: defaultProviders, pdf: defaultPdfContent, pdfDetails: { ...defaultPdfDetails, bank } }]));
 const defaultSettings = { brandName: "MTDP BOX", panelTitle: "Escolha uma rota.", panelDescription: "Defina o próximo caminho de liquidação." };
+const navigationRank: Record<string, number> = { painel: 0, pix: 1, boleto: 2, ted: 3, cartao: 4, calculadora: 5, noticias: 6, admin: 7 };
+function orderNavigation(items: any[]) { return [...items].sort((a, b) => (navigationRank[a.route] ?? 99) - (navigationRank[b.route] ?? 99)); }
 function readJsonSetting<T>(value: string | undefined, fallback: T): T { if (!value) return fallback; try { return JSON.parse(value) as T; } catch { return fallback; } }
 const providerPdfSchema = z.object({ title: z.string().max(240).optional(), subtitle: z.string().max(2000).optional(), documentName: z.string().max(1000).optional(), provider: z.string().max(160).optional(), transaction: z.string().max(120).optional(), day: z.string().max(120).optional(), priority: z.string().max(80).optional(), calloutTitle: z.string().max(240).optional(), calloutText: z.string().max(1000).optional() }).optional();
 const providerSchema = z.object({ id: z.string().min(1).max(120), name: z.string().trim().min(1).max(160), transaction: z.string().max(120).default(""), day: z.string().max(120).default(""), featured: z.boolean().default(false), tag: z.string().max(80).default("ALTERNATIVA"), image: z.string().max(1000).default(""), route: z.string().max(160).optional(), pdf: providerPdfSchema }).passthrough();
@@ -49,14 +52,16 @@ export const appRouter = router({
       const settingMap = Object.fromEntries(settings.map((item) => [item.settingKey, item.settingValue]));
       const providers = normalizeProviders(readJsonSetting(settingMap.catalogProviders, defaultProviders));
       const pixByBank = normalizePixByBank(readJsonSetting(settingMap.pixByBank, defaultPixByBank));
-      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), pixByBank, pdfAssets: pdfAssets.filter((asset) => asset.mimeType === "application/pdf"), navigation: navigation.length ? navigation : defaultNavigation };
+      const catalogBanks = sortBankNames(readJsonSetting<string[]>(settingMap.catalogBanks, Object.keys(pixByBank)));
+      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: catalogBanks, providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), pixByBank, pdfAssets: pdfAssets.filter((asset) => asset.mimeType === "application/pdf"), navigation: orderNavigation(navigation.length ? navigation : defaultNavigation) };
     }),
     adminData: adminProcedure.query(async () => {
       const [settings, navigation, pdfAssets] = await Promise.all([listSettings(), listNavigation(), listMediaAssets()]);
       const settingMap = Object.fromEntries(settings.map((item) => [item.settingKey, item.settingValue]));
       const providers = normalizeProviders(readJsonSetting(settingMap.catalogProviders, defaultProviders));
       const pixByBank = normalizePixByBank(readJsonSetting(settingMap.pixByBank, defaultPixByBank));
-      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), pixByBank, pdfAssets: pdfAssets.filter((asset) => asset.mimeType === "application/pdf"), navigation: navigation.length ? navigation : defaultNavigation };
+      const catalogBanks = sortBankNames(readJsonSetting<string[]>(settingMap.catalogBanks, Object.keys(pixByBank)));
+      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: catalogBanks, providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), pixByBank, pdfAssets: pdfAssets.filter((asset) => asset.mimeType === "application/pdf"), navigation: orderNavigation(navigation.length ? navigation : defaultNavigation) };
     }),
     updateSetting: adminProcedure.input(z.object({ key: z.string().min(1).max(128), value: z.string().max(100000) })).mutation(async ({ input, ctx }) => {
       await saveSetting(input.key, input.value, ctx.user.id);
