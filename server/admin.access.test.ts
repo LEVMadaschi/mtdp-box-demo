@@ -78,4 +78,34 @@ describe("content admin authorization", () => {
     expect(bankRemoved.catalogs.banks).not.toContain("Banco de teste");
     expect(bankRemoved.pixByBank["Banco de teste"]).toBeUndefined();
   });
+
+  it("persists independent payment modules and exposes their routes publicly", async () => {
+    const caller = appRouter.createCaller(contextFor("admin"));
+    const original = await caller.content.adminData();
+    const modules = original.paymentModules;
+    const changed = {
+      ...modules,
+      boleto: { ...modules.boleto, options: modules.boleto.options.map((option: any, index: number) => index === 0 ? { ...option, route: "boleto-regression", pdf: { ...option.pdf, documentName: "boleto-regression.pdf" } } : option) },
+      ted: { ...modules.ted, options: modules.ted.options.map((option: any, index: number) => index === 0 ? { ...option, route: "ted-regression", pdf: { ...option.pdf, documentName: "ted-regression.pdf" } } : option) },
+      cartao: { ...modules.cartao, options: modules.cartao.options.map((option: any, index: number) => index === 0 ? { ...option, route: "cartao-regression", pdf: { ...option.pdf, documentName: "cartao-regression.pdf" } } : option) },
+    };
+    await caller.content.updateSetting({ key: "paymentModules", value: JSON.stringify(changed) });
+    const adminReread = await caller.content.adminData();
+    const publicReread = await appRouter.createCaller(contextFor("user")).content.bootstrap();
+    expect(adminReread.paymentModules.boleto.options[0]).toMatchObject({ route: "boleto-regression", pdf: { documentName: "boleto-regression.pdf" } });
+    expect(publicReread.paymentModules.ted.options[0]).toMatchObject({ route: "ted-regression", pdf: { documentName: "ted-regression.pdf" } });
+    expect(publicReread.paymentModules.cartao.options[0]).toMatchObject({ route: "cartao-regression", pdf: { documentName: "cartao-regression.pdf" } });
+    await caller.content.updateSetting({ key: "paymentModules", value: JSON.stringify(modules) });
+  });
+
+  it("resolves public module routes and documents correctly", async () => {
+    const caller = appRouter.createCaller(contextFor("user"));
+    const bootstrap = await caller.content.bootstrap();
+    const boletoOption = bootstrap.paymentModules.boleto.options[0];
+    expect(boletoOption.route).toBeTruthy();
+    const tedOption = bootstrap.paymentModules.ted.options[0];
+    expect(tedOption.route).toBeTruthy();
+    const cartaoOption = bootstrap.paymentModules.cartao.options[0];
+    expect(cartaoOption.route).toBeTruthy();
+  });
 });

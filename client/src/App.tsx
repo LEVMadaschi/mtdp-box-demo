@@ -31,6 +31,7 @@ export default function App() {
       const provider = resolvePixProvider(content.data.pixByBank, bank, route);
       if (provider) { setSelectedBank(bank); setSelectedProviderId(provider.id); setSelectedProviderRoute(route); setView("pix-pdf"); return; }
     }
+    if (path === "/boleto" || path === "/ted" || path === "/cartao") { setView(`${path.slice(1)}-options` as ViewKey); return; }
     const moduleMatch = path.match(/^\/(boleto|ted|cartao)\/([^/]+)$/);
     if (moduleMatch) {
       const module = moduleMatch[1] as "boleto" | "ted" | "cartao";
@@ -50,7 +51,8 @@ export default function App() {
         const provider = resolvePixProvider(content.data.pixByBank, bank, route);
         if (provider) { setSelectedBank(bank); setSelectedProviderId(provider.id); setSelectedProviderRoute(route); setView("pix-pdf"); return; }
       }
-      const moduleMatch = path.match(/^\/(boleto|ted|cartao)\/([^/]+)$/);
+      if (path === "/boleto" || path === "/ted" || path === "/cartao") { setView(`${path.slice(1)}-options` as ViewKey); return; }
+    const moduleMatch = path.match(/^\/(boleto|ted|cartao)\/([^/]+)$/);
       if (moduleMatch) {
         const module = moduleMatch[1] as "boleto" | "ted" | "cartao";
         const route = decodeURIComponent(moduleMatch[2]);
@@ -86,7 +88,7 @@ export default function App() {
           <div className="email">{user?.email ?? "Acesso público MTDP BOX"}</div>
           <div className="top-actions"><button className="locale" onClick={() => toast.info("Idioma atual: Português")}>PT&nbsp; Português <ChevronDown size={13} /></button><button onClick={() => setDarkMode((value) => !value)} aria-label="Alternar tema">{darkMode ? <Moon size={18} /> : <Sun size={18} />}</button><button className="bell" onClick={() => toast.info("Não há novas notificações.")} aria-label="Notificações"><Bell size={17} /></button><div className="mini-avatar">{(user?.name ?? "MT").slice(0, 2).toUpperCase()}</div></div>
         </header>
-        <main className="content"><Home view={view} selectedBank={selectedBank} selectedProviderId={selectedProviderId} selectedProviderRoute={selectedProviderRoute} selectedModuleOptionId={selectedModuleOptionId} selectedModuleRoute={selectedModuleRoute} onNavigate={(next, bank, providerId, providerRoute) => { setView(next); if (bank) setSelectedBank(bank); if (providerId) { setSelectedProviderId(providerId); setSelectedModuleOptionId(providerId); } if (providerRoute) { setSelectedProviderRoute(providerRoute); setSelectedModuleRoute(providerRoute); } if (next === "pix-pdf" && bank && providerRoute) window.history.pushState({}, "", `/pix/${encodeURIComponent(bank)}/${encodeURIComponent(providerRoute)}`); else if (next === "module-pdf" && bank && providerRoute) window.history.pushState({}, "", `/${encodeURIComponent(bank)}/${encodeURIComponent(providerRoute)}`); else if (!next.endsWith("pdf") && (window.location.pathname.startsWith("/pix/") || window.location.pathname.split("/").length > 2)) window.history.pushState({}, "", "/"); }} /></main>
+        <main className="content"><Home view={view} selectedBank={selectedBank} selectedProviderId={selectedProviderId} selectedProviderRoute={selectedProviderRoute} selectedModuleOptionId={selectedModuleOptionId} selectedModuleRoute={selectedModuleRoute} onNavigate={(next, bank, providerId, providerRoute) => { setView(next); if (bank) setSelectedBank(bank); if (providerId) { setSelectedProviderId(providerId); setSelectedModuleOptionId(providerId); } if (providerRoute) { setSelectedProviderRoute(providerRoute); setSelectedModuleRoute(providerRoute); } if (next === "pix-pdf" && bank && providerRoute) window.history.pushState({}, "", `/pix/${encodeURIComponent(bank)}/${encodeURIComponent(providerRoute)}`); else if (next === "module-pdf" && bank && providerRoute) window.history.pushState({}, "", `/${encodeURIComponent(bank)}/${encodeURIComponent(providerRoute)}`); else if (next === "boleto-options" || next === "ted-options" || next === "cartao-options") window.history.pushState({}, "", `/${next.replace("-options", "")}`); else if (!next.endsWith("pdf") && (window.location.pathname.startsWith("/pix/") || window.location.pathname.split("/").length > 2)) window.history.pushState({}, "", "/"); }} /></main>
       </div>
     </div>
   );

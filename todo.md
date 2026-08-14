@@ -213,11 +213,11 @@
 
 ## Expansão de rotas: BOLETO, TED e Cartão de crédito
 
-- [ ] Definir e persistir configurações independentes para BOLETO, TED e Cartão de crédito.
-- [ ] Criar fluxo público funcional para cada área com seleção de opções, limites, prioridade e documento.
-- [ ] Criar rotas próprias para as opções de BOLETO, TED e Cartão de crédito.
-- [ ] Permitir upload, troca e visualização de documentos específicos por opção.
-- [ ] Adicionar no Admin visual seleção da área, opção e campos editáveis sem JSON.
-- [ ] Permitir adicionar/remover opções e editar nome, imagem, limites, prioridade, rota e textos no Admin.
-- [ ] Adicionar testes de persistência, autorização, rotas e documentos das três áreas.
-- [ ] Revisar responsividade e concluir tipos, testes, build e publicação.
+- [x] Definir e persistir configurações independentes para BOLETO, TED e Cartão de crédito.
+- [x] Criar fluxo público funcional para cada área com seleção de opções, limites, prioridade e documento.
+- [x] Criar rotas próprias para as opções de BOLETO, TED e Cartão de crédito.
+- [x] Permitir upload, troca e visualização de documentos específicos por opção.
+- [x] Adicionar no Admin visual seleção da área, opção e campos editáveis sem JSON.
+- [x] Permitir adicionar/remover opções e editar nome, imagem, limites, prioridade, rota e textos no Admin.
+- [x] Adicionar testes de persistência, autorização, rotas e documentos das três áreas.
+- [x] Revisar responsividade e concluir tipos, testes, build e publicação.
