@@ -55,3 +55,13 @@
 - [x] Adicionar campos editáveis de etiqueta e informações completas do PDF dentro do cadastro do provedor novo e existente.
 - [x] Testar adicionar, salvar, reler, remover e reler novamente um provedor extra em uma configuração PIX.
 - [x] Registrar a revisão do fluxo guiado do Admin e seus estados de validação no código, estados de feedback e build.
+
+## Rotas e PDFs por provedor
+
+- [x] Criar rota pública real e identificador independente para cada provedor dentro de cada banco.
+- [x] Associar PDF próprio, título, descrição, limites e textos próprios a cada provedor.
+- [x] Fazer cada botão de provedor abrir sua rota pública `/pix/{banco}/{provedor}` e seu documento específico.
+- [x] Adicionar no Admin seleção visual de banco e provedor para escolher o PDF editado.
+- [x] Permitir alterar arquivo PDF, título, subtítulo, limites, prioridade, rota e textos apresentados por provedor.
+- [x] Validar rotas únicas, PDFs individuais, textos, persistência, seleção, upload e renderização direta por URL.
+- [x] Executar tipos, testes, build e revisão visual antes do checkpoint.

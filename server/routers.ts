@@ -26,6 +26,8 @@ const defaultSiteCopy = { panelEyebrow: "Visão geral", panelTitle: "Painel", pa
 const defaultPixByBank = Object.fromEntries(defaultBanks.map((bank) => [bank, { providers: defaultProviders, pdf: defaultPdfContent, pdfDetails: { ...defaultPdfDetails, bank } }]));
 const defaultSettings = { brandName: "MTDP BOX", panelTitle: "Escolha uma rota.", panelDescription: "Defina o próximo caminho de liquidação." };
 function readJsonSetting<T>(value: string | undefined, fallback: T): T { if (!value) return fallback; try { return JSON.parse(value) as T; } catch { return fallback; } }
+function normalizeProviders(input: Array<Record<string, any>>) { return input.map((provider) => ({ ...provider, route: provider.route ?? `provedor-${provider.id}`, pdf: { title: provider.pdf?.title ?? `Rota ${provider.name}`, subtitle: provider.pdf?.subtitle ?? `Informações da operação ${provider.name}.`, documentName: provider.pdf?.documentName ?? `MTDP_BOX_PIX_${provider.id}.pdf`, provider: provider.pdf?.provider ?? provider.name, transaction: provider.pdf?.transaction ?? provider.transaction, day: provider.pdf?.day ?? provider.day, priority: provider.pdf?.priority ?? provider.tag, calloutTitle: provider.pdf?.calloutTitle ?? "Operação protegida", calloutText: provider.pdf?.calloutText ?? "Os parâmetros apresentados seguem a rota selecionada." } })); }
+function normalizePixByBank(input: Record<string, any>) { return Object.fromEntries(Object.entries(input).map(([bank, config]) => [bank, { ...config, providers: normalizeProviders(config.providers ?? defaultProviders) }])); }
 
 export const appRouter = router({
   system: systemRouter,
@@ -41,12 +43,16 @@ export const appRouter = router({
     bootstrap: publicProcedure.query(async () => {
       const [settings, navigation] = await Promise.all([listSettings(), listNavigation()]);
       const settingMap = Object.fromEntries(settings.map((item) => [item.settingKey, item.settingValue]));
-      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers: readJsonSetting(settingMap.catalogProviders, defaultProviders), pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), pixByBank: readJsonSetting(settingMap.pixByBank, defaultPixByBank), navigation: navigation.length ? navigation : defaultNavigation };
+      const providers = normalizeProviders(readJsonSetting(settingMap.catalogProviders, defaultProviders));
+      const pixByBank = normalizePixByBank(readJsonSetting(settingMap.pixByBank, defaultPixByBank));
+      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), pixByBank, navigation: navigation.length ? navigation : defaultNavigation };
     }),
     adminData: adminProcedure.query(async () => {
       const [settings, navigation] = await Promise.all([listSettings(), listNavigation()]);
       const settingMap = Object.fromEntries(settings.map((item) => [item.settingKey, item.settingValue]));
-      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers: readJsonSetting(settingMap.catalogProviders, defaultProviders), pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), pixByBank: readJsonSetting(settingMap.pixByBank, defaultPixByBank), navigation: navigation.length ? navigation : defaultNavigation };
+      const providers = normalizeProviders(readJsonSetting(settingMap.catalogProviders, defaultProviders));
+      const pixByBank = normalizePixByBank(readJsonSetting(settingMap.pixByBank, defaultPixByBank));
+      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), pixByBank, navigation: navigation.length ? navigation : defaultNavigation };
     }),
     updateSetting: adminProcedure.input(z.object({ key: z.string().min(1).max(128), value: z.string().max(100000) })).mutation(async ({ input, ctx }) => {
       await saveSetting(input.key, input.value, ctx.user.id);

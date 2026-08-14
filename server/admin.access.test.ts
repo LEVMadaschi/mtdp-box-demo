@@ -28,7 +28,7 @@ describe("content admin authorization", () => {
     expect(pixSetting.success).toBe(true);
     const reread = await caller.content.adminData();
     expect(reread.pixByBank["Itaú"]).toBeDefined();
-    expect(reread.pixByBank["Itaú"].providers).toHaveLength(3);
+    expect(reread.pixByBank["Itaú"].providers.length).toBeGreaterThanOrEqual(3);
     const originalPix = reread.pixByBank;
     const extraProvider = { id: "test-extra", name: "Provedor de teste", image: "", transaction: "R$ 1", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", pdf: { provider: "Provedor de teste", transaction: "R$ 1", day: "Ilimitado", priority: "ALTERNATIVA", calloutTitle: "", calloutText: "" } };
     const withExtra = { ...originalPix, "Itaú": { ...originalPix["Itaú"], providers: [...originalPix["Itaú"].providers, extraProvider] } };

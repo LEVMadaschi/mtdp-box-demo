@@ -1,5 +1,5 @@
 // Design: Ledger Azul Profundo — estrutura persistente, navegação operacional e acentos funcionais.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "./_core/hooks/useAuth";
 import { trpc } from "./lib/trpc";
 import { Bell, ChevronDown, Menu, Moon, Search, Sun } from "lucide-react";
@@ -10,12 +10,16 @@ export type ViewKey = "painel" | "pix" | "pix-providers" | "pix-pdf" | "boleto" 
 export default function App() {
   const [view, setView] = useState<ViewKey>("painel");
   const [selectedBank, setSelectedBank] = useState("Itaú");
+  const [selectedProviderId, setSelectedProviderId] = useState("01");
+  const [selectedProviderRoute, setSelectedProviderRoute] = useState("provedor-01");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
   const { user } = useAuth();
   const content = trpc.content.bootstrap.useQuery();
   const logoUrl = content.data?.settings["asset.logo"] ?? "/manus-storage/Logo01_8e972b76.jpg";
+  useEffect(() => { const match = window.location.pathname.match(/^\/pix\/([^/]+)\/([^/]+)$/); if (!match || !content.data) return; const bank = decodeURIComponent(match[1]); const route = decodeURIComponent(match[2]); const provider = (content.data.pixByBank?.[bank]?.providers as Array<{ id: string; route?: string }> | undefined)?.find((item) => item.route === route); if (provider) { setSelectedBank(bank); setSelectedProviderId(provider.id); setSelectedProviderRoute(route); setView("pix-pdf"); } }, [content.data]);
+  useEffect(() => { const onPopState = () => { const match = window.location.pathname.match(/^\/pix\/([^/]+)\/([^/]+)$/); if (!match || !content.data) { setView("painel"); return; } const bank = decodeURIComponent(match[1]); const route = decodeURIComponent(match[2]); const provider = (content.data.pixByBank?.[bank]?.providers as Array<{ id: string; route?: string }> | undefined)?.find((item) => item.route === route); if (provider) { setSelectedBank(bank); setSelectedProviderId(provider.id); setSelectedProviderRoute(route); setView("pix-pdf"); } }; window.addEventListener("popstate", onPopState); return () => window.removeEventListener("popstate", onPopState); }, [content.data]);
 
   // make sure to consider if you need authentication for certain routes
   return (
@@ -40,7 +44,7 @@ export default function App() {
           <div className="email">{user?.email ?? "Acesso público MTDP BOX"}</div>
           <div className="top-actions"><button className="locale" onClick={() => toast.info("Idioma atual: Português")}>PT&nbsp; Português <ChevronDown size={13} /></button><button onClick={() => setDarkMode((value) => !value)} aria-label="Alternar tema">{darkMode ? <Moon size={18} /> : <Sun size={18} />}</button><button className="bell" onClick={() => toast.info("Não há novas notificações.")} aria-label="Notificações"><Bell size={17} /></button><div className="mini-avatar">{(user?.name ?? "MT").slice(0, 2).toUpperCase()}</div></div>
         </header>
-        <main className="content"><Home view={view} selectedBank={selectedBank} onNavigate={(next, bank) => { setView(next); if (bank) setSelectedBank(bank); }} /></main>
+        <main className="content"><Home view={view} selectedBank={selectedBank} selectedProviderId={selectedProviderId} selectedProviderRoute={selectedProviderRoute} onNavigate={(next, bank, providerId, providerRoute) => { setView(next); if (bank) setSelectedBank(bank); if (providerId) setSelectedProviderId(providerId); if (providerRoute) setSelectedProviderRoute(providerRoute); if (next === "pix-pdf" && bank && providerRoute) window.history.pushState({}, "", `/pix/${encodeURIComponent(bank)}/${encodeURIComponent(providerRoute)}`); else if (next !== "pix-pdf" && window.location.pathname.startsWith("/pix/")) window.history.pushState({}, "", "/"); }} /></main>
       </div>
     </div>
   );
