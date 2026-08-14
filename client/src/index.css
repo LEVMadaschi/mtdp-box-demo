@@ -107,3 +107,37 @@ button:active { transform:scale(.98); }
 @media (prefers-reduced-motion: reduce) {
   .spin { animation-duration: 1.8s; }
 }
+
+/* Biblioteca de PDFs do Admin */
+.pdf-library {
+  margin: 1rem 0 1.2rem;
+  padding: 1rem;
+  border: 1px solid rgba(98, 210, 220, 0.18);
+  border-radius: 0.85rem;
+  background: rgba(8, 27, 48, 0.72);
+}
+.pdf-library-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.pdf-library-head strong { color: #f3f7fb; font-size: 0.92rem; }
+.pdf-library-head > span { color: #9fe9e4; font-size: 0.75rem; white-space: nowrap; }
+.pdf-library-list { display: grid; gap: 0.45rem; max-height: 190px; overflow: auto; }
+.pdf-library-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.7rem;
+  color: #dbe9f3;
+  border: 1px solid rgba(139, 185, 207, 0.12);
+  border-radius: 0.6rem;
+  text-decoration: none;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.pdf-library-item:hover { border-color: rgba(99, 220, 215, 0.48); background: rgba(30, 115, 135, 0.12); }
+.pdf-library-item span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; font-size: 0.8rem; }
+.pdf-library-item small { color: #8da6b7; font-size: 0.7rem; }
+.pdf-library select, .visual-form-card select, .pdf-library + .provider-mode-tabs select { width: 100%; }

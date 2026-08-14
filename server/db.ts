@@ -1,4 +1,4 @@
-import { eq, asc } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import { InsertUser, NavigationItem, mediaAssets, navigationItems, siteSettings, users } from "../drizzle/schema";
 import { ENV } from "./_core/env";
@@ -61,4 +61,9 @@ export async function saveMediaAsset(asset: { assetKey: string; storageKey: stri
   const db = await getDb(); if (!db) throw new Error("Database unavailable");
   await db.insert(mediaAssets).values(asset).onDuplicateKeyUpdate({ set: { ...asset } });
   return asset;
+}
+
+export async function listMediaAssets() {
+  const db = await getDb(); if (!db) return [];
+  return db.select().from(mediaAssets).orderBy(desc(mediaAssets.createdAt));
 }

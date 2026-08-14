@@ -3,7 +3,7 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { adminProcedure, publicProcedure, router } from "./_core/trpc";
-import { listNavigation, listSettings, saveMediaAsset, saveNavigation, saveSetting } from "./db";
+import { listMediaAssets, listNavigation, listSettings, saveMediaAsset, saveNavigation, saveSetting } from "./db";
 import { storagePut } from "./storage";
 
 const defaultNavigation = [
@@ -41,18 +41,18 @@ export const appRouter = router({
   }),
   content: router({
     bootstrap: publicProcedure.query(async () => {
-      const [settings, navigation] = await Promise.all([listSettings(), listNavigation()]);
+      const [settings, navigation, pdfAssets] = await Promise.all([listSettings(), listNavigation(), listMediaAssets()]);
       const settingMap = Object.fromEntries(settings.map((item) => [item.settingKey, item.settingValue]));
       const providers = normalizeProviders(readJsonSetting(settingMap.catalogProviders, defaultProviders));
       const pixByBank = normalizePixByBank(readJsonSetting(settingMap.pixByBank, defaultPixByBank));
-      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), pixByBank, navigation: navigation.length ? navigation : defaultNavigation };
+      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), pixByBank, pdfAssets: pdfAssets.filter((asset) => asset.mimeType === "application/pdf"), navigation: navigation.length ? navigation : defaultNavigation };
     }),
     adminData: adminProcedure.query(async () => {
-      const [settings, navigation] = await Promise.all([listSettings(), listNavigation()]);
+      const [settings, navigation, pdfAssets] = await Promise.all([listSettings(), listNavigation(), listMediaAssets()]);
       const settingMap = Object.fromEntries(settings.map((item) => [item.settingKey, item.settingValue]));
       const providers = normalizeProviders(readJsonSetting(settingMap.catalogProviders, defaultProviders));
       const pixByBank = normalizePixByBank(readJsonSetting(settingMap.pixByBank, defaultPixByBank));
-      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), pixByBank, navigation: navigation.length ? navigation : defaultNavigation };
+      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), pixByBank, pdfAssets: pdfAssets.filter((asset) => asset.mimeType === "application/pdf"), navigation: navigation.length ? navigation : defaultNavigation };
     }),
     updateSetting: adminProcedure.input(z.object({ key: z.string().min(1).max(128), value: z.string().max(100000) })).mutation(async ({ input, ctx }) => {
       await saveSetting(input.key, input.value, ctx.user.id);
@@ -66,7 +66,8 @@ export const appRouter = router({
       const safeName = input.fileName.replace(/[^a-zA-Z0-9._-]/g, "-");
       const key = `admin/${ctx.user.id}/${Date.now()}-${safeName}`;
       const uploaded = await storagePut(key, Buffer.from(input.base64, "base64"), input.mimeType);
-      await saveMediaAsset({ assetKey: input.assetKey, storageKey: uploaded.key, url: uploaded.url, fileName: input.fileName, mimeType: input.mimeType, createdBy: ctx.user.id });
+      const mediaAssetKey = `${input.assetKey}-${Date.now()}`;
+      await saveMediaAsset({ assetKey: mediaAssetKey, storageKey: uploaded.key, url: uploaded.url, fileName: input.fileName, mimeType: input.mimeType, createdBy: ctx.user.id });
       await saveSetting(`asset.${input.assetKey}`, uploaded.url, ctx.user.id);
       return { success: true, ...uploaded } as const;
     }),

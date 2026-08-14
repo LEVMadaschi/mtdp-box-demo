@@ -22,6 +22,7 @@ describe("content admin authorization", () => {
   it("allows an administrator to persist the current operational configuration", async () => {
     const caller = appRouter.createCaller(contextFor("admin"));
     const current = await caller.content.adminData();
+    expect(Array.isArray(current.pdfAssets)).toBe(true);
     const setting = await caller.content.updateSetting({ key: "panelTitle", value: current.settings.panelTitle });
     expect(setting.success).toBe(true);
     const pixSetting = await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(current.pixByBank) });
@@ -30,13 +31,18 @@ describe("content admin authorization", () => {
     expect(reread.pixByBank["Itaú"]).toBeDefined();
     expect(reread.pixByBank["Itaú"].providers.length).toBeGreaterThanOrEqual(3);
     const originalPix = reread.pixByBank;
+    const originalProvider = originalPix["Itaú"].providers[0];
+    const withSelectedPdf = { ...originalPix, "Itaú": { ...originalPix["Itaú"], providers: originalPix["Itaú"].providers.map((provider, index) => index === 0 ? { ...provider, pdf: { ...provider.pdf, documentName: "biblioteca-pdf-teste.pdf" } } : provider) } };
+    await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(withSelectedPdf) });
+    const selectedPdfReread = await caller.content.adminData();
+    expect(selectedPdfReread.pixByBank["Itaú"].providers[0]?.pdf?.documentName).toBe("biblioteca-pdf-teste.pdf");
     const extraProvider = { id: "test-extra", name: "Provedor de teste", image: "", transaction: "R$ 1", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", route: "provedor-teste", pdf: { title: "PDF de teste", subtitle: "Texto de teste", documentName: "pdf-teste.pdf", provider: "Provedor de teste", transaction: "R$ 1", day: "Ilimitado", priority: "ALTERNATIVA", calloutTitle: "Aviso de teste", calloutText: "Informação de teste" } };
     const withExtra = { ...originalPix, "Itaú": { ...originalPix["Itaú"], providers: [...originalPix["Itaú"].providers, extraProvider] } };
     await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(withExtra) });
     const withExtraReread = await caller.content.adminData();
     const persistedExtra = withExtraReread.pixByBank["Itaú"].providers.find((provider) => provider.id === "test-extra") as any;
     expect(persistedExtra).toMatchObject({ route: "provedor-teste", pdf: { title: "PDF de teste", documentName: "pdf-teste.pdf", calloutText: "Informação de teste" } });
-    await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(originalPix) });
+    await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify({ ...originalPix, "Itaú": { ...originalPix["Itaú"], providers: originalPix["Itaú"].providers.map((provider) => provider.id === originalProvider.id ? originalProvider : provider) } }) });
     const afterRemoval = await caller.content.adminData();
     expect(afterRemoval.pixByBank["Itaú"].providers.some((provider) => provider.id === "test-extra")).toBe(false);
     const navigation = await caller.content.updateNavigation({ items: current.navigation.map(({ itemKey, label, icon, route, displayOrder, visible }) => ({ itemKey, label, icon, route, displayOrder, visible })) });

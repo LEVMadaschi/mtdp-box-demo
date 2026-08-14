@@ -80,3 +80,12 @@
 - [x] Mostrar mensagem de sucesso após a associação do PDF ao provedor.
 - [x] Mostrar mensagem de erro sem perder o estado do formulário.
 - [x] Validar tipos, testes, build e revisão visual do shell após a alteração do Admin.
+
+## Biblioteca de PDFs no Admin
+
+- [x] Listar PDFs enviados com nome do arquivo, data e associação atual de banco/provedor.
+- [x] Persistir os metadados dos PDFs enviados para reutilização.
+- [x] Adicionar seletor de PDF dentro da edição de cada provedor.
+- [x] Trocar o PDF ativo sem novo upload e atualizar a rota PIX correspondente.
+- [x] Exibir estado selecionado e feedback de salvamento.
+- [x] Validar biblioteca, seleção, persistência da troca em pixByBank, tipos, testes, build e revisão visual do shell.
