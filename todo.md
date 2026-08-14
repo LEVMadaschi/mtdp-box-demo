@@ -359,3 +359,9 @@
 - [x] Organizar entrada, provedor, resultado e bases em uma tabela objetiva.
 - [x] Simplificar o Admin para editar somente campos necessários.
 - [x] Validar entendimento, responsividade, testes e publicar a nova versão.
+
+## Verificação da edição visual do Painel
+
+- [x] Confirmar a intenção da remoção dos contadores no Painel.
+- [x] Remover resíduos de markup vazio se necessário.
+- [x] Validar layout, testes e publicar novo checkpoint.
