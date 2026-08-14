@@ -17,11 +17,11 @@ const defaultNavigation = [
   { itemKey: "admin", label: "Admin", icon: "shield", route: "admin", displayOrder: 7, visible: 1 },
 ];
 
-const defaultSettings = {
-  brandName: "MTDP BOX",
-  panelTitle: "Escolha uma rota.",
-  panelDescription: "Defina o próximo caminho de liquidação.",
-};
+const defaultBanks = ["Itaú", "Santander", "Nubank", "PicPay", "Mercado Pago", "Mercantil", "Bradesco", "Inter", "Banco do Brasil", "Caixa", "Sicoob", "PagBank", "C6 Bank", "Sicredi", "Neon", "Porto Seguro", "BV", "BTG", "XP", "Safra", "Banestes", "Banrisul", "Cresol", "PAN", "Digio", "Next", "Agibank", "99 Pay", "BRB"];
+const defaultProviders = [{ id: "01", name: "Provedor 01", transaction: "R$ 10.000", day: "Ilimitado", featured: true, tag: "PRIORIDADE", image: "/manus-storage/provedor01_10c616aa.png" }, { id: "02", name: "Provedor 02", transaction: "R$ 2.500", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", image: "/manus-storage/provedor02_5ab3ae52.png" }, { id: "03", name: "Provedor 03", transaction: "R$ 9.000", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", image: "/manus-storage/provedor03_cb1a712d.png" }];
+const defaultPdfContent = { title: "Rota de liquidação", subtitle: "Informações para continuidade do fluxo de pagamentos.", documentName: "MTDP_BOX_PIX_PROVEDOR_01.pdf" };
+const defaultSettings = { brandName: "MTDP BOX", panelTitle: "Escolha uma rota.", panelDescription: "Defina o próximo caminho de liquidação." };
+function readJsonSetting<T>(value: string | undefined, fallback: T): T { if (!value) return fallback; try { return JSON.parse(value) as T; } catch { return fallback; } }
 
 export const appRouter = router({
   system: systemRouter,
@@ -37,12 +37,12 @@ export const appRouter = router({
     bootstrap: publicProcedure.query(async () => {
       const [settings, navigation] = await Promise.all([listSettings(), listNavigation()]);
       const settingMap = Object.fromEntries(settings.map((item) => [item.settingKey, item.settingValue]));
-      return { settings: { ...defaultSettings, ...settingMap }, navigation: navigation.length ? navigation : defaultNavigation };
+      return { settings: { ...defaultSettings, ...settingMap }, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers: readJsonSetting(settingMap.catalogProviders, defaultProviders), pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, navigation: navigation.length ? navigation : defaultNavigation };
     }),
     adminData: adminProcedure.query(async () => {
       const [settings, navigation] = await Promise.all([listSettings(), listNavigation()]);
       const settingMap = Object.fromEntries(settings.map((item) => [item.settingKey, item.settingValue]));
-      return { settings: { ...defaultSettings, ...settingMap }, navigation: navigation.length ? navigation : defaultNavigation };
+      return { settings: { ...defaultSettings, ...settingMap }, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers: readJsonSetting(settingMap.catalogProviders, defaultProviders), pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, navigation: navigation.length ? navigation : defaultNavigation };
     }),
     updateSetting: adminProcedure.input(z.object({ key: z.string().min(1).max(128), value: z.string().max(10000) })).mutation(async ({ input, ctx }) => {
       await saveSetting(input.key, input.value, ctx.user.id);

@@ -11,9 +11,20 @@ function contextFor(role: "admin" | "user"): TrpcContext {
   };
 }
 
-describe("content.adminData", () => {
+describe("content admin authorization", () => {
   it("rejects authenticated users without admin role", async () => {
     const caller = appRouter.createCaller(contextFor("user"));
     await expect(caller.content.adminData()).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(caller.content.updateSetting({ key: "panelTitle", value: "Escolha uma rota." })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(caller.content.uploadAsset({ assetKey: "site-upload", fileName: "x.txt", mimeType: "text/plain", base64: "eA==" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+  });
+
+  it("allows an administrator to persist the current operational configuration", async () => {
+    const caller = appRouter.createCaller(contextFor("admin"));
+    const current = await caller.content.adminData();
+    const setting = await caller.content.updateSetting({ key: "panelTitle", value: current.settings.panelTitle });
+    expect(setting.success).toBe(true);
+    const navigation = await caller.content.updateNavigation({ items: current.navigation.map(({ itemKey, label, icon, route, displayOrder, visible }) => ({ itemKey, label, icon, route, displayOrder, visible })) });
+    expect(navigation.success).toBe(true);
   });
 });
