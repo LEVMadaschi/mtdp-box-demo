@@ -23,3 +23,9 @@ O Admin foi revisado em desktop e mobile: a nova aba `Calculadora` aparece junto
 A calculadora pública agora apresenta dois blocos independentes: `REAL → DÓLAR` para informar BRL e obter USD por provedor, e `DÓLAR → REAL` para informar USD e obter BRL por provedor. Os cards exibem imagens dos provedores, somente resultados e as bases fixas `US$ 100`, `US$ 200`, `US$ 500` e `US$ 1.000`, sem mostrar a cotação/taxa.
 
 A entrada brasileira aceita valores no formato local, incluindo `9.000,00`, e a revisão mobile confirmou que os dois blocos quebram corretamente em uma coluna e que os resultados continuam acessíveis abaixo.
+
+## Revisão da versão simplificada
+
+A interface foi reduzida a uma única área de operação: seletor `Real → Dólar` ou `Dólar → Real`, uma entrada e uma tabela única com provedor, resultado e bases de US$ 100, US$ 200, US$ 500 e US$ 1.000. As imagens aparecem pequenas na primeira coluna, sem criar cards duplicados.
+
+No mobile, a entrada e o seletor permanecem em uma coluna e a tabela mantém os dois campos essenciais visíveis, com as bases disponíveis por rolagem horizontal. A hierarquia visual agora se aproxima da planilha original e exige menos decisões do operador.

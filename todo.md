@@ -351,3 +351,11 @@
 - [x] Exibir somente resultados e bases US$ 100, 200, 500 e 1.000, sem cotação/taxa.
 - [x] Mostrar imagens dos provedores e permitir sua edição no Admin.
 - [x] Validar cálculos, testes, desktop/mobile e publicar a correção.
+
+## Simplificação visual da calculadora
+
+- [x] Reproduzir a hierarquia simples da planilha em uma tela única.
+- [x] Remover cards, textos e resultados duplicados da calculadora pública.
+- [x] Organizar entrada, provedor, resultado e bases em uma tabela objetiva.
+- [x] Simplificar o Admin para editar somente campos necessários.
+- [x] Validar entendimento, responsividade, testes e publicar a nova versão.
