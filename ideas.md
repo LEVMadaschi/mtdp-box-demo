@@ -53,3 +53,7 @@ Painel escuro com brilho controlado, linhas de conexão e uma linguagem mais tec
 - O verde-lima `#B8E65A` fica reservado para prioridade, disponibilidade, confirmação e seleção; o ciano assume navegação, conexão e progressão.
 - Headlines usam linguagem de comando operacional, direta e orientada à consequência, como “Escolha o caminho de liquidação”.
 - A logo, o wordmark e o trilho de acento da sidebar formam um único momento de marca no shell.
+
+- No Painel, a hierarquia prioriza **rotas de pagamento** e próxima ação, enquanto “Painel” permanece como nome da aba de navegação.
+- Os atalhos grandes funcionam como nós de uma rede de liquidação; linhas e labels de rota reforçam a progressão sem adicionar ruído decorativo.
+- A marca no shell usa logo, wordmark e trilho de acento como uma assinatura institucional única.
