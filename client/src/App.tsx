@@ -32,6 +32,8 @@ export default function App() {
       const provider = resolvePixProvider(content.data.pixByBank, bank, route);
       if (provider) { setSelectedBank(bank); setSelectedProviderId(provider.id); setSelectedProviderRoute(route); setView("pix-pdf"); return; }
     }
+    const pixBankPathMatch = path.match(/^\/pix\/([^/]+)$/);
+    if (pixBankPathMatch) { setSelectedBank(decodeURIComponent(pixBankPathMatch[1])); setView("pix-providers"); return; }
     if (path === "/boleto" || path === "/ted" || path === "/cartao") { setSelectedModuleKey(path.slice(1) as "boleto" | "ted" | "cartao"); setView(`${path.slice(1)}-banks` as ViewKey); return; }
     const moduleBankMatch = path.match(/^\/(boleto|ted|cartao)\/([^/]+)$/);
     if (moduleBankMatch) { setSelectedModuleKey(moduleBankMatch[1] as "boleto" | "ted" | "cartao"); setSelectedBank(decodeURIComponent(moduleBankMatch[2])); setView(`${moduleBankMatch[1]}-providers` as ViewKey); return; }
@@ -55,6 +57,8 @@ export default function App() {
         const provider = resolvePixProvider(content.data.pixByBank, bank, route);
         if (provider) { setSelectedBank(bank); setSelectedProviderId(provider.id); setSelectedProviderRoute(route); setView("pix-pdf"); return; }
       }
+      const pixBankPathMatch = path.match(/^\/pix\/([^/]+)$/);
+      if (pixBankPathMatch) { setSelectedBank(decodeURIComponent(pixBankPathMatch[1])); setView("pix-providers"); return; }
       if (path === "/boleto" || path === "/ted" || path === "/cartao") { setSelectedModuleKey(path.slice(1) as "boleto" | "ted" | "cartao"); setView(`${path.slice(1)}-banks` as ViewKey); return; }
     const moduleBankMatch = path.match(/^\/(boleto|ted|cartao)\/([^/]+)$/);
     if (moduleBankMatch) { setSelectedModuleKey(moduleBankMatch[1] as "boleto" | "ted" | "cartao"); setSelectedBank(decodeURIComponent(moduleBankMatch[2])); setView(`${moduleBankMatch[1]}-providers` as ViewKey); return; }
@@ -72,6 +76,7 @@ export default function App() {
     return () => window.removeEventListener("popstate", onPopState);
   }, [content.data]);
 
+  const navigate = (next: ViewKey, bank?: string, providerId?: string, providerRoute?: string) => { const module = next.startsWith("boleto") ? "boleto" : next.startsWith("ted") ? "ted" : next.startsWith("cartao") ? "cartao" : selectedModuleKey; setView(next); setMobileOpen(false); if (module === "boleto" || module === "ted" || module === "cartao") setSelectedModuleKey(module); if (bank) setSelectedBank(bank); if (providerId) { setSelectedProviderId(providerId); setSelectedModuleOptionId(providerId); } if (providerRoute) { setSelectedProviderRoute(providerRoute); setSelectedModuleRoute(providerRoute); } let url = "/"; if (next === "pix" || next === "pix-providers") url = next === "pix-providers" && bank ? `/pix/${encodeURIComponent(bank)}` : "/pix"; else if (next === "pix-pdf" && bank && providerRoute) url = `/pix/${encodeURIComponent(bank)}/${encodeURIComponent(providerRoute)}`; else if ((module === "boleto" || module === "ted" || module === "cartao") && (next.endsWith("-banks") || next === module)) url = `/${module}`; else if ((module === "boleto" || module === "ted" || module === "cartao") && next.endsWith("-providers") && bank) url = `/${module}/${encodeURIComponent(bank)}`; else if (next === "module-pdf" && bank && providerRoute) url = `/${module}/${encodeURIComponent(bank)}/${encodeURIComponent(providerRoute)}`; window.history.pushState({}, "", url); };
   // make sure to consider if you need authentication for certain routes
   return (
     <div className={`${darkMode ? "app-shell dark-shell" : "app-shell light-shell"} ${sidebarCollapsed ? "sidebar-is-collapsed" : ""}`}>
@@ -83,7 +88,7 @@ export default function App() {
         <button className="collapse-menu" onClick={() => { setMobileOpen(false); setSidebarCollapsed((value) => !value); }} aria-label="Recolher menu">
           <span>{sidebarCollapsed ? "›" : "‹"}</span> {sidebarCollapsed ? "Expandir menu" : "Recolher menu"}
         </button>
-        <Sidebar active={view} onNavigate={(next: ViewKey) => { setView(next); setMobileOpen(false); }} />
+        <Sidebar active={view} onNavigate={navigate} />
         <div className="sidebar-footer">
           <div className="learning-card"><span className="rocket">✦</span><div><strong>Operação simples.</strong><p>Escolha o caminho certo para cada pagamento.</p></div></div>
           <div className="profile-row"><div className="avatar">{(user?.name ?? "MT").slice(0, 2).toUpperCase()}</div><div><strong>{user?.name ?? "Visitante"}</strong><span>{user?.role === "admin" ? "Administrador" : "Acesso público"}</span></div><button aria-label="Mais opções">•••</button></div>
@@ -95,7 +100,7 @@ export default function App() {
           <div className="email">{user?.email ?? "Acesso público MTDP BOX"}</div>
           <div className="top-actions"><button className="locale" onClick={() => toast.info("Idioma atual: Português")}>PT&nbsp; Português <ChevronDown size={13} /></button><button onClick={() => setDarkMode((value) => !value)} aria-label="Alternar tema">{darkMode ? <Moon size={18} /> : <Sun size={18} />}</button><button className="bell" onClick={() => toast.info("Não há novas notificações.")} aria-label="Notificações"><Bell size={17} /></button><div className="mini-avatar">{(user?.name ?? "MT").slice(0, 2).toUpperCase()}</div></div>
         </header>
-        <main className="content"><Home view={view} selectedBank={selectedBank} selectedProviderId={selectedProviderId} selectedProviderRoute={selectedProviderRoute} selectedModuleOptionId={selectedModuleOptionId} selectedModuleRoute={selectedModuleRoute} selectedModuleKey={selectedModuleKey} onNavigate={(next, bank, providerId, providerRoute) => { setView(next); if (next === "boleto" || next === "boleto-banks" || next === "boleto-providers") setSelectedModuleKey("boleto"); if (next === "ted" || next === "ted-banks" || next === "ted-providers") setSelectedModuleKey("ted"); if (next === "cartao" || next === "cartao-banks" || next === "cartao-providers") setSelectedModuleKey("cartao"); if (bank) setSelectedBank(bank); if (providerId) { setSelectedProviderId(providerId); setSelectedModuleOptionId(providerId); } if (providerRoute) { setSelectedProviderRoute(providerRoute); setSelectedModuleRoute(providerRoute); } if (next === "pix-pdf" && bank && providerRoute) window.history.pushState({}, "", `/pix/${encodeURIComponent(bank)}/${encodeURIComponent(providerRoute)}`); else if (next === "module-pdf" && bank && providerRoute) window.history.pushState({}, "", `/${selectedModuleKey}/${encodeURIComponent(bank)}/${encodeURIComponent(providerRoute)}`); else if (next === "boleto-banks" || next === "ted-banks" || next === "cartao-banks") window.history.pushState({}, "", `/${next.replace("-banks", "")}`); else if (!next.endsWith("pdf") && !next.endsWith("providers") && (window.location.pathname.startsWith("/pix/") || window.location.pathname.split("/").length > 2)) window.history.pushState({}, "", "/"); }} /></main>
+        <main className="content"><Home view={view} selectedBank={selectedBank} selectedProviderId={selectedProviderId} selectedProviderRoute={selectedProviderRoute} selectedModuleOptionId={selectedModuleOptionId} selectedModuleRoute={selectedModuleRoute} selectedModuleKey={selectedModuleKey} onNavigate={navigate} /></main>
       </div>
     </div>
   );

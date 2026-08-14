@@ -271,3 +271,17 @@
 
 - [x] Fazer upload funcional de uma nova logo no Admin e confirmar a persistência após recarregar.
 - [x] Confirmar a logo atualizada nas quatro áreas e publicar um novo checkpoint.
+
+## Recorte e ajuste de logos
+
+- [x] Adicionar prévia da imagem selecionada antes do upload.
+- [x] Implementar recorte quadrado e ajuste automático de enquadramento.
+- [x] Permitir cancelar ou confirmar o recorte antes de persistir a logo.
+- [x] Validar o fluxo no Admin em desktop/mobile e publicar a melhoria.
+
+## Correções de navegação e identidade visual
+
+- [x] Corrigir o retorno dos provedores para impedir que uma navegação atrasada restaure a tela anterior.
+- [x] Padronizar o enquadramento das logos com área uniforme e ajuste consistente.
+- [x] Aplicar cores neon distintas aos atalhos PIX, BOLETO, TED e Cartão de crédito no painel.
+- [x] Validar navegação, logos e cores em desktop/mobile e publicar a correção.
