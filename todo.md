@@ -207,6 +207,6 @@
 
 ## Evidência final das imagens de bancos
 
-- [ ] Adicionar regressão para persistência e releitura de `bankAssets` via `adminData` e `bootstrap`.
-- [ ] Validar autenticado o upload de imagem de banco e sua exibição na aba PIX após recarregar.
-- [ ] Revisar mobile após configurar uma imagem real de banco.
+- [x] Adicionar regressão para persistência e releitura de `bankAssets` via `adminData` e `bootstrap`.
+- [x] Validar autenticado o upload de imagem de banco e sua exibição na aba PIX após recarregar.
+- [x] Revisar mobile após configurar uma imagem real de banco.
