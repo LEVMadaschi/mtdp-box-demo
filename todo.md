@@ -327,3 +327,9 @@
 - [x] Fazer rotas diretas como /admin, /calculadora e /noticias restaurarem a tela correta após recarregar.
 - [x] Corrigir inconsistências de textos, fallbacks e imagens entre PIX e os módulos.
 - [x] Adicionar regressões para exclusão cross-module e restauração de rotas diretas.
+
+## Correção do menu lateral recolhido
+
+- [x] Inspecionar o botão e os estilos de recolhimento/expansão da barra lateral.
+- [x] Garantir um controle visível e acessível para expandir o menu novamente.
+- [x] Validar desktop/mobile, tipos, testes e publicação.

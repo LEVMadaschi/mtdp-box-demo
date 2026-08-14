@@ -106,7 +106,7 @@ export default function App() {
   return <div className={`${darkMode ? "app-shell dark-shell" : "app-shell light-shell"} ${sidebarCollapsed ? "sidebar-is-collapsed" : ""}`}>
     <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""} ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
       <div className="brand-lockup"><img src={logoUrl} alt="MTDP BOX" className="brand-logo" /><div className="brand-wordmark">MTDP <span>BOX</span></div></div>
-      <button className="collapse-menu" onClick={() => { setMobileOpen(false); setSidebarCollapsed((value) => !value); }} aria-label="Recolher menu"><span>{sidebarCollapsed ? "›" : "‹"}</span> {sidebarCollapsed ? "Expandir menu" : "Recolher menu"}</button>
+      <button className="collapse-menu" onClick={() => { setMobileOpen(false); setSidebarCollapsed((value) => !value); }} aria-label={sidebarCollapsed ? "Expandir menu" : "Recolher menu"} title={sidebarCollapsed ? "Expandir menu" : "Recolher menu"}><span className="collapse-chevron">{sidebarCollapsed ? "›" : "‹"}</span><span className="collapse-label">{sidebarCollapsed ? "Expandir menu" : "Recolher menu"}</span></button>
       <Sidebar active={view} onNavigate={navigate} />
       <div className="sidebar-footer"><div className="learning-card"><span className="rocket">✦</span><div><strong>Operação simples.</strong><p>Escolha o caminho certo para cada pagamento.</p></div></div><div className="profile-row"><div className="avatar">{(user?.name ?? "MT").slice(0, 2).toUpperCase()}</div><div><strong>{user?.name ?? "Visitante"}</strong><span>{user?.role === "admin" ? "Administrador" : "Acesso público"}</span></div><button aria-label="Mais opções">•••</button></div></div>
     </aside>
