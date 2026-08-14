@@ -17,7 +17,7 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(true);
   const { user } = useAuth();
   const content = trpc.content.bootstrap.useQuery();
-  const logoUrl = content.data?.settings["asset.logo"] ?? "/manus-storage/Logo01_8e972b76.jpg";
+  const logoUrl = content.data?.settings["asset.logo"] || "/manus-storage/Logo01_8e972b76.jpg";
   useEffect(() => { const match = window.location.pathname.match(/^\/pix\/([^/]+)\/([^/]+)$/); if (!match || !content.data) return; const bank = decodeURIComponent(match[1]); const route = decodeURIComponent(match[2]); const provider = (content.data.pixByBank?.[bank]?.providers as Array<{ id: string; route?: string }> | undefined)?.find((item) => item.route === route); if (provider) { setSelectedBank(bank); setSelectedProviderId(provider.id); setSelectedProviderRoute(route); setView("pix-pdf"); } }, [content.data]);
   useEffect(() => { const onPopState = () => { const match = window.location.pathname.match(/^\/pix\/([^/]+)\/([^/]+)$/); if (!match || !content.data) { setView("painel"); return; } const bank = decodeURIComponent(match[1]); const route = decodeURIComponent(match[2]); const provider = (content.data.pixByBank?.[bank]?.providers as Array<{ id: string; route?: string }> | undefined)?.find((item) => item.route === route); if (provider) { setSelectedBank(bank); setSelectedProviderId(provider.id); setSelectedProviderRoute(route); setView("pix-pdf"); } }; window.addEventListener("popstate", onPopState); return () => window.removeEventListener("popstate", onPopState); }, [content.data]);
 

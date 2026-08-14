@@ -89,3 +89,14 @@
 - [x] Trocar o PDF ativo sem novo upload e atualizar a rota PIX correspondente.
 - [x] Exibir estado selecionado e feedback de salvamento.
 - [x] Validar biblioteca, seleção, persistência da troca em pixByBank, tipos, testes, build e revisão visual do shell.
+
+## Correção de imagem sem src
+
+- [x] Localizar todas as imagens que podem receber URL vazia.
+- [x] Aplicar fallback ou renderização condicional para impedir `src=""`.
+- [x] Validar console, tipos, testes, build e shell público.
+
+## Validação do warning em produção
+
+- [x] Verificar a URL `/?from_webdev=1` no navegador e confirmar console sem warning de `src=""`.
+- [x] Revisar visualmente a entrada protegida do Admin após a correção.
