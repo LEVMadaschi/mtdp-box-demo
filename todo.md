@@ -298,3 +298,9 @@
 - [x] Revisar consistência das cores neon do painel inicial.
 - [x] Refinar enquadramento e tamanho uniforme das logos nos cards das quatro rotas.
 - [x] Validar desktop/mobile e publicar o refinamento visual.
+
+## Indicador de navegação ativa
+
+- [x] Mover a bolinha verde para a rota atualmente selecionada.
+- [x] Destacar visualmente o item ativo na barra lateral com fundo, borda e cor do ícone.
+- [x] Validar navegação e estado ativo em desktop/mobile e publicar a melhoria.
