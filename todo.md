@@ -65,3 +65,11 @@
 - [x] Permitir alterar arquivo PDF, título, subtítulo, limites, prioridade, rota e textos apresentados por provedor.
 - [x] Validar rotas únicas, PDFs individuais, textos, persistência, seleção, upload e renderização direta por URL.
 - [x] Executar tipos, testes, build e revisão visual antes do checkpoint.
+
+## Correção: PDF do provedor não atualiza no PIX
+
+- [x] Corrigir associação do upload e do conteúdo PDF ao banco e provedor selecionados.
+- [x] Invalidar ou recarregar o catálogo após salvar alterações no Admin.
+- [x] Garantir que a rota PIX leia o PDF atualizado do provedor correto.
+- [x] Adicionar teste de persistência e leitura do PDF individual atualizado.
+- [x] Executar tipos, testes, build e validação visual antes do checkpoint.
