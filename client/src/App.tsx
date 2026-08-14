@@ -3,12 +3,15 @@ import { useState } from "react";
 import { useAuth } from "./_core/hooks/useAuth";
 import { trpc } from "./lib/trpc";
 import { Bell, ChevronDown, Menu, Moon, Search, Sun } from "lucide-react";
+import { toast } from "sonner";
 import Home, { Sidebar } from "./pages/Home";
 
 export type ViewKey = "painel" | "pix" | "pix-providers" | "pix-pdf" | "boleto" | "ted" | "cartao" | "calculadora" | "noticias" | "admin";
 export default function App() {
   const [view, setView] = useState<ViewKey>("painel");
+  const [selectedBank, setSelectedBank] = useState("Itaú");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
   const { user } = useAuth();
   const content = trpc.content.bootstrap.useQuery();
@@ -16,14 +19,14 @@ export default function App() {
 
   // make sure to consider if you need authentication for certain routes
   return (
-    <div className={darkMode ? "app-shell dark-shell" : "app-shell light-shell"}>
-      <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
+    <div className={`${darkMode ? "app-shell dark-shell" : "app-shell light-shell"} ${sidebarCollapsed ? "sidebar-is-collapsed" : ""}`}>
+      <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""} ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}>
         <div className="brand-lockup">
           <img src={logoUrl} alt="MTDP BOX" className="brand-logo" />
           <div className="brand-wordmark">MTDP <span>BOX</span></div>
         </div>
-        <button className="collapse-menu" onClick={() => setMobileOpen(false)} aria-label="Recolher menu">
-          <span>‹</span> Recolher menu
+        <button className="collapse-menu" onClick={() => { setMobileOpen(false); setSidebarCollapsed((value) => !value); }} aria-label="Recolher menu">
+          <span>{sidebarCollapsed ? "›" : "‹"}</span> {sidebarCollapsed ? "Expandir menu" : "Recolher menu"}
         </button>
         <Sidebar active={view} onNavigate={(next: ViewKey) => { setView(next); setMobileOpen(false); }} />
         <div className="sidebar-footer">
@@ -35,9 +38,9 @@ export default function App() {
         <header className="topbar">
           <button className="mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Abrir menu"><Menu size={20} /></button>
           <div className="email">{user?.email ?? "Acesso público MTDP BOX"}</div>
-          <div className="top-actions"><span className="locale">PT&nbsp; Português <ChevronDown size={13} /></span><button onClick={() => setDarkMode((value) => !value)} aria-label="Alternar tema">{darkMode ? <Moon size={18} /> : <Sun size={18} />}</button><button className="bell" aria-label="Notificações"><Bell size={17} /></button><div className="mini-avatar">{(user?.name ?? "MT").slice(0, 2).toUpperCase()}</div></div>
+          <div className="top-actions"><button className="locale" onClick={() => toast.info("Idioma atual: Português")}>PT&nbsp; Português <ChevronDown size={13} /></button><button onClick={() => setDarkMode((value) => !value)} aria-label="Alternar tema">{darkMode ? <Moon size={18} /> : <Sun size={18} />}</button><button className="bell" onClick={() => toast.info("Não há novas notificações.")} aria-label="Notificações"><Bell size={17} /></button><div className="mini-avatar">{(user?.name ?? "MT").slice(0, 2).toUpperCase()}</div></div>
         </header>
-        <main className="content"><Home view={view} onNavigate={setView} /></main>
+        <main className="content"><Home view={view} selectedBank={selectedBank} onNavigate={(next, bank) => { setView(next); if (bank) setSelectedBank(bank); }} /></main>
       </div>
     </div>
   );

@@ -19,3 +19,12 @@
 - [x] Adicionar gerenciamento de arquivos e associação de ativos às áreas do site.
 - [x] Ligar todas as telas públicas ao conteúdo editável do Admin.
 - [x] Criar testes para as novas mutações administrativas e executar validação final.
+
+## PIX por banco e revisão de interações
+
+- [x] Criar configuração persistente independente de provedores, limites, PDF e imagem para cada banco.
+- [x] Fazer o clique de cada banco abrir sua própria configuração PIX.
+- [x] Permitir editar a configuração PIX de cada banco no Admin.
+- [x] Corrigir os botões e rotas sem ação, incluindo atalhos, menu, voltar, troca de provedor, PDF, tema, busca, idioma e notificações.
+- [x] Adicionar testes de contrato por banco e ações administrativas principais.
+- [x] Executar validação final de tipos, testes, build e navegação pública.

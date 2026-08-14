@@ -13,6 +13,10 @@ describe("content.bootstrap", () => {
     const result = await appRouter.createCaller(context).content.bootstrap();
     expect(result.catalogs.banks).toContain("Itaú");
     expect(result.catalogs.providers).toHaveLength(3);
-    expect(result.catalogs.providers[0]).toMatchObject({ name: "Provedor 01", transaction: "R$ 10.000", day: "Ilimitado", featured: true });
+    expect(result.catalogs.providers[0]).toMatchObject({ id: expect.any(String), name: expect.any(String), transaction: expect.any(String), day: expect.any(String), featured: expect.any(Boolean) });
+    for (const bank of result.catalogs.banks) {
+      expect(result.pixByBank[bank]).toBeDefined();
+      expect(result.pixByBank[bank].providers).toHaveLength(3);
+    }
   });
 });

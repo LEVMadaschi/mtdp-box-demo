@@ -24,6 +24,11 @@ describe("content admin authorization", () => {
     const current = await caller.content.adminData();
     const setting = await caller.content.updateSetting({ key: "panelTitle", value: current.settings.panelTitle });
     expect(setting.success).toBe(true);
+    const pixSetting = await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(current.pixByBank) });
+    expect(pixSetting.success).toBe(true);
+    const reread = await caller.content.adminData();
+    expect(reread.pixByBank["Itaú"]).toBeDefined();
+    expect(reread.pixByBank["Itaú"].providers).toHaveLength(3);
     const navigation = await caller.content.updateNavigation({ items: current.navigation.map(({ itemKey, label, icon, route, displayOrder, visible }) => ({ itemKey, label, icon, route, displayOrder, visible })) });
     expect(navigation.success).toBe(true);
   });
