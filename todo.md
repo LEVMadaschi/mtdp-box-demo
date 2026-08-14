@@ -28,3 +28,13 @@
 - [x] Corrigir os botões e rotas sem ação, incluindo atalhos, menu, voltar, troca de provedor, PDF, tema, busca, idioma e notificações.
 - [x] Adicionar testes de contrato por banco e ações administrativas principais.
 - [x] Executar validação final de tipos, testes, build e navegação pública.
+
+## Admin visual simplificado
+
+- [x] Criar navegação por área de configuração sem edição manual de código ou JSON; campos técnicos ficaram ocultos da interface.
+- [x] Adicionar seletor de banco e provedor para o fluxo PIX.
+- [x] Criar formulário visual para nome, imagem, limite, prioridade e status do provedor.
+- [x] Criar seleção de arquivo para logo, imagem de provedor, imagem de banco e documento.
+- [x] Criar formulário visual completo do PDF por banco, incluindo provedor, limites, prioridade e textos do aviso.
+- [x] Manter salvamento persistente, estados de salvamento e mensagens de sucesso ou falha para ações visuais.
+- [x] Validar usabilidade visual do shell, tipos, testes e build antes do checkpoint.
