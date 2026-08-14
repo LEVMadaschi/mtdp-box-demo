@@ -27,7 +27,10 @@ const defaultSiteCopy = { panelEyebrow: "Visão geral", panelTitle: "Painel", pa
 const defaultPixByBank = Object.fromEntries(defaultBanks.map((bank) => [bank, { providers: defaultProviders, pdf: defaultPdfContent, pdfDetails: { ...defaultPdfDetails, bank } }]));
 const defaultSettings = { brandName: "MTDP BOX", panelTitle: "Escolha uma rota.", panelDescription: "Defina o próximo caminho de liquidação." };
 function readJsonSetting<T>(value: string | undefined, fallback: T): T { if (!value) return fallback; try { return JSON.parse(value) as T; } catch { return fallback; } }
-function normalizeProviders(input: Array<Record<string, any>>) { return input.map((provider) => ({ ...provider, route: provider.route ?? `provedor-${provider.id}`, pdf: { title: provider.pdf?.title ?? `Rota ${provider.name}`, subtitle: provider.pdf?.subtitle ?? `Informações da operação ${provider.name}.`, documentName: provider.pdf?.documentName ?? `MTDP_BOX_PIX_${provider.id}.pdf`, provider: provider.pdf?.provider ?? provider.name, transaction: provider.pdf?.transaction ?? provider.transaction, day: provider.pdf?.day ?? provider.day, priority: provider.pdf?.priority ?? provider.tag, calloutTitle: provider.pdf?.calloutTitle ?? "Operação protegida", calloutText: provider.pdf?.calloutText ?? "Os parâmetros apresentados seguem a rota selecionada." } })); }
+const providerPdfSchema = z.object({ title: z.string().max(240).optional(), subtitle: z.string().max(2000).optional(), documentName: z.string().max(1000).optional(), provider: z.string().max(160).optional(), transaction: z.string().max(120).optional(), day: z.string().max(120).optional(), priority: z.string().max(80).optional(), calloutTitle: z.string().max(240).optional(), calloutText: z.string().max(1000).optional() }).optional();
+const providerSchema = z.object({ id: z.string().min(1).max(120), name: z.string().trim().min(1).max(160), transaction: z.string().max(120).default(""), day: z.string().max(120).default(""), featured: z.boolean().default(false), tag: z.string().max(80).default("ALTERNATIVA"), image: z.string().max(1000).default(""), route: z.string().max(160).optional(), pdf: providerPdfSchema }).passthrough();
+function normalizeProviderRoute(route: string | undefined, providerId: string) { const base = (route || `provedor-${providerId}`).trim().toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); return base || `provedor-${providerId}`; }
+function normalizeProviders(input: Array<Record<string, any>>) { const usedRoutes = new Set<string>(); return input.map((provider) => { const baseRoute = normalizeProviderRoute(provider.route, provider.id); let route = baseRoute; let suffix = 2; while (usedRoutes.has(route)) route = `${baseRoute}-${suffix++}`; usedRoutes.add(route); return { ...provider, route, pdf: { title: provider.pdf?.title ?? `Rota ${provider.name}`, subtitle: provider.pdf?.subtitle ?? `Informações da operação ${provider.name}.`, documentName: provider.pdf?.documentName ?? `MTDP_BOX_PIX_${provider.id}.pdf`, provider: provider.pdf?.provider ?? provider.name, transaction: provider.pdf?.transaction ?? provider.transaction, day: provider.pdf?.day ?? provider.day, priority: provider.pdf?.priority ?? provider.tag, calloutTitle: provider.pdf?.calloutTitle ?? "Operação protegida", calloutText: provider.pdf?.calloutText ?? "Os parâmetros apresentados seguem a rota selecionada." } }; }); }
 function normalizePixByBank(input: Record<string, any>) { return Object.fromEntries(Object.entries(input).map(([bank, config]) => [bank, { ...config, providers: normalizeProviders(config.providers ?? defaultProviders) }])); }
 
 export const appRouter = router({
@@ -72,16 +75,19 @@ export const appRouter = router({
       await saveSetting(`asset.${input.assetKey}`, uploaded.url, ctx.user.id);
       return { success: true, ...uploaded } as const;
     }),
-    upsertProvider: adminProcedure.input(z.object({ bank: z.string().min(1).max(120), provider: z.record(z.string(), z.any()) })).mutation(async ({ input, ctx }) => {
+    upsertProvider: adminProcedure.input(z.object({ bank: z.string().trim().min(1).max(120), provider: providerSchema })).mutation(async ({ input, ctx }) => {
       const settings = Object.fromEntries((await listSettings()).map((item) => [item.settingKey, item.settingValue]));
       const pixByBank = readJsonSetting<Record<string, any>>(settings.pixByBank, defaultPixByBank);
       const current = pixByBank[input.bank] ?? { providers: [], pdf: defaultPdfContent, pdfDetails: { ...defaultPdfDetails, bank: input.bank } };
       const providers = [...(current.providers ?? [])];
-      const index = providers.findIndex((provider: any) => provider.id === input.provider.id);
-      if (index >= 0) providers[index] = input.provider;
-      else providers.push(input.provider);
+      const normalizedProvider = { ...input.provider, route: normalizeProviderRoute(input.provider.route, input.provider.id) };
+      const duplicateRoute = providers.find((provider: any) => provider.id !== normalizedProvider.id && normalizeProviderRoute(provider.route, provider.id) === normalizedProvider.route);
+      if (duplicateRoute) throw new Error(`A rota ${normalizedProvider.route} já está em uso neste banco`);
+      const index = providers.findIndex((provider: any) => provider.id === normalizedProvider.id);
+      if (index >= 0) providers[index] = normalizedProvider;
+      else providers.push(normalizedProvider);
       await saveSetting("pixByBank", JSON.stringify({ ...pixByBank, [input.bank]: { ...current, providers } }), ctx.user.id);
-      return { success: true, provider: input.provider } as const;
+      return { success: true, provider: normalizedProvider } as const;
     }),
     deleteProvider: adminProcedure.input(z.object({ bank: z.string().min(1).max(120), providerId: z.string().min(1).max(120) })).mutation(async ({ input, ctx }) => {
       const settings = Object.fromEntries((await listSettings()).map((item) => [item.settingKey, item.settingValue]));

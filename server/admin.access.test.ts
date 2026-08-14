@@ -44,6 +44,7 @@ describe("content admin authorization", () => {
     expect(publicBootstrap.pixByBank["Itaú"].providers.find((provider: any) => provider.route === publicRoute)?.pdf?.documentName).toBe("biblioteca-pdf-teste.pdf");
     const extraProvider = { id: "test-extra", name: "Provedor de teste", image: "", transaction: "R$ 1", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", route: "provedor-teste", pdf: { title: "PDF de teste", subtitle: "Texto de teste", documentName: "pdf-teste.pdf", provider: "Provedor de teste", transaction: "R$ 1", day: "Ilimitado", priority: "ALTERNATIVA", calloutTitle: "Aviso de teste", calloutText: "Informação de teste" } };
     const withExtra = { ...originalPix, "Itaú": { ...originalPix["Itaú"], providers: [...originalPix["Itaú"].providers, extraProvider] } };
+    await expect(caller.content.upsertProvider({ bank: "Itaú", provider: { ...extraProvider, id: "test-duplicate", route: originalProvider.route } })).rejects.toThrow(/já está em uso/);
     await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(withExtra) });
     const withExtraReread = await caller.content.adminData();
     const persistedExtra = withExtraReread.pixByBank["Itaú"].providers.find((provider) => provider.id === "test-extra") as any;
@@ -53,12 +54,19 @@ describe("content admin authorization", () => {
     expect(afterRemoval.pixByBank["Itaú"].providers.some((provider) => provider.id === "test-extra")).toBe(false);
     const navigation = await caller.content.updateNavigation({ items: current.navigation.map(({ itemKey, label, icon, route, displayOrder, visible }) => ({ itemKey, label, icon, route, displayOrder, visible })) });
     expect(navigation.success).toBe(true);
-    const addedBank = { ...afterRemoval.pixByBank, "Banco de teste": { providers: [], pdf: { title: "", subtitle: "", documentName: "" }, pdfDetails: { bank: "Banco de teste", provider: "", transaction: "", day: "", priority: "", calloutTitle: "", calloutText: "" } } };
+    const addedBank = { ...afterRemoval.pixByBank, "Banco de teste": { providers: [originalProvider], pdf: { title: "", subtitle: "", documentName: "" }, pdfDetails: { bank: "Banco de teste", provider: "Provedor 01", transaction: "R$ 10.000", day: "Ilimitado", priority: "PRIORIDADE", calloutTitle: "", calloutText: "" } } };
+    const addedBanks = [...current.catalogs.banks, "Banco de teste"];
     await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(addedBank) });
+    await caller.content.updateSetting({ key: "catalogBanks", value: JSON.stringify(addedBanks) });
     const bankReread = await caller.content.bootstrap();
+    const adminBankReread = await caller.content.adminData();
+    expect(bankReread.catalogs.banks).toContain("Banco de teste");
     expect(bankReread.pixByBank["Banco de teste"]).toBeDefined();
+    expect(adminBankReread.pixByBank["Banco de teste"]).toBeDefined();
     await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(afterRemoval.pixByBank) });
+    await caller.content.updateSetting({ key: "catalogBanks", value: JSON.stringify(current.catalogs.banks) });
     const bankRemoved = await caller.content.bootstrap();
+    expect(bankRemoved.catalogs.banks).not.toContain("Banco de teste");
     expect(bankRemoved.pixByBank["Banco de teste"]).toBeUndefined();
   });
 });

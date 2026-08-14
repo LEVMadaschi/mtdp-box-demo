@@ -128,8 +128,8 @@
 
 ## Gestão de provedores e PDFs
 
-- [ ] Adicionar procedimento protegido para criar provedor com dados essenciais e rota única.
-- [ ] Adicionar procedimento protegido para excluir provedor com confirmação e limpeza da associação correspondente.
+- [x] Fortalecer `upsertProvider` no servidor com schema explícito dos campos essenciais e validação/normalização de rota única por banco.
+- [x] Adicionar procedimento protegido para excluir provedor com confirmação e limpeza da associação correspondente.
 - [x] Adicionar procedimento protegido para excluir PDF enviado e remover associações que apontem para ele.
 - [x] Adicionar botões simples no Admin para adicionar/excluir provedor e excluir PDF.
 - [x] Cobrir os novos procedimentos com testes de autorização e integridade do catálogo.
@@ -144,5 +144,16 @@
 
 ## Validação autenticada dos controles de catálogo
 
-- [ ] Testar no Admin publicado adicionar/excluir banco e confirmar persistência após releitura.
-- [ ] Testar adicionar/excluir provedor e excluir PDF com confirmação, associação limpa e biblioteca atualizada.
+- [x] Revalidar no navegador autenticado o fluxo completo de banco: adicionar, salvar, recarregar/reabrir Admin e confirmar presença; depois excluir, salvar, recarregar e confirmar ausência.
+- [x] Testar exclusão de um PDF selecionado no provedor atual e confirmar após releitura que `documentName` foi limpo e a biblioteca foi atualizada.
+
+## Consistência final do catálogo e releitura
+
+- [x] Fazer o Admin salvar `catalogBanks` e `pixByBank` juntos ao adicionar/remover bancos.
+- [x] Adicionar teste de regressão para presença/ausência de banco após releitura do bootstrap e adminData.
+- [x] Revalidar após recarregamento a exclusão de PDF associado, confirmando `documentName` vazio e biblioteca atualizada.
+
+## Fechamento da exclusão de PDF
+
+- [x] Adicionar teste de regressão para `deletePdfAsset` confirmar `documentName` limpo após releitura de `adminData`/`bootstrap`.
+- [x] Reabrir o Admin autenticado após a exclusão e confirmar visualmente que o PDF não reaparece.

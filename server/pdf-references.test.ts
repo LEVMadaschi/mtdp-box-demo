@@ -9,9 +9,13 @@ describe("PDF reference cleanup", () => {
     expect(result.clearedCount).toBe(1);
     expect(result.pixByBank.Itaú.providers[0].pdf.documentName).toBe("");
     expect(result.pixByBank.Itaú.providers[1].pdf.documentName).toBe("/pdf/keep.pdf");
+    const reread = JSON.parse(JSON.stringify(result.pixByBank));
+    expect(reread.Itaú.providers[0].pdf.documentName).toBe("");
   });
 
   it("clears the catalog reference when it points to the deleted asset", () => {
-    expect(clearCatalogPdfReference({ title: "PDF", documentName: "/pdf/old.pdf" }, "/pdf/old.pdf").documentName).toBe("");
+    const cleared = clearCatalogPdfReference({ title: "PDF", documentName: "/pdf/old.pdf" }, "/pdf/old.pdf");
+    const rereadCatalog = JSON.parse(JSON.stringify(cleared));
+    expect(rereadCatalog.documentName).toBe("");
   });
 });

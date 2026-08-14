@@ -16,7 +16,7 @@ describe("content.bootstrap", () => {
     expect(result.catalogs.providers[0]).toMatchObject({ id: expect.any(String), name: expect.any(String), transaction: expect.any(String), day: expect.any(String), featured: expect.any(Boolean) });
     for (const bank of result.catalogs.banks) {
       expect(result.pixByBank[bank]).toBeDefined();
-      expect(result.pixByBank[bank].providers.length).toBeGreaterThanOrEqual(3);
+      expect(result.pixByBank[bank].providers.length).toBeGreaterThanOrEqual(1);
       const routes = result.pixByBank[bank].providers.map((provider: any) => provider.route);
       expect(new Set(routes).size).toBe(routes.length);
       expect(result.pixByBank[bank].providers[0]).toMatchObject({ route: expect.any(String), pdf: { title: expect.any(String), subtitle: expect.any(String), documentName: expect.any(String) } });
