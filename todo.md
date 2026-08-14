@@ -285,3 +285,10 @@
 - [x] Padronizar o enquadramento das logos com área uniforme e ajuste consistente.
 - [x] Aplicar cores neon distintas aos atalhos PIX, BOLETO, TED e Cartão de crédito no painel.
 - [x] Validar navegação, logos e cores em desktop/mobile e publicar a correção.
+
+## Abas independentes no Admin
+
+- [x] Criar abas próprias no topo para BOLETO, TED e Cartão de crédito.
+- [x] Remover a necessidade de escolher a área em um seletor interno para editar cada módulo.
+- [x] Preservar bancos, provedores, imagens, limites, PDFs e salvamento independente por aba.
+- [x] Validar a navegação das abas em desktop/mobile e publicar a reorganização.
