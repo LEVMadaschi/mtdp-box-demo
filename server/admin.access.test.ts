@@ -29,6 +29,15 @@ describe("content admin authorization", () => {
     const reread = await caller.content.adminData();
     expect(reread.pixByBank["Itaú"]).toBeDefined();
     expect(reread.pixByBank["Itaú"].providers).toHaveLength(3);
+    const originalPix = reread.pixByBank;
+    const extraProvider = { id: "test-extra", name: "Provedor de teste", image: "", transaction: "R$ 1", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", pdf: { provider: "Provedor de teste", transaction: "R$ 1", day: "Ilimitado", priority: "ALTERNATIVA", calloutTitle: "", calloutText: "" } };
+    const withExtra = { ...originalPix, "Itaú": { ...originalPix["Itaú"], providers: [...originalPix["Itaú"].providers, extraProvider] } };
+    await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(withExtra) });
+    const withExtraReread = await caller.content.adminData();
+    expect(withExtraReread.pixByBank["Itaú"].providers.some((provider) => provider.id === "test-extra")).toBe(true);
+    await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(originalPix) });
+    const afterRemoval = await caller.content.adminData();
+    expect(afterRemoval.pixByBank["Itaú"].providers.some((provider) => provider.id === "test-extra")).toBe(false);
     const navigation = await caller.content.updateNavigation({ items: current.navigation.map(({ itemKey, label, icon, route, displayOrder, visible }) => ({ itemKey, label, icon, route, displayOrder, visible })) });
     expect(navigation.success).toBe(true);
   });

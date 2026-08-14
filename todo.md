@@ -38,3 +38,20 @@
 - [x] Criar formulário visual completo do PDF por banco, incluindo provedor, limites, prioridade e textos do aviso.
 - [x] Manter salvamento persistente, estados de salvamento e mensagens de sucesso ou falha para ações visuais.
 - [x] Validar usabilidade visual do shell, tipos, testes e build antes do checkpoint.
+
+## Admin guiado e provedores adicionais
+
+- [x] Criar cadastro de novo provedor dentro do banco selecionado.
+- [x] Permitir preencher nome, foto, limites, prioridade, etiqueta e informações do PDF do novo provedor.
+- [x] Adicionar seleção de foto do novo provedor com opção de troca.
+- [x] Separar o Admin em etapas: escolher área, escolher banco, escolher provedor e editar dados.
+- [x] Adicionar instruções curtas e estados de validação para usuários iniciantes.
+- [x] Permitir editar e remover provedores adicionados, com confirmação antes de excluir.
+- [x] Validar persistência do catálogo de provedores, autorização administrativa, tipos e build.
+- [x] Executar validação de tipos, testes, build e revisão visual final.
+
+## Fechamento do Admin guiado
+
+- [x] Adicionar campos editáveis de etiqueta e informações completas do PDF dentro do cadastro do provedor novo e existente.
+- [x] Testar adicionar, salvar, reler, remover e reler novamente um provedor extra em uma configuração PIX.
+- [x] Registrar a revisão do fluxo guiado do Admin e seus estados de validação no código, estados de feedback e build.
