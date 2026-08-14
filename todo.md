@@ -196,3 +196,17 @@
 
 - [x] Adicionar regressão integrada que salva `createdAt` e relê via `content.bootstrap()` e `content.adminData`.
 - [x] Capturar explicitamente `/pix` em viewport desktop e revisar a legibilidade do destaque junto à versão mobile.
+
+## Imagens dos bancos no PIX
+
+- [x] Substituir iniciais por imagem no card público de cada banco.
+- [x] Adicionar no Admin seleção/upload de imagem para o banco escolhido.
+- [x] Persistir `bankAssets` e atualizar o cache público após salvar.
+- [x] Manter fallback visual para bancos sem imagem e impedir `src` vazio.
+- [x] Adicionar testes e validar tipos, build, desktop/mobile e publicação.
+
+## Evidência final das imagens de bancos
+
+- [ ] Adicionar regressão para persistência e releitura de `bankAssets` via `adminData` e `bootstrap`.
+- [ ] Validar autenticado o upload de imagem de banco e sua exibição na aba PIX após recarregar.
+- [ ] Revisar mobile após configurar uma imagem real de banco.

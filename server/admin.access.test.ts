@@ -23,6 +23,14 @@ describe("content admin authorization", () => {
   it("allows an administrator to persist the current operational configuration", async () => {
     const caller = appRouter.createCaller(contextFor("admin"));
     const current = await caller.content.adminData();
+    const originalBankAssets = current.bankAssets;
+    const bankAssetUrl = "/manus-storage/bank-qa-logo.png";
+    await caller.content.updateSetting({ key: "bankAssets", value: JSON.stringify({ ...originalBankAssets, Itaú: bankAssetUrl }) });
+    const bankAssetAdminReread = await caller.content.adminData();
+    const bankAssetPublicReread = await appRouter.createCaller(contextFor("user")).content.bootstrap();
+    expect(bankAssetAdminReread.bankAssets.Itaú).toBe(bankAssetUrl);
+    expect(bankAssetPublicReread.bankAssets.Itaú).toBe(bankAssetUrl);
+    await caller.content.updateSetting({ key: "bankAssets", value: JSON.stringify(originalBankAssets) });
     expect(Array.isArray(current.pdfAssets)).toBe(true);
     const setting = await caller.content.updateSetting({ key: "panelTitle", value: current.settings.panelTitle });
     expect(setting.success).toBe(true);
