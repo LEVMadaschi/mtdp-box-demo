@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolvePixDocumentName, resolvePixProvider } from "@shared/pix-routing";
+import { isRecentlyAddedBank, resolvePixDocumentName, resolvePixProvider } from "@shared/pix-routing";
 
 describe("PIX provider routing", () => {
   const pixByBank = {
@@ -17,5 +17,15 @@ describe("PIX provider routing", () => {
 
   it("returns the updated document associated with that provider", () => {
     expect(resolvePixDocumentName(pixByBank, "Itaú", "provedor-01")).toBe("/manus-storage/updated.pdf");
+  });
+
+  it("marks only recent persisted bank timestamps as new", () => {
+    const now = Date.parse("2026-08-14T12:00:00.000Z");
+    expect(isRecentlyAddedBank("2026-08-10T12:00:00.000Z", now)).toBe(true);
+    expect(isRecentlyAddedBank("2026-07-01T12:00:00.000Z", now)).toBe(false);
+    expect(isRecentlyAddedBank("2026-08-15T12:00:00.000Z", now)).toBe(false);
+    expect(isRecentlyAddedBank(undefined, now)).toBe(false);
+    const persisted = JSON.parse(JSON.stringify({ createdAt: "2026-08-14T11:00:00.000Z" }));
+    expect(isRecentlyAddedBank(persisted.createdAt, now)).toBe(true);
   });
 });

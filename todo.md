@@ -178,3 +178,21 @@
 - [x] Garantir que Painel seja o primeiro item e PIX o segundo.
 - [x] Preservar essa ordem no bootstrap, no Admin e após recarregar.
 - [x] Adicionar teste de regressão da ordem do menu e validar tipos, testes e build.
+
+## Destaque de bancos recém-adicionados
+
+- [x] Identificar bancos recém-adicionados de forma persistente no catálogo.
+- [x] Exibir etiqueta visual “Novo” e destaque de borda/acento na lista pública PIX.
+- [x] Exibir o mesmo destaque no seletor/lista do Admin.
+- [x] Preservar ordenação alfabética e validar tipos, testes, build e responsividade.
+
+## Fechamento do destaque de bancos novos
+
+- [x] Testar a persistência de `createdAt` via bootstrap/adminData após salvar e recarregar.
+- [x] Adicionar badge visual dedicado para banco novo no Admin, além do texto no seletor.
+- [x] Capturar revisão responsiva desktop e mobile do destaque na lista PIX.
+
+## Evidência final do destaque de bancos novos
+
+- [x] Adicionar regressão integrada que salva `createdAt` e relê via `content.bootstrap()` e `content.adminData`.
+- [x] Capturar explicitamente `/pix` em viewport desktop e revisar a legibilidade do destaque junto à versão mobile.

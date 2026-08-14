@@ -16,3 +16,9 @@ export function buildPixCatalog<T>(pixByBank: Record<string, T>): { banks: strin
   const banks = sortBankNames(Object.keys(pixByBank));
   return { banks, pixByBank: Object.fromEntries(banks.map((bank) => [bank, pixByBank[bank]])) };
 }
+
+export function isRecentlyAddedBank(createdAt: unknown, now = Date.now(), windowMs = 14 * 24 * 60 * 60 * 1000): boolean {
+  if (typeof createdAt !== "string") return false;
+  const timestamp = Date.parse(createdAt);
+  return Number.isFinite(timestamp) && timestamp <= now && now - timestamp <= windowMs;
+}

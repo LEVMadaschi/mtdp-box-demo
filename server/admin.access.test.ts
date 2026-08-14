@@ -54,7 +54,7 @@ describe("content admin authorization", () => {
     expect(afterRemoval.pixByBank["Itaú"].providers.some((provider) => provider.id === "test-extra")).toBe(false);
     const navigation = await caller.content.updateNavigation({ items: current.navigation.map(({ itemKey, label, icon, route, displayOrder, visible }) => ({ itemKey, label, icon, route, displayOrder, visible })) });
     expect(navigation.success).toBe(true);
-    const addedBank = { ...afterRemoval.pixByBank, "Banco de teste": { providers: [originalProvider], pdf: { title: "", subtitle: "", documentName: "" }, pdfDetails: { bank: "Banco de teste", provider: "Provedor 01", transaction: "R$ 10.000", day: "Ilimitado", priority: "PRIORIDADE", calloutTitle: "", calloutText: "" } } };
+    const addedBank = { ...afterRemoval.pixByBank, "Banco de teste": { createdAt: "2026-08-14T12:00:00.000Z", providers: [originalProvider], pdf: { title: "", subtitle: "", documentName: "" }, pdfDetails: { bank: "Banco de teste", provider: "Provedor 01", transaction: "R$ 10.000", day: "Ilimitado", priority: "PRIORIDADE", calloutTitle: "", calloutText: "" } } };
     const addedBanks = [...current.catalogs.banks, "Banco de teste"];
     await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(addedBank) });
     await caller.content.updateSetting({ key: "catalogBanks", value: JSON.stringify(addedBanks) });
@@ -62,7 +62,8 @@ describe("content admin authorization", () => {
     const adminBankReread = await caller.content.adminData();
     expect(bankReread.catalogs.banks).toContain("Banco de teste");
     expect(bankReread.pixByBank["Banco de teste"]).toBeDefined();
-    expect(adminBankReread.pixByBank["Banco de teste"]).toBeDefined();
+    expect(adminBankReread.pixByBank["Banco de teste"]).toMatchObject({ createdAt: "2026-08-14T12:00:00.000Z" });
+    expect(bankReread.pixByBank["Banco de teste"].createdAt).toBe("2026-08-14T12:00:00.000Z");
     await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(afterRemoval.pixByBank) });
     await caller.content.updateSetting({ key: "catalogBanks", value: JSON.stringify(current.catalogs.banks) });
     const bankRemoved = await caller.content.bootstrap();
