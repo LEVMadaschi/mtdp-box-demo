@@ -240,5 +240,11 @@
 
 ## Evidência final de fluxo
 
-- [ ] Executar por clique o fluxo BOLETO/TED/Cartão: módulo, banco, provedor e PDF.
+- [x] Executar por clique o fluxo BOLETO/TED/Cartão: módulo, banco, provedor e PDF.
 - [x] Capturar as telas intermediárias de provedores dos três módulos em mobile.
+
+## Validação ao vivo pendente
+
+- [x] Confirmar clique real de banco e provedor nos três módulos.
+- [x] Registrar a sequência completa por clique até o PDF final.
+- [x] Corrigir ou confirmar o comportamento das URLs publicadas `/boleto`, `/ted`, `/cartao` e `/modulo/{banco}`.
