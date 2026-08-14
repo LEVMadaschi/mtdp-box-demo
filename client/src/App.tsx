@@ -1,6 +1,7 @@
 // Design: Ledger Azul Profundo — estrutura persistente, navegação operacional e acentos funcionais.
 import { useState } from "react";
 import { useAuth } from "./_core/hooks/useAuth";
+import { trpc } from "./lib/trpc";
 import { Bell, ChevronDown, Menu, Moon, Search, Sun } from "lucide-react";
 import Home, { Sidebar } from "./pages/Home";
 
@@ -10,13 +11,15 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
   const { user } = useAuth();
+  const content = trpc.content.bootstrap.useQuery();
+  const logoUrl = content.data?.settings["asset.logo"] ?? "/manus-storage/Logo01_8e972b76.jpg";
 
   // make sure to consider if you need authentication for certain routes
   return (
     <div className={darkMode ? "app-shell dark-shell" : "app-shell light-shell"}>
       <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
         <div className="brand-lockup">
-          <img src="/manus-storage/Logo01_8e972b76.jpg" alt="MTDP BOX" className="brand-logo" />
+          <img src={logoUrl} alt="MTDP BOX" className="brand-logo" />
           <div className="brand-wordmark">MTDP <span>BOX</span></div>
         </div>
         <button className="collapse-menu" onClick={() => setMobileOpen(false)} aria-label="Recolher menu">

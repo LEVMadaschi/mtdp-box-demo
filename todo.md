@@ -9,3 +9,13 @@
 - [x] Proteger rotas e operações administrativas no servidor.
 - [x] Validar o contrato OAuth/guard administrativo, logout, catálogo público, edição/upload por APIs protegidas e navegação pública.
 - [x] Executar verificação de tipos, testes e build final antes da publicação.
+
+## Admin completo
+
+- [x] Adicionar edição persistente de textos globais, títulos, descrições e mensagens das telas.
+- [x] Adicionar gerenciamento de logo, imagens de bancos, provedores e documentos.
+- [x] Adicionar edição de bancos, provedores, limites, prioridade e conteúdo do PDF.
+- [x] Adicionar gerenciamento de atalhos, ícones, rotas, visibilidade e ordem de todo o menu.
+- [x] Adicionar gerenciamento de arquivos e associação de ativos às áreas do site.
+- [x] Ligar todas as telas públicas ao conteúdo editável do Admin.
+- [x] Criar testes para as novas mutações administrativas e executar validação final.

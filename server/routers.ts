@@ -20,6 +20,9 @@ const defaultNavigation = [
 const defaultBanks = ["Itaú", "Santander", "Nubank", "PicPay", "Mercado Pago", "Mercantil", "Bradesco", "Inter", "Banco do Brasil", "Caixa", "Sicoob", "PagBank", "C6 Bank", "Sicredi", "Neon", "Porto Seguro", "BV", "BTG", "XP", "Safra", "Banestes", "Banrisul", "Cresol", "PAN", "Digio", "Next", "Agibank", "99 Pay", "BRB"];
 const defaultProviders = [{ id: "01", name: "Provedor 01", transaction: "R$ 10.000", day: "Ilimitado", featured: true, tag: "PRIORIDADE", image: "/manus-storage/provedor01_10c616aa.png" }, { id: "02", name: "Provedor 02", transaction: "R$ 2.500", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", image: "/manus-storage/provedor02_5ab3ae52.png" }, { id: "03", name: "Provedor 03", transaction: "R$ 9.000", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", image: "/manus-storage/provedor03_cb1a712d.png" }];
 const defaultPdfContent = { title: "Rota de liquidação", subtitle: "Informações para continuidade do fluxo de pagamentos.", documentName: "MTDP_BOX_PIX_PROVEDOR_01.pdf" };
+const defaultPdfDetails = { bank: "Banco Itaú", provider: "Provedor 01", transaction: "R$ 10.000", day: "Ilimitado", priority: "PRIORIDADE", calloutTitle: "Operação protegida", calloutText: "Os parâmetros apresentados seguem a rota selecionada." };
+const defaultShortcuts = [{ id: "pix", title: "PIX", copy: "Escolha banco e provedor", icon: "qr", accent: "lime", meta: "ROTA PRINCIPAL" }, { id: "boleto", title: "BOLETO", copy: "Rota de cobrança", icon: "receipt", accent: "cyan", meta: "CONFIGURAÇÃO" }, { id: "ted", title: "TED", copy: "Rota bancária", icon: "landmark", accent: "blue", meta: "CONFIGURAÇÃO" }, { id: "cartao", title: "Cartão de credito", copy: "Rota de cartão", icon: "card", accent: "blue", meta: "CONFIGURAÇÃO" }];
+const defaultSiteCopy = { panelEyebrow: "Visão geral", panelTitle: "Painel", panelDescription: "Acompanhe os principais caminhos da sua operação financeira.", routesLabel: "Rotas de pagamento", routesHint: "selecione o próximo nó", pixHeading: "Escolha o banco", pixDescription: "Selecione o banco de origem para continuar com a operação PIX.", providersHeading: "Escolha o Provedor", providersDescription: "Compare as opções disponíveis e selecione o caminho de liquidação.", pdfHeading: "Informações da operação", pdfDescription: "Confira o documento antes de seguir com a integração." };
 const defaultSettings = { brandName: "MTDP BOX", panelTitle: "Escolha uma rota.", panelDescription: "Defina o próximo caminho de liquidação." };
 function readJsonSetting<T>(value: string | undefined, fallback: T): T { if (!value) return fallback; try { return JSON.parse(value) as T; } catch { return fallback; } }
 
@@ -37,12 +40,12 @@ export const appRouter = router({
     bootstrap: publicProcedure.query(async () => {
       const [settings, navigation] = await Promise.all([listSettings(), listNavigation()]);
       const settingMap = Object.fromEntries(settings.map((item) => [item.settingKey, item.settingValue]));
-      return { settings: { ...defaultSettings, ...settingMap }, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers: readJsonSetting(settingMap.catalogProviders, defaultProviders), pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, navigation: navigation.length ? navigation : defaultNavigation };
+      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers: readJsonSetting(settingMap.catalogProviders, defaultProviders), pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), navigation: navigation.length ? navigation : defaultNavigation };
     }),
     adminData: adminProcedure.query(async () => {
       const [settings, navigation] = await Promise.all([listSettings(), listNavigation()]);
       const settingMap = Object.fromEntries(settings.map((item) => [item.settingKey, item.settingValue]));
-      return { settings: { ...defaultSettings, ...settingMap }, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers: readJsonSetting(settingMap.catalogProviders, defaultProviders), pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, navigation: navigation.length ? navigation : defaultNavigation };
+      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: readJsonSetting(settingMap.catalogBanks, defaultBanks), providers: readJsonSetting(settingMap.catalogProviders, defaultProviders), pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), navigation: navigation.length ? navigation : defaultNavigation };
     }),
     updateSetting: adminProcedure.input(z.object({ key: z.string().min(1).max(128), value: z.string().max(10000) })).mutation(async ({ input, ctx }) => {
       await saveSetting(input.key, input.value, ctx.user.id);
@@ -57,6 +60,7 @@ export const appRouter = router({
       const key = `admin/${ctx.user.id}/${Date.now()}-${safeName}`;
       const uploaded = await storagePut(key, Buffer.from(input.base64, "base64"), input.mimeType);
       await saveMediaAsset({ assetKey: input.assetKey, storageKey: uploaded.key, url: uploaded.url, fileName: input.fileName, mimeType: input.mimeType, createdBy: ctx.user.id });
+      await saveSetting(`asset.${input.assetKey}`, uploaded.url, ctx.user.id);
       return { success: true, ...uploaded } as const;
     }),
   }),
