@@ -36,6 +36,11 @@ describe("content admin authorization", () => {
     await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(withSelectedPdf) });
     const selectedPdfReread = await caller.content.adminData();
     expect(selectedPdfReread.pixByBank["Itaú"].providers[0]?.pdf?.documentName).toBe("biblioteca-pdf-teste.pdf");
+    const publicBootstrap = await appRouter.createCaller(contextFor("user")).content.bootstrap();
+    expect(publicBootstrap.pixByBank["Itaú"].providers[0]?.pdf?.documentName).toBe("biblioteca-pdf-teste.pdf");
+    const publicRoute = publicBootstrap.pixByBank["Itaú"].providers[0]?.route;
+    expect(publicRoute).toBeTruthy();
+    expect(publicBootstrap.pixByBank["Itaú"].providers.find((provider: any) => provider.route === publicRoute)?.pdf?.documentName).toBe("biblioteca-pdf-teste.pdf");
     const extraProvider = { id: "test-extra", name: "Provedor de teste", image: "", transaction: "R$ 1", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", route: "provedor-teste", pdf: { title: "PDF de teste", subtitle: "Texto de teste", documentName: "pdf-teste.pdf", provider: "Provedor de teste", transaction: "R$ 1", day: "Ilimitado", priority: "ALTERNATIVA", calloutTitle: "Aviso de teste", calloutText: "Informação de teste" } };
     const withExtra = { ...originalPix, "Itaú": { ...originalPix["Itaú"], providers: [...originalPix["Itaú"].providers, extraProvider] } };
     await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(withExtra) });

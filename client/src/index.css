@@ -141,3 +141,5 @@ button:active { transform:scale(.98); }
 .pdf-library-item span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; font-size: 0.8rem; }
 .pdf-library-item small { color: #8da6b7; font-size: 0.7rem; }
 .pdf-library select, .visual-form-card select, .pdf-library + .provider-mode-tabs select { width: 100%; }
+
+.uploaded-pdf-frame{height:570px;background:#26394d;display:flex;align-items:stretch;justify-content:center}.uploaded-pdf-frame iframe{display:block;width:100%;height:100%;border:0;background:#fff}@media(max-width:720px){.uploaded-pdf-frame{height:520px}}

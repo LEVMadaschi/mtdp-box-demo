@@ -100,3 +100,23 @@
 
 - [x] Verificar a URL `/?from_webdev=1` no navegador e confirmar console sem warning de `src=""`.
 - [x] Revisar visualmente a entrada protegida do Admin após a correção.
+
+## Bug persistente: PDF atualizado não aparece no PIX público
+
+- [x] Reproduzir a troca do PDF no Admin e a leitura após selecionar banco e provedor no fluxo PIX.
+- [x] Corrigir a divergência entre a persistência do PDF, o bootstrap público e a resolução da rota do provedor.
+- [x] Adicionar teste de regressão cobrindo Admin → bootstrap público → tela do provedor.
+- [x] Validar visualmente o documento atualizado, executar tipos, testes e build.
+
+## Simplificação da área Admin
+
+- [x] Remover campos técnicos, JSONs e controles duplicados que não são necessários ao uso solicitado.
+- [x] Reorganizar o Admin em seções curtas: Conteúdo, PIX e Menu.
+- [x] Manter no PIX apenas seleção de banco, provedor, dados essenciais, upload/troca de PDF e salvar.
+- [x] Validar que a simplificação não remova funções solicitadas nem quebre o fluxo público PIX.
+
+## Validação autenticada e rota do PDF
+
+- [ ] Autenticar no Admin, trocar um PDF, salvar e validar no navegador público o arquivo associado ao provedor.
+- [ ] Cobrir em teste a resolução da rota pública do provedor e o `documentName` atualizado consumido pela tela PIX.
+- [ ] Revisar visual e funcionalmente o SimpleAdmin autenticado para Conteúdo, PIX e Menu.
