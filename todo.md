@@ -210,3 +210,14 @@
 - [x] Adicionar regressão para persistência e releitura de `bankAssets` via `adminData` e `bootstrap`.
 - [x] Validar autenticado o upload de imagem de banco e sua exibição na aba PIX após recarregar.
 - [x] Revisar mobile após configurar uma imagem real de banco.
+
+## Expansão de rotas: BOLETO, TED e Cartão de crédito
+
+- [ ] Definir e persistir configurações independentes para BOLETO, TED e Cartão de crédito.
+- [ ] Criar fluxo público funcional para cada área com seleção de opções, limites, prioridade e documento.
+- [ ] Criar rotas próprias para as opções de BOLETO, TED e Cartão de crédito.
+- [ ] Permitir upload, troca e visualização de documentos específicos por opção.
+- [ ] Adicionar no Admin visual seleção da área, opção e campos editáveis sem JSON.
+- [ ] Permitir adicionar/remover opções e editar nome, imagem, limites, prioridade, rota e textos no Admin.
+- [ ] Adicionar testes de persistência, autorização, rotas e documentos das três áreas.
+- [ ] Revisar responsividade e concluir tipos, testes, build e publicação.
