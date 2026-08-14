@@ -304,3 +304,10 @@
 - [x] Mover a bolinha verde para a rota atualmente selecionada.
 - [x] Destacar visualmente o item ativo na barra lateral com fundo, borda e cor do ícone.
 - [x] Validar navegação e estado ativo em desktop/mobile e publicar a melhoria.
+
+## Padronização visual dos editores Admin
+
+- [x] Igualar a estrutura de cabeçalho, seletores e ações dos módulos ao formato do PIX.
+- [x] Organizar campos de banco, provedor, imagem, limites, prioridade e documento na mesma hierarquia visual.
+- [x] Garantir que salvamento e edição continuem independentes por módulo.
+- [x] Validar desktop/mobile e publicar a padronização.
