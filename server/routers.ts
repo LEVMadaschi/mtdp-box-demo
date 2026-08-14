@@ -5,7 +5,7 @@ import { systemRouter } from "./_core/systemRouter";
 import { adminProcedure, publicProcedure, router } from "./_core/trpc";
 import { deleteMediaAssetById, getMediaAssetById, listMediaAssets, listNavigation, listSettings, saveMediaAsset, saveNavigation, saveSetting } from "./db";
 import { storagePut } from "./storage";
-import { clearCatalogPdfReference, clearPdfReferences } from "./pdf-references";
+import { clearCatalogPdfReference, clearPaymentModulePdfReferences, clearPdfReferences } from "./pdf-references";
 import { sortBankNames } from "@shared/pix-routing";
 
 const defaultNavigation = [
@@ -13,9 +13,9 @@ const defaultNavigation = [
   { itemKey: "pix", label: "PIX", icon: "qr", route: "pix", displayOrder: 1, visible: 1 },
   { itemKey: "boleto", label: "BOLETO", icon: "receipt", route: "boleto", displayOrder: 2, visible: 1 },
   { itemKey: "ted", label: "TED", icon: "landmark", route: "ted", displayOrder: 3, visible: 1 },
-  { itemKey: "cartao", label: "Cartão de credito", icon: "card", route: "cartao", displayOrder: 4, visible: 1 },
+  { itemKey: "cartao", label: "Cartão de crédito", icon: "card", route: "cartao", displayOrder: 4, visible: 1 },
   { itemKey: "calculadora", label: "Calculadora", icon: "calculator", route: "calculadora", displayOrder: 5, visible: 1 },
-  { itemKey: "noticias", label: "Noticias", icon: "news", route: "noticias", displayOrder: 6, visible: 1 },
+  { itemKey: "noticias", label: "Notícias", icon: "news", route: "noticias", displayOrder: 6, visible: 1 },
   { itemKey: "admin", label: "Admin", icon: "shield", route: "admin", displayOrder: 7, visible: 1 },
 ];
 
@@ -23,7 +23,7 @@ const defaultBanks = ["Itaú", "Santander", "Nubank", "PicPay", "Mercado Pago", 
 const defaultProviders = [{ id: "01", name: "Provedor 01", transaction: "R$ 10.000", day: "Ilimitado", featured: true, tag: "PRIORIDADE", image: "/manus-storage/provedor01_10c616aa.png" }, { id: "02", name: "Provedor 02", transaction: "R$ 2.500", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", image: "/manus-storage/provedor02_5ab3ae52.png" }, { id: "03", name: "Provedor 03", transaction: "R$ 9.000", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", image: "/manus-storage/provedor03_cb1a712d.png" }];
 const defaultPdfContent = { title: "Rota de liquidação", subtitle: "Informações para continuidade do fluxo de pagamentos.", documentName: "MTDP_BOX_PIX_PROVEDOR_01.pdf" };
 const defaultPdfDetails = { bank: "Banco Itaú", provider: "Provedor 01", transaction: "R$ 10.000", day: "Ilimitado", priority: "PRIORIDADE", calloutTitle: "Operação protegida", calloutText: "Os parâmetros apresentados seguem a rota selecionada." };
-const defaultShortcuts = [{ id: "pix", title: "PIX", copy: "Escolha banco e provedor", icon: "qr", accent: "lime", meta: "ROTA PRINCIPAL" }, { id: "boleto", title: "BOLETO", copy: "Rota de cobrança", icon: "receipt", accent: "cyan", meta: "CONFIGURAÇÃO" }, { id: "ted", title: "TED", copy: "Rota bancária", icon: "landmark", accent: "blue", meta: "CONFIGURAÇÃO" }, { id: "cartao", title: "Cartão de credito", copy: "Rota de cartão", icon: "card", accent: "blue", meta: "CONFIGURAÇÃO" }];
+const defaultShortcuts = [{ id: "pix", title: "PIX", copy: "Escolha banco e provedor", icon: "qr", accent: "lime", meta: "ROTA PRINCIPAL" }, { id: "boleto", title: "BOLETO", copy: "Rota de cobrança", icon: "receipt", accent: "cyan", meta: "CONFIGURAÇÃO" }, { id: "ted", title: "TED", copy: "Rota bancária", icon: "landmark", accent: "blue", meta: "CONFIGURAÇÃO" }, { id: "cartao", title: "Cartão de crédito", copy: "Rota de cartão", icon: "card", accent: "blue", meta: "CONFIGURAÇÃO" }];
 const defaultSiteCopy = { panelEyebrow: "Visão geral", panelTitle: "Painel", panelDescription: "Acompanhe os principais caminhos da sua operação financeira.", routesLabel: "Rotas de pagamento", routesHint: "selecione o próximo nó", pixHeading: "Escolha o banco", pixDescription: "Selecione o banco de origem para continuar com a operação PIX.", providersHeading: "Escolha o Provedor", providersDescription: "Compare as opções disponíveis e selecione o caminho de liquidação.", pdfHeading: "Informações da operação", pdfDescription: "Confira o documento antes de seguir com a integração." };
 const defaultPixByBank = Object.fromEntries(defaultBanks.map((bank) => [bank, { providers: defaultProviders, pdf: defaultPdfContent, pdfDetails: { ...defaultPdfDetails, bank } }]));
 const defaultSettings = { brandName: "MTDP BOX", panelTitle: "Escolha uma rota.", panelDescription: "Defina o próximo caminho de liquidação." };
@@ -126,6 +126,9 @@ export const appRouter = router({
       const pixByBank = readJsonSetting<Record<string, any>>(settings.pixByBank, defaultPixByBank);
       const cleanedPixByBank = clearPdfReferences(pixByBank, asset.url).pixByBank;
       await saveSetting("pixByBank", JSON.stringify(cleanedPixByBank), ctx.user.id);
+      const paymentModules = readPaymentModules(settings.paymentModules);
+      const cleanedPaymentModules = clearPaymentModulePdfReferences(paymentModules, asset.url).paymentModules;
+      await saveSetting("paymentModules", JSON.stringify(cleanedPaymentModules), ctx.user.id);
       const catalogPdf = readJsonSetting<Record<string, any>>(settings.catalogPdf, defaultPdfContent);
       await saveSetting("catalogPdf", JSON.stringify(clearCatalogPdfReference(catalogPdf, asset.url)), ctx.user.id);
       await deleteMediaAssetById(input.id);

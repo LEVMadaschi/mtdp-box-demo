@@ -8,6 +8,7 @@ const state = {
     ["catalogBanks", JSON.stringify(["Itaú"])],
     ["pixByBank", JSON.stringify({ Itaú: { providers: [{ id: "01", name: "Provedor 01", transaction: "R$ 10.000", day: "Ilimitado", featured: true, tag: "PRIORIDADE", image: "", route: "provedor-01", pdf: { title: "Rota 01", subtitle: "Detalhes", documentName: pdfUrl } }], pdf: { title: "Catálogo", subtitle: "Detalhes", documentName: pdfUrl }, pdfDetails: { bank: "Banco Itaú", provider: "Provedor 01", transaction: "R$ 10.000", day: "Ilimitado", priority: "PRIORIDADE", calloutTitle: "Aviso", calloutText: "Texto" } } })],
     ["catalogPdf", JSON.stringify({ title: "Catálogo", subtitle: "Detalhes", documentName: pdfUrl })],
+    ["paymentModules", JSON.stringify({ boleto: { title: "Boleto", banks: { Itaú: { providers: [{ id: "boleto-01", name: "Boleto", route: "boleto", pdf: { documentName: pdfUrl } }] } } }, ted: { title: "TED", banks: { Itaú: { providers: [{ id: "ted-01", name: "TED", route: "ted", pdf: { documentName: pdfUrl } }] } } }, cartao: { title: "Cartão", banks: { Itaú: { providers: [{ id: "cartao-01", name: "Cartão", route: "cartao", pdf: { documentName: pdfUrl } }] } } } })],
   ]),
   assets: [pdfAsset],
 };
@@ -40,6 +41,10 @@ describe("content.deletePdfAsset integration", () => {
     const publicData = await appRouter.createCaller({ ...adminContext(), user: null }).content.bootstrap();
     expect(adminData.pixByBank["Itaú"].providers[0].pdf.documentName).toBe("");
     expect(publicData.pixByBank["Itaú"].providers[0].pdf.documentName).toBe("");
+    expect(adminData.paymentModules.boleto.banks["Itaú"].providers[0].pdf.documentName).toBe("");
+    expect(adminData.paymentModules.ted.banks["Itaú"].providers[0].pdf.documentName).toBe("");
+    expect(adminData.paymentModules.cartao.banks["Itaú"].providers[0].pdf.documentName).toBe("");
+    expect(publicData.paymentModules.boleto.banks["Itaú"].providers[0].pdf.documentName).toBe("");
     expect(adminData.pdfAssets.some((asset) => asset.url === pdfUrl)).toBe(false);
     expect(publicData.pdfAssets.some((asset) => asset.url === pdfUrl)).toBe(false);
   });

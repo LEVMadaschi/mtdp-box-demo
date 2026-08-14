@@ -311,3 +311,19 @@
 - [x] Organizar campos de banco, provedor, imagem, limites, prioridade e documento na mesma hierarquia visual.
 - [x] Garantir que salvamento e edição continuem independentes por módulo.
 - [x] Validar desktop/mobile e publicar a padronização.
+
+## Auditoria técnica completa
+
+- [x] Revisar arquitetura, tipos, rotas, estado e logs do frontend e backend.
+- [x] Identificar e corrigir bugs funcionais, condições de corrida e inconsistências de persistência.
+- [x] Simplificar duplicações no Home/Admin sem alterar o comportamento público.
+- [x] Padronizar loading, sucesso, erro, textos e acessibilidade.
+- [x] Executar testes, build, revisão visual desktop/mobile e publicar a versão auditada.
+
+### Achados da auditoria
+
+- [x] Corrigir exclusão de PDFs para limpar também referências em BOLETO, TED e Cartão.
+- [x] Centralizar o parser de rotas para evitar duplicação entre o carregamento inicial e o botão voltar.
+- [x] Fazer rotas diretas como /admin, /calculadora e /noticias restaurarem a tela correta após recarregar.
+- [x] Corrigir inconsistências de textos, fallbacks e imagens entre PIX e os módulos.
+- [x] Adicionar regressões para exclusão cross-module e restauração de rotas diretas.
