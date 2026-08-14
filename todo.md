@@ -73,3 +73,10 @@
 - [x] Garantir que a rota PIX leia o PDF atualizado do provedor correto.
 - [x] Adicionar teste de persistência e leitura do PDF individual atualizado.
 - [x] Executar tipos, testes, build e validação visual antes do checkpoint.
+
+## Feedback visual no upload de PDF
+
+- [x] Mostrar animação de carregamento enquanto o PDF é enviado e salvo.
+- [x] Mostrar mensagem de sucesso após a associação do PDF ao provedor.
+- [x] Mostrar mensagem de erro sem perder o estado do formulário.
+- [x] Validar tipos, testes, build e revisão visual do shell após a alteração do Admin.
