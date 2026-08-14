@@ -17,3 +17,9 @@ Próxima etapa: extrair as fórmulas completas e os valores/labels visíveis das
 A tela pública `/calculadora` foi revisada em desktop e mobile. No desktop, a tabela reproduz as colunas de provedor, taxa, base em dólar, base em reais e faixas de 100, 200, 500 e 1000. No mobile, os cartões de base quebram em uma coluna e a tabela permanece em uma área horizontalmente navegável, preservando os cabeçalhos e os resultados.
 
 O Admin foi revisado em desktop e mobile: a nova aba `Calculadora` aparece junto de Conteúdo, PIX, BOLETO, TED, Cartão e Menu; os controles da navegação quebram em duas linhas no mobile sem sobreposição.
+
+## Revisão da correção bidirecional
+
+A calculadora pública agora apresenta dois blocos independentes: `REAL → DÓLAR` para informar BRL e obter USD por provedor, e `DÓLAR → REAL` para informar USD e obter BRL por provedor. Os cards exibem imagens dos provedores, somente resultados e as bases fixas `US$ 100`, `US$ 200`, `US$ 500` e `US$ 1.000`, sem mostrar a cotação/taxa.
+
+A entrada brasileira aceita valores no formato local, incluindo `9.000,00`, e a revisão mobile confirmou que os dois blocos quebram corretamente em uma coluna e que os resultados continuam acessíveis abaixo.

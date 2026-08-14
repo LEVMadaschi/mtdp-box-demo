@@ -342,3 +342,12 @@
 - [x] Implementar a calculadora pública equivalente à planilha.
 - [x] Adicionar testes de fórmulas, persistência e validação de entradas.
 - [x] Validar desktop/mobile e publicar a calculadora.
+
+## Correção da calculadora bidirecional
+
+- [x] Revisar o modelo atual e alinhar a direção real/dólar ao pedido.
+- [x] Implementar entrada em BRL com resultado em USD por provedor.
+- [x] Implementar entrada em USD com resultado em BRL por provedor.
+- [x] Exibir somente resultados e bases US$ 100, 200, 500 e 1.000, sem cotação/taxa.
+- [x] Mostrar imagens dos provedores e permitir sua edição no Admin.
+- [x] Validar cálculos, testes, desktop/mobile e publicar a correção.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateAll, calculateProvider, defaultCalculatorConfig, normalizeCalculatorConfig, resolveProviderRate } from "./calculator";
+import { calculateAll, calculateProvider, convertBrlToUsd, convertUsdToBrl, defaultCalculatorConfig, normalizeCalculatorConfig, resolveProviderRate } from "./calculator";
 
 describe("calculator rules", () => {
   it("reproduces the main spreadsheet provider rates", () => {
@@ -18,6 +18,14 @@ describe("calculator rules", () => {
     expect(result.baseUsdValue).toBeCloseTo(53738.19, 2);
     expect(result.baseBrlValue).toBeCloseTo(1674.79, 2);
     expect(result.amounts.map((item) => item.value)).toEqual([537.38, 1074.76, 2686.91, 5373.82]);
+  });
+
+  it("converts BRL to USD and USD to BRL by provider", () => {
+    const config = normalizeCalculatorConfig(defaultCalculatorConfig);
+    const provider = config.providers.find((item) => item.id === "safetypay")!;
+    expect(convertBrlToUsd(config, provider, 9000)).toBeCloseTo(1573.59, 2);
+    expect(convertUsdToBrl(config, provider, 100)).toBeCloseTo(571.94, 2);
+    expect(convertUsdToBrl(config, provider, 1000)).toBeCloseTo(5719.4, 2);
   });
 
   it("normalizes editable values and excludes inactive providers", () => {

@@ -1,28 +1,18 @@
-import { Calculator, RefreshCw } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Calculator, ArrowDown, ArrowRightLeft } from "lucide-react";
 import { trpc } from "@/lib/trpc";
-import { calculateAll, normalizeCalculatorConfig } from "@shared/calculator";
+import { convertBrlToUsd, convertUsdToBrl, normalizeCalculatorConfig } from "@shared/calculator";
 
-function money(value: number) {
-  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 2 }).format(value);
-}
-
-function usd(value: number) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value);
-}
-
-function decimal(value: number) {
-  return new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(value);
-}
+function brl(value: number) { return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 2 }).format(value); }
+function usd(value: number) { return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value); }
+function parseValue(value: string) { const cleaned = value.trim().replace(/\s/g, ""); const normalized = cleaned.includes(",") ? cleaned.replace(/\./g, "").replace(",", ".") : cleaned.replace(/,/g, ""); const number = Number(normalized.replace(/[^0-9.-]/g, "")); return Number.isFinite(number) && number >= 0 ? number : 0; }
 
 export function CalculatorPage() {
   const query = trpc.content.bootstrap.useQuery();
   const config = normalizeCalculatorConfig(query.data?.calculatorConfig);
-  const results = calculateAll(config);
-  if (query.isLoading) return <div className="admin-loading"><div className="loading-ring" /><p>Carregando regras da calculadora...</p></div>;
-  return <div className="calculator-page">
-    <div className="page-heading"><div><div className="eyebrow"><span className="eyebrow-line" />OPERAÇÃO / CALCULADORA</div><h1>{config.title}</h1><p>{config.description}</p></div><div className="calculator-chip"><Calculator size={18} /><span>Regras ativas<br /><b>{results.length} provedores</b></span></div></div>
-    <div className="calculator-input-panel"><div><span className="tool-kicker">PARÂMETROS DA PLANILHA</span><h2>Base de conversão</h2><p>Os valores são calculados a partir das regras configuradas no Admin.</p></div><div className="calculator-bases"><div><span>Base em dólar</span><strong>{usd(config.baseUsd)}</strong></div><div><span>Base em reais</span><strong>{money(config.baseBrl)}</strong></div><div><span>Referência de mercado</span><strong>R$ {decimal(config.references.market)}</strong></div></div></div>
-    <section className="calculator-table-wrap"><div className="table-heading"><div><span className="eyebrow-line" /><span>Resultado por provedor</span></div><span>{config.amountLabel}</span></div><div className="calculator-table-scroll"><table><thead><tr><th>Provedor</th><th>{config.rateLabel}</th><th>Base {usd(config.baseUsd)}</th><th>Base {money(config.baseBrl)}</th>{config.amounts.map((amount) => <th key={amount}>{money(amount)}</th>)}</tr></thead><tbody>{results.map((result) => <tr key={result.providerId}><td><strong>{result.providerName}</strong></td><td>R$ {decimal(result.rate)}</td><td>{money(result.baseUsdValue)}</td><td>{money(result.baseBrlValue)}</td>{result.amounts.map((item) => <td key={item.amount}>{money(item.value)}</td>)}</tr>)}</tbody></table></div></section>
-    <div className="calculator-note"><RefreshCw size={16} /><span>A coluna de taxa e os multiplicadores seguem as regras editáveis da planilha. Atualizações feitas pelo Admin refletem após salvar.</span></div>
-  </div>;
+  const [brlInput, setBrlInput] = useState("9000");
+  const [usdInput, setUsdInput] = useState("1000");
+  const providers = useMemo(() => config.providers.filter((provider) => provider.active && provider.name.trim()), [config.providers]);
+  if (query.isLoading) return <div className="admin-loading"><div className="loading-ring" /><p>Carregando calculadora...</p></div>;
+  return <div className="calculator-page"><div className="page-heading"><div><div className="eyebrow"><span className="eyebrow-line" />OPERAÇÃO / CALCULADORA</div><h1>{config.title}</h1><p>{config.description}</p></div><div className="calculator-chip"><Calculator size={18} /><span>Provedores disponíveis<br /><b>{providers.length} opções</b></span></div></div><div className="calculator-direction-grid"><section className="calculator-direction-card brl-direction"><div className="calculator-direction-head"><div><span className="tool-kicker">REAL → DÓLAR</span><h2>Quanto recebo em dólar?</h2><p>Informe um valor em reais e compare o resultado por provedor.</p></div><ArrowRightLeft size={21} /></div><label>Valor em reais<input inputMode="decimal" value={brlInput} onChange={(event) => setBrlInput(event.target.value)} placeholder="Ex.: 9.000,00" /></label></section><section className="calculator-direction-card usd-direction"><div className="calculator-direction-head"><div><span className="tool-kicker">DÓLAR → REAL</span><h2>Quanto pago em reais?</h2><p>Informe um valor em dólar e compare o resultado por provedor.</p></div><ArrowRightLeft size={21} /></div><label>Valor em dólar<input inputMode="decimal" value={usdInput} onChange={(event) => setUsdInput(event.target.value)} placeholder="Ex.: 1.000,00" /></label></section></div><section className="calculator-results"><div className="table-heading"><div><span className="eyebrow-line" /><span>Resultado por provedor</span></div><span>Valores calculados</span></div><div className="calculator-provider-results">{providers.map((provider) => { const brlValue = parseValue(brlInput); const usdValue = parseValue(usdInput); return <article className="calculator-result-card" key={provider.id}><div className="calculator-result-identity"><div className="calculator-provider-image">{provider.image ? <img src={provider.image} alt={`Logo de ${provider.name}`} /> : <span>{provider.name.slice(0, 2).toUpperCase()}</span>}</div><strong>{provider.name}</strong></div><div className="calculator-result-columns"><div><span>Resultado em dólar</span><b>{usd(convertBrlToUsd(config, provider, brlValue))}</b></div><div><span>Resultado em reais</span><b>{brl(convertUsdToBrl(config, provider, usdValue))}</b></div></div><div className="calculator-base-values"><span>Base em dólar</span>{[100, 200, 500, 1000].map((amount) => <div key={amount}><strong>{amount === 1000 ? "US$ 1.000" : `US$ ${amount}`}</strong><b>{brl(convertUsdToBrl(config, provider, amount))}</b></div>)}</div></article>; })}</div></section><div className="calculator-note"><ArrowDown size={16} /><span>As taxas internas ficam ocultas. A tela exibe somente os resultados da conversão e as bases operacionais em dólar.</span></div></div>;
 }

@@ -15,6 +15,7 @@ export type CalculatorProvider = {
   markupPercent?: number;
   aliasOf?: string;
   active: boolean;
+  image?: string;
 };
 
 export type CalculatorConfig = {
@@ -48,14 +49,14 @@ export const defaultCalculatorConfig: CalculatorConfig = {
   references: { market: 5.2173, previousClose: 5.1884, secondary: 0.8644, ccReference: 6.0349 },
   amounts: [100, 200, 500, 1000],
   providers: [
-    { id: "cc", name: "CC", rateMode: "composite", rate: 0, markupPercent: 6.38, active: true },
-    { id: "payretailers", name: "PayRetailers", rateMode: "marketMarkup", rate: 0, markupPercent: 3, active: true },
-    { id: "safetypay", name: "SafetyPay", rateMode: "fixed", rate: 5.7194, active: true },
-    { id: "pagsmile", name: "PagSmile", rateMode: "marketMarkup", rate: 0, markupPercent: 8.5, active: true },
-    { id: "zmg", name: "ZMG", rateMode: "alias", rate: 0, aliasOf: "payretailers", active: true },
-    { id: "paypros", name: "PayPros", rateMode: "fixed", rate: 5.4072, active: true },
-    { id: "luxtak", name: "Luxtak", rateMode: "marketMarkup", rate: 0, markupPercent: 5, active: true },
-    { id: "nuvei", name: "Nuvei", rateMode: "marketMarkup", rate: 0, markupPercent: 2.9, active: true },
+    { id: "cc", name: "CC", rateMode: "composite", rate: 0, markupPercent: 6.38, active: true, image: "/manus-storage/provedor01_10c616aa.png" },
+    { id: "payretailers", name: "PayRetailers", rateMode: "marketMarkup", rate: 0, markupPercent: 3, active: true, image: "/manus-storage/provedor02_5ab3ae52.png" },
+    { id: "safetypay", name: "SafetyPay", rateMode: "fixed", rate: 5.7194, active: true, image: "/manus-storage/provedor03_cb1a712d.png" },
+    { id: "pagsmile", name: "PagSmile", rateMode: "marketMarkup", rate: 0, markupPercent: 8.5, active: true, image: "/manus-storage/provedor01_10c616aa.png" },
+    { id: "zmg", name: "ZMG", rateMode: "alias", rate: 0, aliasOf: "payretailers", active: true, image: "/manus-storage/provedor02_5ab3ae52.png" },
+    { id: "paypros", name: "PayPros", rateMode: "fixed", rate: 5.4072, active: true, image: "/manus-storage/provedor03_cb1a712d.png" },
+    { id: "luxtak", name: "Luxtak", rateMode: "marketMarkup", rate: 0, markupPercent: 5, active: true, image: "/manus-storage/provedor01_10c616aa.png" },
+    { id: "nuvei", name: "Nuvei", rateMode: "marketMarkup", rate: 0, markupPercent: 2.9, active: true, image: "/manus-storage/provedor02_5ab3ae52.png" },
   ],
 };
 
@@ -84,6 +85,15 @@ export function calculateProvider(config: CalculatorConfig, provider: Calculator
     baseBrlValue: rate > 0 ? round(config.baseBrl / rate, 2) : 0,
     amounts: config.amounts.map((amount) => ({ amount, value: round(amount * rate, 2) })),
   };
+}
+
+export function convertBrlToUsd(config: CalculatorConfig, provider: CalculatorProvider, brl: number): number {
+  const rate = resolveProviderRate(config, provider);
+  return rate > 0 ? round(Math.max(0, brl) / rate, 2) : 0;
+}
+
+export function convertUsdToBrl(config: CalculatorConfig, provider: CalculatorProvider, usd: number): number {
+  return round(Math.max(0, usd) * resolveProviderRate(config, provider), 2);
 }
 
 export function calculateAll(config: CalculatorConfig): CalculatorResult[] {
