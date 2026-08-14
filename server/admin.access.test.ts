@@ -17,6 +17,7 @@ describe("content admin authorization", () => {
     await expect(caller.content.adminData()).rejects.toMatchObject({ code: "FORBIDDEN" });
     await expect(caller.content.updateSetting({ key: "panelTitle", value: "Escolha uma rota." })).rejects.toMatchObject({ code: "FORBIDDEN" });
     await expect(caller.content.uploadAsset({ assetKey: "site-upload", fileName: "x.txt", mimeType: "text/plain", base64: "eA==" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(caller.content.deletePdfAsset({ id: 1 })).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
 
   it("allows an administrator to persist the current operational configuration", async () => {
@@ -52,5 +53,12 @@ describe("content admin authorization", () => {
     expect(afterRemoval.pixByBank["Itaú"].providers.some((provider) => provider.id === "test-extra")).toBe(false);
     const navigation = await caller.content.updateNavigation({ items: current.navigation.map(({ itemKey, label, icon, route, displayOrder, visible }) => ({ itemKey, label, icon, route, displayOrder, visible })) });
     expect(navigation.success).toBe(true);
+    const addedBank = { ...afterRemoval.pixByBank, "Banco de teste": { providers: [], pdf: { title: "", subtitle: "", documentName: "" }, pdfDetails: { bank: "Banco de teste", provider: "", transaction: "", day: "", priority: "", calloutTitle: "", calloutText: "" } } };
+    await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(addedBank) });
+    const bankReread = await caller.content.bootstrap();
+    expect(bankReread.pixByBank["Banco de teste"]).toBeDefined();
+    await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(afterRemoval.pixByBank) });
+    const bankRemoved = await caller.content.bootstrap();
+    expect(bankRemoved.pixByBank["Banco de teste"]).toBeUndefined();
   });
 });

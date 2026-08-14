@@ -67,3 +67,14 @@ export async function listMediaAssets() {
   const db = await getDb(); if (!db) return [];
   return db.select().from(mediaAssets).orderBy(desc(mediaAssets.createdAt));
 }
+
+export async function getMediaAssetById(id: number) {
+  const db = await getDb(); if (!db) return undefined;
+  const result = await db.select().from(mediaAssets).where(eq(mediaAssets.id, id)).limit(1);
+  return result[0];
+}
+
+export async function deleteMediaAssetById(id: number) {
+  const db = await getDb(); if (!db) throw new Error("Database unavailable");
+  await db.delete(mediaAssets).where(eq(mediaAssets.id, id));
+}

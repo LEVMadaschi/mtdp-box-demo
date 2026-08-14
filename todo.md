@@ -125,3 +125,24 @@
 
 - [x] Adicionar teste de integração/regressão para a resolução da rota pública e para `PdfScreen` usar o `pdf.documentName` atualizado.
 - [x] Validar no navegador autenticado as abas Conteúdo e Menu, incluindo salvamento após a simplificação.
+
+## Gestão de provedores e PDFs
+
+- [ ] Adicionar procedimento protegido para criar provedor com dados essenciais e rota única.
+- [ ] Adicionar procedimento protegido para excluir provedor com confirmação e limpeza da associação correspondente.
+- [x] Adicionar procedimento protegido para excluir PDF enviado e remover associações que apontem para ele.
+- [x] Adicionar botões simples no Admin para adicionar/excluir provedor e excluir PDF.
+- [x] Cobrir os novos procedimentos com testes de autorização e integridade do catálogo.
+- [x] Validar visualmente os controles, executar tipos, testes e build.
+
+## Gestão de bancos PIX
+
+- [x] Adicionar botão e formulário simples para cadastrar banco no catálogo PIX.
+- [x] Adicionar botão para excluir banco com confirmação e proteção contra exclusão acidental.
+- [x] Garantir que bancos adicionados/removidos sejam persistidos e refletidos no fluxo público.
+- [x] Cobrir bancos, provedores e PDFs com testes de integridade, tipos, build e revisão visual.
+
+## Validação autenticada dos controles de catálogo
+
+- [ ] Testar no Admin publicado adicionar/excluir banco e confirmar persistência após releitura.
+- [ ] Testar adicionar/excluir provedor e excluir PDF com confirmação, associação limpa e biblioteca atualizada.

@@ -3,8 +3,9 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { adminProcedure, publicProcedure, router } from "./_core/trpc";
-import { listMediaAssets, listNavigation, listSettings, saveMediaAsset, saveNavigation, saveSetting } from "./db";
+import { deleteMediaAssetById, getMediaAssetById, listMediaAssets, listNavigation, listSettings, saveMediaAsset, saveNavigation, saveSetting } from "./db";
 import { storagePut } from "./storage";
+import { clearCatalogPdfReference, clearPdfReferences } from "./pdf-references";
 
 const defaultNavigation = [
   { itemKey: "painel", label: "Painel", icon: "grid", route: "painel", displayOrder: 0, visible: 1 },
@@ -70,6 +71,39 @@ export const appRouter = router({
       await saveMediaAsset({ assetKey: mediaAssetKey, storageKey: uploaded.key, url: uploaded.url, fileName: input.fileName, mimeType: input.mimeType, createdBy: ctx.user.id });
       await saveSetting(`asset.${input.assetKey}`, uploaded.url, ctx.user.id);
       return { success: true, ...uploaded } as const;
+    }),
+    upsertProvider: adminProcedure.input(z.object({ bank: z.string().min(1).max(120), provider: z.record(z.string(), z.any()) })).mutation(async ({ input, ctx }) => {
+      const settings = Object.fromEntries((await listSettings()).map((item) => [item.settingKey, item.settingValue]));
+      const pixByBank = readJsonSetting<Record<string, any>>(settings.pixByBank, defaultPixByBank);
+      const current = pixByBank[input.bank] ?? { providers: [], pdf: defaultPdfContent, pdfDetails: { ...defaultPdfDetails, bank: input.bank } };
+      const providers = [...(current.providers ?? [])];
+      const index = providers.findIndex((provider: any) => provider.id === input.provider.id);
+      if (index >= 0) providers[index] = input.provider;
+      else providers.push(input.provider);
+      await saveSetting("pixByBank", JSON.stringify({ ...pixByBank, [input.bank]: { ...current, providers } }), ctx.user.id);
+      return { success: true, provider: input.provider } as const;
+    }),
+    deleteProvider: adminProcedure.input(z.object({ bank: z.string().min(1).max(120), providerId: z.string().min(1).max(120) })).mutation(async ({ input, ctx }) => {
+      const settings = Object.fromEntries((await listSettings()).map((item) => [item.settingKey, item.settingValue]));
+      const pixByBank = readJsonSetting<Record<string, any>>(settings.pixByBank, defaultPixByBank);
+      const current = pixByBank[input.bank];
+      if (!current) throw new Error("Banco não encontrado");
+      const providers = (current.providers ?? []).filter((provider: any) => provider.id !== input.providerId);
+      if (providers.length === 0) throw new Error("Mantenha pelo menos um provedor nesta rota");
+      await saveSetting("pixByBank", JSON.stringify({ ...pixByBank, [input.bank]: { ...current, providers } }), ctx.user.id);
+      return { success: true } as const;
+    }),
+    deletePdfAsset: adminProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ input, ctx }) => {
+      const asset = await getMediaAssetById(input.id);
+      if (!asset || asset.mimeType !== "application/pdf") throw new Error("PDF não encontrado");
+      const settings = Object.fromEntries((await listSettings()).map((item) => [item.settingKey, item.settingValue]));
+      const pixByBank = readJsonSetting<Record<string, any>>(settings.pixByBank, defaultPixByBank);
+      const cleanedPixByBank = clearPdfReferences(pixByBank, asset.url).pixByBank;
+      await saveSetting("pixByBank", JSON.stringify(cleanedPixByBank), ctx.user.id);
+      const catalogPdf = readJsonSetting<Record<string, any>>(settings.catalogPdf, defaultPdfContent);
+      await saveSetting("catalogPdf", JSON.stringify(clearCatalogPdfReference(catalogPdf, asset.url)), ctx.user.id);
+      await deleteMediaAssetById(input.id);
+      return { success: true, clearedUrl: asset.url } as const;
     }),
   }),
 });
