@@ -371,3 +371,10 @@
 - [x] Conferir os textos aplicados no título, descrição e atalhos do Painel.
 - [x] Corrigir manualmente o rótulo da seção para “Opções de pagamento:”.
 - [x] Validar layout, testes e publicar novo checkpoint.
+
+## Busca de bancos em BOLETO, TED e Cartão
+
+- [x] Localizar a lista pública de bancos dos três módulos.
+- [x] Adicionar campo de busca e filtrar por nome.
+- [x] Exibir estado vazio quando não houver correspondências.
+- [x] Validar desktop/mobile, testes e publicar.
