@@ -506,3 +506,9 @@
 - [x] Conferir a estrutura atual dos provedores PIX e os dados do SAFETYPAY no BOLETO.
 - [x] Adicionar SAFETYPAY como quarto provedor em todos os bancos PIX com baixa prioridade.
 - [x] Validar a rota e o PDF, executar testes e publicar.
+
+## Correção do destaque laranja do SAFETYPAY no PIX
+
+- [x] Verificar por que o card do SAFETYPAY no PIX não recebeu o destaque completo.
+- [x] Aplicar borda, fundo, rótulo e limite diário em laranja.
+- [x] Validar PIX, executar testes e publicar.
