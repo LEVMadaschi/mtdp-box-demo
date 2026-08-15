@@ -592,3 +592,9 @@
 - [x] Auditar hierarquia visual, contraste, espaçamento e destaque das ações principais.
 - [x] Refinar layout, tipografia, estados de interação e cartões de rotas.
 - [x] Validar desktop/mobile, executar testes e publicar a revisão estética.
+
+## Diferenciação visual das opções de pagamento
+
+- [x] Remover os blocos Rota principal, Status e Provedor prioritário da tela inicial.
+- [x] Aplicar cores e destaques distintos para PIX, BOLETO, TED e Cartão de crédito.
+- [x] Validar visualmente, executar testes e publicar a alteração.
