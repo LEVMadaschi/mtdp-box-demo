@@ -71,3 +71,7 @@ O contêiner dos provedores passou a centralizar explicitamente a imagem nos doi
 ## Escala e centralização final da logo Pay+Pros
 
 A logo Pay+Pros passou a usar recorte central no próprio quadro branco, sem padding interno, aproximando o resultado da referência enviada: marca maior, centralizada e sem deformação. A revisão em BOLETO e TED confirmou o enquadramento em desktop; os demais módulos compartilham a mesma regra CSS.
+
+## Substituição da imagem Pay+Pros
+
+A nova imagem enviada foi armazenada em `/manus-storage/pasted_file_JanK8t_image_1a7cf841.png` e substituiu a imagem anterior em todos os Provedores 01 de PIX, BOLETO e TED. Foram confirmadas 29 ocorrências no PIX e 34 no conjunto BOLETO/TED. Os seletores CSS foram atualizados para manter o recorte central e o enquadramento ampliado. A revisão visual em BOLETO e TED confirmou a nova marca sem alterar os demais provedores.

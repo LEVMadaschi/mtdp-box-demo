@@ -303,12 +303,8 @@ button:active { transform:scale(.98); }
 .bank-image-url input{margin-top:.35rem}
 @media (max-width:640px){.bank-image-url{flex-basis:100%;min-width:100%}}
 
-/* Enquadramento da logo Pay+Pros nos cards de provedores */
+/* Pay+Pros: recorte central para aproximar o enquadramento da referência */
 .provider-image{align-items:center;justify-items:center}
 .provider-image img{display:block;margin:auto;object-position:50% 50%}
-.provider-image img[src*="pasted_file_H7alL6_image_94e7943b.png"]{transform:translateY(-3px)}
-.provider-card:hover .provider-image img[src*="pasted_file_H7alL6_image_94e7943b.png"]{transform:translateY(-3px) scale(1.06)}
-
-/* Pay+Pros: recorte central para aproximar o enquadramento da referência */
-.provider-image img[src*="pasted_file_H7alL6_image_94e7943b.png"]{padding:0;object-fit:cover;object-position:50% 50%;transform:none}
-.provider-card:hover .provider-image img[src*="pasted_file_H7alL6_image_94e7943b.png"]{transform:scale(1.03)}
+.provider-image img[src*="pasted_file_JanK8t_image_1a7cf841.png"]{padding:0;object-fit:cover;object-position:50% 50%;transform:none}
+.provider-card:hover .provider-image img[src*="pasted_file_JanK8t_image_1a7cf841.png"]{transform:scale(1.03)}

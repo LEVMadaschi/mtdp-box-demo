@@ -429,3 +429,9 @@
 - [x] Conferir o enquadramento atual da marca dentro do card.
 - [x] Ampliar a logo e centralizar o conjunto visual sem deformação.
 - [x] Validar desktop/mobile, testes e publicar.
+
+## Substituição da imagem Pay+Pros
+
+- [x] Armazenar a nova imagem enviada.
+- [x] Atualizar o Provedor 01 de PIX, BOLETO e TED para a nova referência.
+- [x] Validar centralização, desktop/mobile, testes e publicar.
