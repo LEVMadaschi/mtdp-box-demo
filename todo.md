@@ -483,3 +483,9 @@
 - [x] Conferir nome, imagem e limites atuais do Provedor 02 em todos os bancos BOLETO.
 - [x] Renomear o Provedor 02 para SAFETYPAY e ajustar 9.000 USD por transação e por dia.
 - [x] Corrigir o recorte da imagem, validar o catálogo BOLETO e publicar.
+
+## Remoção do segundo provedor TED
+
+- [x] Conferir a quantidade e os identificadores dos provedores TED.
+- [x] Remover o segundo provedor de todos os bancos TED.
+- [x] Validar a tela TED, rotas e PDFs, executar testes e publicar.
