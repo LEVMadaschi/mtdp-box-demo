@@ -51,3 +51,7 @@ A exclusão de bancos do PIX também passou a persistir imediatamente, atualizan
 PIX, BOLETO, TED e Cartão de crédito usam agora seleção ordenada de bancos, seleção de provedor consistente, ações de adicionar/excluir protegidas por carregamento e confirmação, e mensagens de salvamento alinhadas. Bancos novos nos módulos recebem os provedores padrão da rota selecionada em vez de começar com uma lista vazia. O Cartão, TED e BOLETO passaram a permitir editar a URL da logo do banco com prévia e fallback de iniciais, mantendo o mesmo padrão visual do PIX.
 
 Também foram uniformizados os rótulos “Adicionar provedor” e “Excluir provedor”, a detecção de nomes duplicados ignora diferenças de maiúsculas/minúsculas, e a seleção preserva o módulo atual após atualização. TypeScript, build, 29 testes e revisão visual desktop/mobile do editor compartilhado foram concluídos.
+
+## Inclusão de bancos no TED
+
+Santander e Banco do Brasil foram adicionados ao módulo TED, clonando os provedores padrão da rota existente e ajustando a referência do banco nos PDFs. As logos persistidas reutilizadas foram `/manus-storage/santander_de183532.png` e `/manus-storage/banco-do-brasil_759c4744.png`. A lista pública ficou ordenada como Banco do Brasil, Bradesco e Santander. Revisão desktop/mobile confirmou enquadramento, nomes e busca funcionando.

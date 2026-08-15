@@ -399,3 +399,9 @@
 - [x] Corrigir inconsistências de estado, persistência, uploads, PDFs e mensagens.
 - [x] Padronizar visual e acessibilidade dos quatro editores.
 - [x] Validar fluxos públicos, desktop/mobile, testes e publicar.
+
+## Bancos adicionais no TED
+
+- [x] Conferir se Santander e Banco do Brasil já existem no TED e localizar suas logos.
+- [x] Adicionar os bancos ausentes com provedores padrão e imagens existentes.
+- [x] Validar ordenação, busca, persistência, visual e publicar.
