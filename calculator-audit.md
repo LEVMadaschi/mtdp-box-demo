@@ -55,3 +55,7 @@ Também foram uniformizados os rótulos “Adicionar provedor” e “Excluir pr
 ## Inclusão de bancos no TED
 
 Santander e Banco do Brasil foram adicionados ao módulo TED, clonando os provedores padrão da rota existente e ajustando a referência do banco nos PDFs. As logos persistidas reutilizadas foram `/manus-storage/santander_de183532.png` e `/manus-storage/banco-do-brasil_759c4744.png`. A lista pública ficou ordenada como Banco do Brasil, Bradesco e Santander. Revisão desktop/mobile confirmou enquadramento, nomes e busca funcionando.
+
+## Autoria no rodapé
+
+A mensagem “Desenvolvido por: Eduardo Vulcanis” foi aplicada no cartão inferior da barra lateral. A verificação desktop/mobile não mostrou quebra ou sobreposição; em mobile o rodapé fica acessível pelo menu lateral quando aberto.
