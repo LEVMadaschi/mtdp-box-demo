@@ -489,3 +489,9 @@
 - [x] Conferir a quantidade e os identificadores dos provedores TED.
 - [x] Remover o segundo provedor de todos os bancos TED.
 - [x] Validar a tela TED, rotas e PDFs, executar testes e publicar.
+
+## Sinalização de baixa prioridade do SAFETYPAY
+
+- [x] Conferir o campo de prioridade do SAFETYPAY nos bancos BOLETO.
+- [x] Aplicar borda laranja e o rótulo BAIXA PRIORIDADE nos cards do SAFETYPAY.
+- [x] Validar todos os bancos BOLETO, executar testes e publicar.
