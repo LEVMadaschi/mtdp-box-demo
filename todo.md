@@ -435,3 +435,9 @@
 - [x] Armazenar a nova imagem enviada.
 - [x] Atualizar o Provedor 01 de PIX, BOLETO e TED para a nova referência.
 - [x] Validar centralização, desktop/mobile, testes e publicar.
+
+## Renomeação do Provedor 01 para PAYPROS
+
+- [x] Conferir ocorrências do Provedor 01 em PIX, BOLETO e TED.
+- [x] Renomear o provedor e os textos derivados para PAYPROS em todos os bancos.
+- [x] Validar rotas, PDFs, telas, testes e publicar.
