@@ -532,3 +532,9 @@
 - [x] Corrigir o fluxo para não limitar o status ao banco selecionado.
 - [x] Aplicar Ativo/Fora do ar em todos os bancos do módulo PIX, BOLETO ou TED escolhido.
 - [x] Validar persistência, telas públicas, testes e publicação.
+
+## Aba exclusiva de status no Admin
+
+- [x] Criar uma aba Status dos provedores no Admin.
+- [x] Mover para ela os controles Ativo/Fora do ar de PIX, BOLETO e TED.
+- [x] Remover o controle duplicado das abas de configuração e validar todos os módulos.
