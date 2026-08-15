@@ -512,3 +512,10 @@
 - [x] Verificar por que o card do SAFETYPAY no PIX não recebeu o destaque completo.
 - [x] Aplicar borda, fundo, rótulo e limite diário em laranja.
 - [x] Validar PIX, executar testes e publicar.
+
+## LOCAL PAYMENT SOLUTIONS exclusivo WBS no PIX
+
+- [x] Preparar e armazenar a imagem enviada com enquadramento padronizado.
+- [x] Adicionar LOCAL PAYMENT SOLUTIONS logo abaixo do PAYPROS em todos os bancos PIX.
+- [x] Aplicar 5.000 USD por transação, Ilimitado por dia, EXCLUSIVO WBS e destaque laranja.
+- [x] Validar rota, PDF, testes e publicar.
