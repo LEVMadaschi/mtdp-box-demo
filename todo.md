@@ -575,3 +575,8 @@
 - [x] Auditar os assets atuais e separar logos com margens, escala ou recorte inadequados.
 - [x] Refazer ou tratar os logos problemáticos preservando as marcas e aplicar um padrão estético único.
 - [x] Reaplicar nas quatro abas, validar visualmente, executar testes e publicar.
+
+## Destaque da assinatura do rodapé
+
+- [x] Dar mais destaque visual a “Desenvolvido por: Eduardo Vulcanis”, preservando contraste, hierarquia e responsividade.
+- [x] Validar a alteração visual, executar testes e publicar.
