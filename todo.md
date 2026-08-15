@@ -411,3 +411,9 @@
 - [x] Confirmar o texto “Desenvolvido por: Eduardo Vulcanis”.
 - [x] Validar desktop/mobile, tipos e testes.
 - [x] Publicar novo checkpoint.
+
+## Logo Pay+Pros no Provedor 01
+
+- [x] Confirmar a referência da imagem enviada e a estrutura dos provedores.
+- [x] Associar a imagem ao Provedor 01 de todos os bancos em PIX, BOLETO e TED.
+- [x] Validar exibição nos três módulos, desktop/mobile, testes e publicar.

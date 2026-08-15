@@ -59,3 +59,7 @@ Santander e Banco do Brasil foram adicionados ao módulo TED, clonando os proved
 ## Autoria no rodapé
 
 A mensagem “Desenvolvido por: Eduardo Vulcanis” foi aplicada no cartão inferior da barra lateral. A verificação desktop/mobile não mostrou quebra ou sobreposição; em mobile o rodapé fica acessível pelo menu lateral quando aberto.
+
+## Logo Pay+Pros nos Provedores 01
+
+A imagem Pay+Pros foi armazenada em `/manus-storage/pasted_file_H7alL6_image_94e7943b.png` e aplicada ao primeiro provedor de todos os bancos dos catálogos PIX, BOLETO e TED. A verificação persistente confirmou 29 ocorrências no PIX, 30 no BOLETO e 4 no TED. As listas públicas permaneceram ordenadas e os cards continuaram alinhados em desktop; os demais provedores e PDFs não foram alterados.
