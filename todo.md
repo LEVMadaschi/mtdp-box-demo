@@ -544,3 +544,9 @@
 - [x] Simplificar a composição e reduzir a sensação de confusão.
 - [x] Reorganizar seletores, estado atual e ações em uma hierarquia clara.
 - [x] Validar responsividade, testes e publicação.
+
+## Primeiro provedor Cartão como CARTÃO AMARELO
+
+- [x] Preparar e armazenar a nova imagem com recorte limpo.
+- [x] Renomear o primeiro provedor para CARTÃO AMARELO em todos os bancos Cartão.
+- [x] Atualizar textos derivados, validar rotas, testes e publicar.
