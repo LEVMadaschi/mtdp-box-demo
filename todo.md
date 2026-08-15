@@ -569,3 +569,9 @@
 - [x] Auditar os logos atuais e identificar recortes, margens e proporções inconsistentes.
 - [x] Aplicar um padrão único de enquadramento, tamanho, fundo e alinhamento em PIX, BOLETO, TED e Cartão.
 - [x] Validar visualmente os quatro módulos, executar testes e publicar.
+
+## Refação estética dos logos dos bancos
+
+- [x] Auditar os assets atuais e separar logos com margens, escala ou recorte inadequados.
+- [x] Refazer ou tratar os logos problemáticos preservando as marcas e aplicar um padrão estético único.
+- [x] Reaplicar nas quatro abas, validar visualmente, executar testes e publicar.
