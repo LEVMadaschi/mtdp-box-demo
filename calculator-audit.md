@@ -33,3 +33,9 @@ No mobile, a entrada e o seletor permanecem em uma coluna e a tabela mantém os 
 ## Busca de bancos em BOLETO, TED e Cartão
 
 Foi adicionada uma busca no cabeçalho das três telas de seleção de bancos. O filtro ignora diferenças de maiúsculas, minúsculas e acentos, e exibe uma mensagem clara quando não há correspondências. Em desktop, o campo fica alinhado ao cabeçalho; em mobile, ocupa uma linha própria antes da grade de bancos. A busca foi validada visualmente nos três módulos.
+
+## Expansão do Cartão de crédito
+
+A lista enviada foi comparada ao catálogo persistido. Os nomes equivalentes já existentes foram preservados: Pag Bank/PagBank, Banco Votorantim/BV, Banco BTG/BTG, Banco Pan/PAN e Banco BRD Brasília/BRB. Banco do Brasil apareceu duas vezes na lista e foi mantido uma única vez.
+
+Foram adicionados os ausentes `Atacadão`, `Ailos Cooperativa Sicoob` e `Carrefour`, cada um com os provedores padrão do módulo e logo própria. As logos foram preparadas em canvas quadrado com fundo branco, mantendo o mesmo enquadramento dos demais cards. A revisão desktop/mobile confirmou que nomes longos quebram sem sobrepor os elementos.

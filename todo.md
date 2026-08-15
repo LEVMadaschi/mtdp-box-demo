@@ -378,3 +378,10 @@
 - [x] Adicionar campo de busca e filtrar por nome.
 - [x] Exibir estado vazio quando não houver correspondências.
 - [x] Validar desktop/mobile, testes e publicar.
+
+## Bancos adicionais no Cartão de crédito
+
+- [x] Comparar a lista solicitada, normalizando nomes e removendo duplicados.
+- [x] Adicionar ao Cartão os bancos ausentes com configuração inicial de provedores.
+- [x] Associar logos correspondentes e padronizar o enquadramento das imagens.
+- [x] Validar catálogo, busca, responsividade, testes e publicar.
