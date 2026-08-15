@@ -45,3 +45,9 @@ Foram adicionados os ausentes `Atacadão`, `Ailos Cooperativa Sicoob` e `Carrefo
 Foi corrigido um problema de seleção após salvar: o Admin podia restaurar sempre o primeiro banco do BOLETO mesmo quando a edição estava em TED ou Cartão. Agora a seleção atual é preservada por módulo; se o banco removido era o selecionado, o próximo banco é escolhido em ordem alfabética e o primeiro provedor válido é selecionado automaticamente.
 
 A exclusão de bancos do PIX também passou a persistir imediatamente, atualizando `pixByBank` e `catalogBanks`, com confirmação, estado de carregamento, mensagem de sucesso/erro e atualização do catálogo público. Os botões de exclusão foram desabilitados durante operações e quando não há banco válido. Revisão visual desktop/mobile concluída.
+
+## Auditoria completa das abas Admin
+
+PIX, BOLETO, TED e Cartão de crédito usam agora seleção ordenada de bancos, seleção de provedor consistente, ações de adicionar/excluir protegidas por carregamento e confirmação, e mensagens de salvamento alinhadas. Bancos novos nos módulos recebem os provedores padrão da rota selecionada em vez de começar com uma lista vazia. O Cartão, TED e BOLETO passaram a permitir editar a URL da logo do banco com prévia e fallback de iniciais, mantendo o mesmo padrão visual do PIX.
+
+Também foram uniformizados os rótulos “Adicionar provedor” e “Excluir provedor”, a detecção de nomes duplicados ignora diferenças de maiúsculas/minúsculas, e a seleção preserva o módulo atual após atualização. TypeScript, build, 29 testes e revisão visual desktop/mobile do editor compartilhado foram concluídos.

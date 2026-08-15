@@ -392,3 +392,10 @@
 - [x] Corrigir confirmação, seleção após exclusão e estados de carregamento.
 - [x] Garantir sincronização das listas públicas após remover banco.
 - [x] Validar desktop/mobile, testes e publicar.
+
+## Auditoria completa das abas Admin
+
+- [x] Comparar PIX, BOLETO, TED e Cartão em seleção, ações e campos editáveis.
+- [x] Corrigir inconsistências de estado, persistência, uploads, PDFs e mensagens.
+- [x] Padronizar visual e acessibilidade dos quatro editores.
+- [x] Validar fluxos públicos, desktop/mobile, testes e publicar.
