@@ -385,3 +385,10 @@
 - [x] Adicionar ao Cartão os bancos ausentes com configuração inicial de provedores.
 - [x] Associar logos correspondentes e padronizar o enquadramento das imagens.
 - [x] Validar catálogo, busca, responsividade, testes e publicar.
+
+## Correção da exclusão de bancos no Admin
+
+- [x] Revisar seleção de módulo, banco e estado dos botões de exclusão.
+- [x] Corrigir confirmação, seleção após exclusão e estados de carregamento.
+- [x] Garantir sincronização das listas públicas após remover banco.
+- [x] Validar desktop/mobile, testes e publicar.

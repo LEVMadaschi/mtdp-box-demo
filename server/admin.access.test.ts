@@ -83,18 +83,21 @@ describe("content admin authorization", () => {
     const caller = appRouter.createCaller(contextFor("admin"));
     const original = await caller.content.adminData();
     const modules = original.paymentModules;
+    const boletoBank = Object.keys(modules.boleto.banks)[0];
+    const tedBank = Object.keys(modules.ted.banks)[0];
+    const cartaoBank = Object.keys(modules.cartao.banks)[0];
     const changed = {
       ...modules,
-      boleto: { ...modules.boleto, banks: { ...modules.boleto.banks, Itaú: { ...modules.boleto.banks.Itaú, providers: modules.boleto.banks.Itaú.providers.map((option: any, index: number) => index === 0 ? { ...option, route: "boleto-regression", pdf: { ...option.pdf, documentName: "boleto-regression.pdf" } } : option) } } },
-      ted: { ...modules.ted, banks: { ...modules.ted.banks, Itaú: { ...modules.ted.banks.Itaú, providers: modules.ted.banks.Itaú.providers.map((option: any, index: number) => index === 0 ? { ...option, route: "ted-regression", pdf: { ...option.pdf, documentName: "ted-regression.pdf" } } : option) } } },
-      cartao: { ...modules.cartao, banks: { ...modules.cartao.banks, Itaú: { ...modules.cartao.banks.Itaú, providers: modules.cartao.banks.Itaú.providers.map((option: any, index: number) => index === 0 ? { ...option, route: "cartao-regression", pdf: { ...option.pdf, documentName: "cartao-regression.pdf" } } : option) } } },
+      boleto: { ...modules.boleto, banks: { ...modules.boleto.banks, [boletoBank]: { ...modules.boleto.banks[boletoBank], providers: modules.boleto.banks[boletoBank].providers.map((option: any, index: number) => index === 0 ? { ...option, route: "boleto-regression", pdf: { ...option.pdf, documentName: "boleto-regression.pdf" } } : option) } } },
+      ted: { ...modules.ted, banks: { ...modules.ted.banks, [tedBank]: { ...modules.ted.banks[tedBank], providers: modules.ted.banks[tedBank].providers.map((option: any, index: number) => index === 0 ? { ...option, route: "ted-regression", pdf: { ...option.pdf, documentName: "ted-regression.pdf" } } : option) } } },
+      cartao: { ...modules.cartao, banks: { ...modules.cartao.banks, [cartaoBank]: { ...modules.cartao.banks[cartaoBank], providers: modules.cartao.banks[cartaoBank].providers.map((option: any, index: number) => index === 0 ? { ...option, route: "cartao-regression", pdf: { ...option.pdf, documentName: "cartao-regression.pdf" } } : option) } } },
     };
     await caller.content.updateSetting({ key: "paymentModules", value: JSON.stringify(changed) });
     const adminReread = await caller.content.adminData();
     const publicReread = await appRouter.createCaller(contextFor("user")).content.bootstrap();
-    expect(adminReread.paymentModules.boleto.banks.Itaú.providers[0]).toMatchObject({ route: "boleto-regression", pdf: { documentName: "boleto-regression.pdf" } });
-    expect(publicReread.paymentModules.ted.banks.Itaú.providers[0]).toMatchObject({ route: "ted-regression", pdf: { documentName: "ted-regression.pdf" } });
-    expect(publicReread.paymentModules.cartao.banks.Itaú.providers[0]).toMatchObject({ route: "cartao-regression", pdf: { documentName: "cartao-regression.pdf" } });
+    expect(adminReread.paymentModules.boleto.banks[boletoBank].providers[0]).toMatchObject({ route: "boleto-regression", pdf: { documentName: "boleto-regression.pdf" } });
+    expect(publicReread.paymentModules.ted.banks[tedBank].providers[0]).toMatchObject({ route: "ted-regression", pdf: { documentName: "ted-regression.pdf" } });
+    expect(publicReread.paymentModules.cartao.banks[cartaoBank].providers[0]).toMatchObject({ route: "cartao-regression", pdf: { documentName: "cartao-regression.pdf" } });
     await caller.content.updateSetting({ key: "paymentModules", value: JSON.stringify(modules) });
   });
 
@@ -105,22 +108,27 @@ describe("content admin authorization", () => {
     expect(Object.keys(modules.boleto.banks).length).toBeGreaterThan(1);
     expect(Object.keys(modules.ted.banks).length).toBeGreaterThan(1);
     expect(Object.keys(modules.cartao.banks).length).toBeGreaterThan(1);
-    const changed = { ...modules, boleto: { ...modules.boleto, banks: { ...modules.boleto.banks, Itaú: { ...modules.boleto.banks.Itaú, providers: modules.boleto.banks.Itaú.providers.map((provider: any, index: number) => index === 0 ? { ...provider, name: "Boleto Itaú Especial", pdf: { ...provider.pdf, documentName: "boleto-itau.pdf" } } : provider) } } } };
+    const independentBank = Object.keys(modules.boleto.banks)[0];
+    const changed = { ...modules, boleto: { ...modules.boleto, banks: { ...modules.boleto.banks, [independentBank]: { ...modules.boleto.banks[independentBank], providers: modules.boleto.banks[independentBank].providers.map((provider: any, index: number) => index === 0 ? { ...provider, name: "Boleto especial", pdf: { ...provider.pdf, documentName: "boleto-itau.pdf" } } : provider) } } } };
     await caller.content.updateSetting({ key: "paymentModules", value: JSON.stringify(changed) });
     const publicData = await appRouter.createCaller(contextFor("user")).content.bootstrap();
-    expect(publicData.paymentModules.boleto.banks.Itaú.providers[0]).toMatchObject({ name: "Boleto Itaú Especial", pdf: { documentName: "boleto-itau.pdf" } });
-    expect(publicData.paymentModules.ted.banks.Itaú.providers[0].name).not.toBe("Boleto Itaú Especial");
+    expect(publicData.paymentModules.boleto.banks[independentBank].providers[0]).toMatchObject({ name: "Boleto especial", pdf: { documentName: "boleto-itau.pdf" } });
+    const tedComparisonBank = Object.keys(publicData.paymentModules.ted.banks)[0];
+    expect(publicData.paymentModules.ted.banks[tedComparisonBank].providers[0].name).not.toBe("Boleto especial");
     await caller.content.updateSetting({ key: "paymentModules", value: JSON.stringify(modules) });
   });
 
   it("resolves public module routes and documents correctly", async () => {
     const caller = appRouter.createCaller(contextFor("user"));
     const bootstrap = await caller.content.bootstrap();
-    const boletoOption = bootstrap.paymentModules.boleto.banks.Itaú.providers[0];
+    const boletoBank = Object.keys(bootstrap.paymentModules.boleto.banks)[0];
+    const tedBank = Object.keys(bootstrap.paymentModules.ted.banks)[0];
+    const cartaoBank = Object.keys(bootstrap.paymentModules.cartao.banks)[0];
+    const boletoOption = bootstrap.paymentModules.boleto.banks[boletoBank].providers[0];
     expect(boletoOption.route).toBeTruthy();
-    const tedOption = bootstrap.paymentModules.ted.banks.Itaú.providers[0];
+    const tedOption = bootstrap.paymentModules.ted.banks[tedBank].providers[0];
     expect(tedOption.route).toBeTruthy();
-    const cartaoOption = bootstrap.paymentModules.cartao.banks.Itaú.providers[0];
+    const cartaoOption = bootstrap.paymentModules.cartao.banks[cartaoBank].providers[0];
     expect(cartaoOption.route).toBeTruthy();
     expect(boletoOption.pdf).toBeDefined();
     expect(tedOption.pdf).toBeDefined();

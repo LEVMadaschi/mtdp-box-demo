@@ -39,3 +39,9 @@ Foi adicionada uma busca no cabeçalho das três telas de seleção de bancos. O
 A lista enviada foi comparada ao catálogo persistido. Os nomes equivalentes já existentes foram preservados: Pag Bank/PagBank, Banco Votorantim/BV, Banco BTG/BTG, Banco Pan/PAN e Banco BRD Brasília/BRB. Banco do Brasil apareceu duas vezes na lista e foi mantido uma única vez.
 
 Foram adicionados os ausentes `Atacadão`, `Ailos Cooperativa Sicoob` e `Carrefour`, cada um com os provedores padrão do módulo e logo própria. As logos foram preparadas em canvas quadrado com fundo branco, mantendo o mesmo enquadramento dos demais cards. A revisão desktop/mobile confirmou que nomes longos quebram sem sobrepor os elementos.
+
+## Correção da exclusão de bancos no Admin
+
+Foi corrigido um problema de seleção após salvar: o Admin podia restaurar sempre o primeiro banco do BOLETO mesmo quando a edição estava em TED ou Cartão. Agora a seleção atual é preservada por módulo; se o banco removido era o selecionado, o próximo banco é escolhido em ordem alfabética e o primeiro provedor válido é selecionado automaticamente.
+
+A exclusão de bancos do PIX também passou a persistir imediatamente, atualizando `pixByBank` e `catalogBanks`, com confirmação, estado de carregamento, mensagem de sucesso/erro e atualização do catálogo público. Os botões de exclusão foram desabilitados durante operações e quando não há banco válido. Revisão visual desktop/mobile concluída.
