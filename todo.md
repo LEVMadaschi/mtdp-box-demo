@@ -538,3 +538,9 @@
 - [x] Criar uma aba Status dos provedores no Admin.
 - [x] Mover para ela os controles Ativo/Fora do ar de PIX, BOLETO e TED.
 - [x] Remover o controle duplicado das abas de configuração e validar todos os módulos.
+
+## Refinamento visual da aba Status
+
+- [x] Simplificar a composição e reduzir a sensação de confusão.
+- [x] Reorganizar seletores, estado atual e ações em uma hierarquia clara.
+- [x] Validar responsividade, testes e publicação.
