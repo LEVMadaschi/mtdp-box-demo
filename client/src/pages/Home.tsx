@@ -17,7 +17,7 @@ type Props = { view: ViewKey; selectedBank?: string; selectedProviderId?: string
 const banks = ["Itaú", "Santander", "Nubank", "PicPay", "Mercado Pago", "Mercantil", "Bradesco", "Inter", "Banco do Brasil", "Caixa", "Sicoob", "PagBank", "C6 Bank", "Sicredi", "Neon", "Porto Seguro", "BV", "BTG", "XP", "Safra", "Banestes", "Banrisul", "Cresol", "PAN", "Digio", "Next", "Agibank", "99 Pay", "BRB"];
 const providers = [
   { id: "01", name: "PAYPROS", image: "/manus-storage/paypros-clean_a5aefc10.png", transaction: "10.000 USD", day: "Ilimitado", featured: true, tag: "PRIORIDADE", route: "provedor-01" },
-  { id: "02", name: "Provedor 02", image: "/manus-storage/provedor02_5ab3ae52.png", transaction: "R$ 2.500", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", route: "provedor-02" },
+  { id: "02", name: "LUXTAK", image: "/manus-storage/luxtak-clean_8edd9a0c.png", transaction: "2.500 USD", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", route: "provedor-02" },
   { id: "03", name: "Provedor 03", image: "/manus-storage/provedor03_cb1a712d.png", transaction: "R$ 9.000", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", route: "provedor-03" },
 ];
 
@@ -97,7 +97,7 @@ function PdfScreen({ onNavigate, selectedBank = "Itaú", selectedProviderId = "0
   const bankConfig = bootstrap.data?.pixByBank?.[selectedBank];
   const activeProvider = (bankConfig?.providers as Array<{ id: string; name: string; image: string; transaction: string; day: string; featured: boolean; tag: string; route?: string; pdf?: { title: string; subtitle: string; documentName: string; provider: string; transaction: string; day: string; priority: string; calloutTitle: string; calloutText: string } }> | undefined)?.find((provider) => provider.id === selectedProviderId);
   const providerPdf = activeProvider?.pdf;
-  const basePdf = bankConfig?.pdf ?? bootstrap.data?.catalogs.pdf ?? { title: "Rota de liquidação", subtitle: "Informações para continuidade do fluxo de pagamentos.", documentName: "MTDP_BOX_PIX_PROVEDOR_01.pdf" };
+  const basePdf = bankConfig?.pdf ?? bootstrap.data?.catalogs.pdf ?? { title: "Rota de liquidação", subtitle: "Informações para continuidade do fluxo de pagamentos.", documentName: "MTDP_BOX_PIX_PAYPROS.pdf" };
   const pdf = { title: providerPdf?.title || basePdf.title, subtitle: providerPdf?.subtitle || basePdf.subtitle, documentName: providerPdf?.documentName || basePdf.documentName };
   const uploadedPdfUrl = /^(https?:\/\/|\/manus-storage\/)/.test(pdf.documentName) ? pdf.documentName : "";
   const pdfLogo = bootstrap.data?.settings["asset.logo"] || "/manus-storage/Logo01_8e972b76.jpg";
