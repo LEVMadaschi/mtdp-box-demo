@@ -447,3 +447,9 @@
 - [x] Armazenar a nova imagem enviada do PAYPROS.
 - [x] Atualizar a imagem do PAYPROS em todos os bancos e módulos.
 - [x] Validar enquadramento, telas, testes e publicar.
+
+## Correção do recorte da imagem do PAYPROS
+
+- [x] Remover a borda preta e preparar uma versão limpa da imagem.
+- [x] Reaplicar a imagem corrigida em todos os bancos e abas.
+- [x] Validar o enquadramento, executar testes e publicar.
