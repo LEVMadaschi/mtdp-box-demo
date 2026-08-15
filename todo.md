@@ -465,3 +465,9 @@
 - [x] Conferir nome, imagem e limites atuais do Provedor 02 em todos os bancos PIX.
 - [x] Renomear o Provedor 02 para LUXTAK e ajustar o limite para 2.500 USD por transação.
 - [x] Corrigir o recorte da imagem, validar o catálogo PIX e publicar.
+
+## Provedor 03 PIX como RAPYD
+
+- [x] Conferir nome, imagem e limites atuais do Provedor 03 em todos os bancos PIX.
+- [x] Renomear o Provedor 03 para RAPYD e ajustar o limite para 9.000 USD por transação.
+- [x] Corrigir o recorte da imagem, validar o catálogo PIX e publicar.
