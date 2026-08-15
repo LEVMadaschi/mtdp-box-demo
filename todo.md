@@ -519,3 +519,10 @@
 - [x] Adicionar LOCAL PAYMENT SOLUTIONS logo abaixo do PAYPROS em todos os bancos PIX.
 - [x] Aplicar 5.000 USD por transação, Ilimitado por dia, EXCLUSIVO WBS e destaque laranja.
 - [x] Validar rota, PDF, testes e publicar.
+
+## Status operacional dos provedores
+
+- [x] Verificar a estrutura atual dos provedores e dos editores Admin.
+- [x] Adicionar controle rápido Ativo/Fora do ar persistido para PIX, BOLETO e TED.
+- [x] Exibir FORA DO AR em vermelho nas telas públicas e preservar o clique/rota.
+- [x] Validar Admin, PIX, BOLETO e TED, executar testes e publicar.

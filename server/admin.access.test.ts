@@ -135,3 +135,31 @@ describe("content admin authorization", () => {
     expect(cartaoOption.pdf).toBeDefined();
   });
 });
+
+
+describe("provider operational status", () => {
+  it("persists offline status for PIX, BOLETO and TED", async () => {
+    const caller = appRouter.createCaller(contextFor("admin"));
+    const original = await caller.content.adminData();
+    const modules = original.paymentModules as any;
+    const pixBank = Object.keys(original.pixByBank)[0];
+    const boletoBank = Object.keys(modules.boleto.banks)[0];
+    const tedBank = Object.keys(modules.ted.banks)[0];
+    const changedPix = { ...original.pixByBank, [pixBank]: { ...original.pixByBank[pixBank], providers: original.pixByBank[pixBank].providers.map((provider: any, index: number) => index === 0 ? { ...provider, status: "offline" } : provider) } };
+    const changedModules = {
+      ...modules,
+      boleto: { ...modules.boleto, banks: { ...modules.boleto.banks, [boletoBank]: { ...modules.boleto.banks[boletoBank], providers: modules.boleto.banks[boletoBank].providers.map((provider: any, index: number) => index === 0 ? { ...provider, status: "offline" } : provider) } } },
+      ted: { ...modules.ted, banks: { ...modules.ted.banks, [tedBank]: { ...modules.ted.banks[tedBank], providers: modules.ted.banks[tedBank].providers.map((provider: any, index: number) => index === 0 ? { ...provider, status: "offline" } : provider) } } },
+    };
+    await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(changedPix) });
+    await caller.content.updateSetting({ key: "paymentModules", value: JSON.stringify(changedModules) });
+    const adminReread = await caller.content.adminData();
+    const publicReread = await appRouter.createCaller(contextFor("user")).content.bootstrap();
+    expect(adminReread.pixByBank[pixBank].providers[0].status).toBe("offline");
+    expect(publicReread.pixByBank[pixBank].providers[0].status).toBe("offline");
+    expect(publicReread.paymentModules.boleto.banks[boletoBank].providers[0].status).toBe("offline");
+    expect(publicReread.paymentModules.ted.banks[tedBank].providers[0].status).toBe("offline");
+    await caller.content.updateSetting({ key: "pixByBank", value: JSON.stringify(original.pixByBank) });
+    await caller.content.updateSetting({ key: "paymentModules", value: JSON.stringify(modules) });
+  });
+});
