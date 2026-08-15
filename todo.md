@@ -580,3 +580,9 @@
 
 - [x] Dar mais destaque visual a “Desenvolvido por: Eduardo Vulcanis”, preservando contraste, hierarquia e responsividade.
 - [x] Validar a alteração visual, executar testes e publicar.
+
+## Verificação das edições visuais recentes
+
+- [x] Confirmar o texto do rodapé como “TL METODOS DE PAGO” sob o nome Eduardo Vulcanis.
+- [x] Confirmar a redução do tamanho tipográfico do botão e rótulo “Recolher menu” para 18px.
+- [x] Validar testes, build e revisão visual do painel.
