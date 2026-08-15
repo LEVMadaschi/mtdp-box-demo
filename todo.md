@@ -550,3 +550,10 @@
 - [x] Preparar e armazenar a nova imagem com recorte limpo.
 - [x] Renomear o primeiro provedor para CARTÃO AMARELO em todos os bancos Cartão.
 - [x] Atualizar textos derivados, validar rotas, testes e publicar.
+
+## Segundo provedor Cartão como GPAY / APPLE PAY
+
+- [x] Preparar e armazenar a nova imagem com recorte limpo.
+- [x] Renomear o segundo provedor em todos os bancos Cartão.
+- [x] Aplicar 10.000 USD por transação, EXCLUSIVO WBS e destaque laranja.
+- [x] Atualizar textos derivados, validar rotas, testes e publicar.
