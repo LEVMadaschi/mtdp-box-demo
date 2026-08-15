@@ -441,3 +441,9 @@
 - [x] Conferir ocorrências do Provedor 01 em PIX, BOLETO e TED.
 - [x] Renomear o provedor e os textos derivados para PAYPROS em todos os bancos.
 - [x] Validar rotas, PDFs, telas, testes e publicar.
+
+## Nova imagem do PAYPROS
+
+- [x] Armazenar a nova imagem enviada do PAYPROS.
+- [x] Atualizar a imagem do PAYPROS em todos os bancos e módulos.
+- [x] Validar enquadramento, telas, testes e publicar.
