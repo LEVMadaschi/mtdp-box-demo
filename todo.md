@@ -557,3 +557,9 @@
 - [x] Renomear o segundo provedor em todos os bancos Cartão.
 - [x] Aplicar 10.000 USD por transação, EXCLUSIVO WBS e destaque laranja.
 - [x] Atualizar textos derivados, validar rotas, testes e publicar.
+
+## Busca e quantidade de bancos padronizadas
+
+- [x] Revisar a posição atual do campo Buscar banco em PIX, BOLETO, TED e Cartão.
+- [x] Aplicar um cabeçalho visual único com busca e contador de bancos disponíveis.
+- [x] Validar filtros, responsividade, testes e publicar.
