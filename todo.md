@@ -423,3 +423,9 @@
 - [x] Localizar o contêiner e as regras da imagem de provedor.
 - [x] Centralizar a logo vertical e horizontalmente sem deformação.
 - [x] Validar desktop/mobile, testes e publicar.
+
+## Ajuste final de escala da logo Pay+Pros
+
+- [x] Conferir o enquadramento atual da marca dentro do card.
+- [x] Ampliar a logo e centralizar o conjunto visual sem deformação.
+- [x] Validar desktop/mobile, testes e publicar.

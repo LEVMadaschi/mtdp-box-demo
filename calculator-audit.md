@@ -67,3 +67,7 @@ A imagem Pay+Pros foi armazenada em `/manus-storage/pasted_file_H7alL6_image_94e
 ## Centralização da logo Pay+Pros
 
 O contêiner dos provedores passou a centralizar explicitamente a imagem nos dois eixos e a logo Pay+Pros recebeu um pequeno ajuste vertical de 3px para compensar o espaço interno do arquivo, preservando a proporção. A revisão desktop e mobile em BOLETO e TED confirmou a logo centralizada, sem distorção ou corte, mantendo os demais provedores inalterados.
+
+## Escala e centralização final da logo Pay+Pros
+
+A logo Pay+Pros passou a usar recorte central no próprio quadro branco, sem padding interno, aproximando o resultado da referência enviada: marca maior, centralizada e sem deformação. A revisão em BOLETO e TED confirmou o enquadramento em desktop; os demais módulos compartilham a mesma regra CSS.
