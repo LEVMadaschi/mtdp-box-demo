@@ -598,3 +598,11 @@
 - [x] Remover os blocos Rota principal, Status e Provedor prioritário da tela inicial.
 - [x] Aplicar cores e destaques distintos para PIX, BOLETO, TED e Cartão de crédito.
 - [x] Validar visualmente, executar testes e publicar a alteração.
+
+## Central de Notícias e notificações
+
+- [x] Persistir notícias com título, mensagem, tipo, módulo, provedor e data/hora.
+- [x] Exibir notícias públicas com estados de comunicado, fora do ar e restabelecido.
+- [x] Criar aba Notícias no Admin para publicar e excluir registros sem editar código.
+- [x] Integrar badge vermelho no sino e marcar notícias como vistas ao abrir as notificações.
+- [x] Adicionar testes do contrato de notícias, revisar desktop/mobile e validar build.

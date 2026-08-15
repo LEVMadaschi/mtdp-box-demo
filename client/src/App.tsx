@@ -63,6 +63,9 @@ export default function App() {
   const [darkMode, setDarkMode] = useState(true);
   const { user } = useAuth();
   const content = trpc.content.bootstrap.useQuery();
+  const [newsSeenAt, setNewsSeenAt] = useState(() => localStorage.getItem("mtdp-box-news-seen-at") ?? "");
+  const newsItems = content.data?.news ?? [];
+  const unreadNewsCount = newsItems.filter((item: any) => !newsSeenAt || Date.parse(item.createdAt) > Date.parse(newsSeenAt)).length;
   const logoUrl = content.data?.settings["asset.logo"] || "/manus-storage/Logo01_8e972b76.jpg";
 
   const applyRoute = (path: string) => {
@@ -83,6 +86,14 @@ export default function App() {
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, [content.data]);
+
+  const markNewsSeen = () => {
+    const latest = newsItems[0]?.createdAt ?? new Date().toISOString();
+    localStorage.setItem("mtdp-box-news-seen-at", latest);
+    setNewsSeenAt(latest);
+    if (unreadNewsCount) navigate("noticias");
+    else toast.info("Não há novas notícias pendentes.");
+  };
 
   const navigate = (next: ViewKey, bank?: string, providerId?: string, providerRoute?: string) => {
     const module = next.startsWith("boleto") ? "boleto" : next.startsWith("ted") ? "ted" : next.startsWith("cartao") ? "cartao" : selectedModuleKey;
@@ -110,6 +121,6 @@ export default function App() {
       <Sidebar active={view} onNavigate={navigate} />
       <div className="sidebar-footer"><div className="learning-card developer-credit"><span className="rocket">✦</span><div><small className="credit-label">DESENVOLVIDO POR</small><strong className="credit-name">Eduardo Vulcanis</strong><p className="credit-role">TL METODOS DE PAGO</p></div></div><div className="profile-row"><div className="avatar">{(user?.name ?? "MT").slice(0, 2).toUpperCase()}</div><div><strong>{user?.name ?? "Visitante"}</strong><span>{user?.role === "admin" ? "Administrador" : "Acesso público"}</span></div><button aria-label="Mais opções">•••</button></div></div>
     </aside>
-    <div className="main-shell"><header className="topbar"><button className="mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Abrir menu"><Menu size={20} /></button><div className="email">{user?.email ?? "Acesso público MTDP BOX"}</div><div className="top-actions"><button className="locale" onClick={() => toast.info("Idioma atual: Português")}>PT&nbsp; Português <ChevronDown size={13} /></button><button onClick={() => setDarkMode((value) => !value)} aria-label="Alternar tema">{darkMode ? <Moon size={18} /> : <Sun size={18} />}</button><button className="bell" onClick={() => toast.info("Não há novas notificações.")} aria-label="Notificações"><Bell size={17} /></button><div className="mini-avatar">{(user?.name ?? "MT").slice(0, 2).toUpperCase()}</div></div></header><main className="content"><Home view={view} selectedBank={selectedBank} selectedProviderId={selectedProviderId} selectedProviderRoute={selectedProviderRoute} selectedModuleOptionId={selectedModuleOptionId} selectedModuleRoute={selectedModuleRoute} selectedModuleKey={selectedModuleKey} onNavigate={navigate} /></main></div>
+    <div className="main-shell"><header className="topbar"><button className="mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Abrir menu"><Menu size={20} /></button><div className="email">{user?.email ?? "Acesso público MTDP BOX"}</div><div className="top-actions"><button className="locale" onClick={() => toast.info("Idioma atual: Português")}>PT&nbsp; Português <ChevronDown size={13} /></button><button onClick={() => setDarkMode((value) => !value)} aria-label="Alternar tema">{darkMode ? <Moon size={18} /> : <Sun size={18} />}</button><button className={`bell ${unreadNewsCount ? "has-unread-news" : ""}`} onClick={markNewsSeen} aria-label={unreadNewsCount ? `${unreadNewsCount} notícias pendentes` : "Notificações"}><Bell size={17} />{unreadNewsCount > 0 && <span className="notification-badge" aria-hidden="true">{unreadNewsCount > 9 ? "9+" : unreadNewsCount}</span>}</button><div className="mini-avatar">{(user?.name ?? "MT").slice(0, 2).toUpperCase()}</div></div></header><main className="content"><Home view={view} selectedBank={selectedBank} selectedProviderId={selectedProviderId} selectedProviderRoute={selectedProviderRoute} selectedModuleOptionId={selectedModuleOptionId} selectedModuleRoute={selectedModuleRoute} selectedModuleKey={selectedModuleKey} onNavigate={navigate} /></main></div>
   </div>;
 }

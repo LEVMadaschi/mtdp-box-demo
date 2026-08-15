@@ -8,6 +8,7 @@ import { storagePut } from "./storage";
 import { clearCatalogPdfReference, clearPaymentModulePdfReferences, clearPdfReferences } from "./pdf-references";
 import { sortBankNames } from "@shared/pix-routing";
 import { defaultCalculatorConfig, normalizeCalculatorConfig } from "@shared/calculator";
+import { normalizeNewsItems } from "@shared/news";
 
 const defaultNavigation = [
   { itemKey: "painel", label: "Painel", icon: "grid", route: "painel", displayOrder: 0, visible: 1 },
@@ -69,7 +70,7 @@ export const appRouter = router({
       const providers = normalizeProviders(readJsonSetting(settingMap.catalogProviders, defaultProviders));
       const pixByBank = normalizePixByBank(readJsonSetting(settingMap.pixByBank, defaultPixByBank));
       const catalogBanks = sortBankNames(readJsonSetting<string[]>(settingMap.catalogBanks, Object.keys(pixByBank)));
-      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: catalogBanks, providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), paymentModules: readPaymentModules(settingMap.paymentModules), pixByBank, pdfAssets: pdfAssets.filter((asset) => asset.mimeType === "application/pdf"), navigation: orderNavigation(navigation.length ? navigation : defaultNavigation), calculatorConfig: normalizeCalculatorConfig(readJsonSetting(settingMap.calculatorConfig, defaultCalculatorConfig)) };
+      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: catalogBanks, providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), paymentModules: readPaymentModules(settingMap.paymentModules), pixByBank, pdfAssets: pdfAssets.filter((asset) => asset.mimeType === "application/pdf"), navigation: orderNavigation(navigation.length ? navigation : defaultNavigation), calculatorConfig: normalizeCalculatorConfig(readJsonSetting(settingMap.calculatorConfig, defaultCalculatorConfig)), news: normalizeNewsItems(readJsonSetting(settingMap.newsItems, [])) };
     }),
     adminData: adminProcedure.query(async () => {
       const [settings, navigation, pdfAssets] = await Promise.all([listSettings(), listNavigation(), listMediaAssets()]);
@@ -77,7 +78,7 @@ export const appRouter = router({
       const providers = normalizeProviders(readJsonSetting(settingMap.catalogProviders, defaultProviders));
       const pixByBank = normalizePixByBank(readJsonSetting(settingMap.pixByBank, defaultPixByBank));
       const catalogBanks = sortBankNames(readJsonSetting<string[]>(settingMap.catalogBanks, Object.keys(pixByBank)));
-      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: catalogBanks, providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), paymentModules: readPaymentModules(settingMap.paymentModules), pixByBank, pdfAssets: pdfAssets.filter((asset) => asset.mimeType === "application/pdf"), navigation: orderNavigation(navigation.length ? navigation : defaultNavigation), calculatorConfig: normalizeCalculatorConfig(readJsonSetting(settingMap.calculatorConfig, defaultCalculatorConfig)) };
+      return { settings: { ...defaultSettings, ...settingMap } as Record<string, string>, catalogs: { banks: catalogBanks, providers, pdf: readJsonSetting(settingMap.catalogPdf, defaultPdfContent) }, pdfDetails: readJsonSetting(settingMap.pdfDetails, defaultPdfDetails), shortcuts: readJsonSetting(settingMap.shortcutCatalog, defaultShortcuts), siteCopy: readJsonSetting(settingMap.siteCopy, defaultSiteCopy), bankAssets: readJsonSetting<Record<string, string>>(settingMap.bankAssets, {}), paymentModules: readPaymentModules(settingMap.paymentModules), pixByBank, pdfAssets: pdfAssets.filter((asset) => asset.mimeType === "application/pdf"), navigation: orderNavigation(navigation.length ? navigation : defaultNavigation), calculatorConfig: normalizeCalculatorConfig(readJsonSetting(settingMap.calculatorConfig, defaultCalculatorConfig)), news: normalizeNewsItems(readJsonSetting(settingMap.newsItems, [])) };
     }),
     updateSetting: adminProcedure.input(z.object({ key: z.string().min(1).max(128), value: z.string().max(500000) })).mutation(async ({ input, ctx }) => {
       await saveSetting(input.key, input.value, ctx.user.id);
