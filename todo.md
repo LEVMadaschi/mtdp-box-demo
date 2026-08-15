@@ -500,3 +500,9 @@
 
 - [x] Aplicar a mesma paleta laranja do SAFETYPAY ao indicador de limite diário.
 - [x] Validar BOLETO, executar testes e publicar.
+
+## SAFETYPAY como quarto provedor PIX
+
+- [x] Conferir a estrutura atual dos provedores PIX e os dados do SAFETYPAY no BOLETO.
+- [x] Adicionar SAFETYPAY como quarto provedor em todos os bancos PIX com baixa prioridade.
+- [x] Validar a rota e o PDF, executar testes e publicar.

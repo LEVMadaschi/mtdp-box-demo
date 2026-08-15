@@ -19,6 +19,7 @@ const providers = [
   { id: "01", name: "PAYPROS", image: "/manus-storage/paypros-clean_a5aefc10.png", transaction: "10.000 USD", day: "Ilimitado", featured: true, tag: "PRIORIDADE", route: "provedor-01" },
   { id: "02", name: "LUXTAK", image: "/manus-storage/luxtak-clean_8edd9a0c.png", transaction: "2.500 USD", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", route: "provedor-02" },
   { id: "03", name: "RAPYD", image: "/manus-storage/rapyd-clean_c7fbc631.png", transaction: "9.000 USD", day: "Ilimitado", featured: false, tag: "ALTERNATIVA", route: "provedor-03" },
+  { id: "04", name: "SAFETYPAY", image: "/manus-storage/safetypay-clean_273e767f.png", transaction: "9.000 USD", day: "9.000 USD", featured: false, tag: "BAIXA PRIORIDADE", route: "pix-safetypay" },
 ];
 
 const menu = [
