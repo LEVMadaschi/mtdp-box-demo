@@ -273,8 +273,8 @@ button:active { transform:scale(.98); }
 @media(max-width:520px){.crop-modal{padding:.9rem;border-radius:.85rem}.crop-modal-header h3{font-size:1.05rem}.crop-stage{width:min(100%,17rem)}.crop-controls label{grid-template-columns:5rem 1fr}.crop-modal-actions{flex-direction:column-reverse}.crop-modal-actions button{width:100%}}
 
 /* Padronização visual das logos e identidade neon das rotas */
-.bank-logo{width:3.55rem;height:3.55rem;flex:0 0 3.55rem;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(154,205,231,.24);border-radius:.9rem;background:linear-gradient(145deg,rgba(241,247,250,.98),rgba(203,218,226,.94));box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 .4rem 1rem rgba(0,0,0,.16)}
-.bank-logo img{width:100%;height:100%;padding:.38rem;object-fit:contain;object-position:center;border-radius:inherit;display:block;mix-blend-mode:normal}
+.bank-logo{width:3.55rem;height:3.55rem;flex:0 0 3.55rem;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(154,205,231,.24);border-radius:.9rem;background:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.62),0 .4rem 1rem rgba(0,0,0,.16)}
+.bank-logo img{box-sizing:border-box;width:100%;height:100%;padding:.3rem;object-fit:contain;object-position:center;border-radius:inherit;background:#fff;display:block;mix-blend-mode:normal}
 .bank-card:hover .bank-logo{border-color:var(--brand-color,var(--accent-cyan));box-shadow:0 0 0 .2rem color-mix(in srgb,var(--brand-color,var(--accent-cyan)) 14%,transparent),0 .5rem 1.2rem color-mix(in srgb,var(--brand-color,var(--accent-cyan)) 16%,transparent)}
 .quick-card-pix{--route-neon:#c8ff3d}.quick-card-boleto{--route-neon:#22f6df}.quick-card-ted{--route-neon:#5b8cff}.quick-card-cartao{--route-neon:#ff4fd8}
 .quick-grid-large .quick-card{border-color:color-mix(in srgb,var(--route-neon,var(--accent-cyan)) 28%,var(--border-color));box-shadow:0 0 1.5rem color-mix(in srgb,var(--route-neon,var(--accent-cyan)) 5%,transparent);transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out),transform .2s var(--ease-out)}

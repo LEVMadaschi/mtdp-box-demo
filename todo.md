@@ -563,3 +563,9 @@
 - [x] Revisar a posição atual do campo Buscar banco em PIX, BOLETO, TED e Cartão.
 - [x] Aplicar um cabeçalho visual único com busca e contador de bancos disponíveis.
 - [x] Validar filtros, responsividade, testes e publicar.
+
+## Padronização visual das imagens dos bancos
+
+- [x] Auditar os logos atuais e identificar recortes, margens e proporções inconsistentes.
+- [x] Aplicar um padrão único de enquadramento, tamanho, fundo e alinhamento em PIX, BOLETO, TED e Cartão.
+- [x] Validar visualmente os quatro módulos, executar testes e publicar.
