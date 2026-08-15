@@ -586,3 +586,9 @@
 - [x] Confirmar o texto do rodapé como “TL METODOS DE PAGO” sob o nome Eduardo Vulcanis.
 - [x] Confirmar a redução do tamanho tipográfico do botão e rótulo “Recolher menu” para 18px.
 - [x] Validar testes, build e revisão visual do painel.
+
+## Revisão estética ampla do dashboard
+
+- [x] Auditar hierarquia visual, contraste, espaçamento e destaque das ações principais.
+- [x] Refinar layout, tipografia, estados de interação e cartões de rotas.
+- [x] Validar desktop/mobile, executar testes e publicar a revisão estética.
