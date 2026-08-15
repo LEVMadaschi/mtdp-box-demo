@@ -453,3 +453,9 @@
 - [x] Remover a borda preta e preparar uma versão limpa da imagem.
 - [x] Reaplicar a imagem corrigida em todos os bancos e abas.
 - [x] Validar o enquadramento, executar testes e publicar.
+
+## Limites destacados do PAYPROS
+
+- [x] Conferir os limites atuais do PAYPROS em PIX, BOLETO, TED e Cartão.
+- [x] Atualizar todos os bancos para 10.000 USD por transação e Ilimitado por dia.
+- [x] Destacar visualmente o limite diário e validar testes e publicação.
