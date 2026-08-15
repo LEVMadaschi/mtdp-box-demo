@@ -495,3 +495,8 @@
 - [x] Conferir o campo de prioridade do SAFETYPAY nos bancos BOLETO.
 - [x] Aplicar borda laranja e o rótulo BAIXA PRIORIDADE nos cards do SAFETYPAY.
 - [x] Validar todos os bancos BOLETO, executar testes e publicar.
+
+## Limite diário laranja do SAFETYPAY
+
+- [x] Aplicar a mesma paleta laranja do SAFETYPAY ao indicador de limite diário.
+- [x] Validar BOLETO, executar testes e publicar.
