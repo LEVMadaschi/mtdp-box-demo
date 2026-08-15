@@ -302,3 +302,9 @@ button:active { transform:scale(.98); }
 .bank-image-url{flex:1 1 18rem;min-width:min(100%,18rem);text-transform:none!important;letter-spacing:0!important}
 .bank-image-url input{margin-top:.35rem}
 @media (max-width:640px){.bank-image-url{flex-basis:100%;min-width:100%}}
+
+/* Enquadramento da logo Pay+Pros nos cards de provedores */
+.provider-image{align-items:center;justify-items:center}
+.provider-image img{display:block;margin:auto;object-position:50% 50%}
+.provider-image img[src*="pasted_file_H7alL6_image_94e7943b.png"]{transform:translateY(-3px)}
+.provider-card:hover .provider-image img[src*="pasted_file_H7alL6_image_94e7943b.png"]{transform:translateY(-3px) scale(1.06)}

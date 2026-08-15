@@ -417,3 +417,9 @@
 - [x] Confirmar a referência da imagem enviada e a estrutura dos provedores.
 - [x] Associar a imagem ao Provedor 01 de todos os bancos em PIX, BOLETO e TED.
 - [x] Validar exibição nos três módulos, desktop/mobile, testes e publicar.
+
+## Centralização da logo Pay+Pros
+
+- [x] Localizar o contêiner e as regras da imagem de provedor.
+- [x] Centralizar a logo vertical e horizontalmente sem deformação.
+- [x] Validar desktop/mobile, testes e publicar.
