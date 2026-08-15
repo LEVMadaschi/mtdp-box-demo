@@ -526,3 +526,9 @@
 - [x] Adicionar controle rápido Ativo/Fora do ar persistido para PIX, BOLETO e TED.
 - [x] Exibir FORA DO AR em vermelho nas telas públicas e preservar o clique/rota.
 - [x] Validar Admin, PIX, BOLETO e TED, executar testes e publicar.
+
+## Status global por módulo
+
+- [x] Corrigir o fluxo para não limitar o status ao banco selecionado.
+- [x] Aplicar Ativo/Fora do ar em todos os bancos do módulo PIX, BOLETO ou TED escolhido.
+- [x] Validar persistência, telas públicas, testes e publicação.
