@@ -606,3 +606,9 @@
 - [x] Criar aba Notícias no Admin para publicar e excluir registros sem editar código.
 - [x] Integrar badge vermelho no sino e marcar notícias como vistas ao abrir as notificações.
 - [x] Adicionar testes do contrato de notícias, revisar desktop/mobile e validar build.
+
+## Verificação da edição do painel inicial
+
+- [x] Confirmar “Escolha seu Metodos de Pagamento!” com contraste branco e status “Online”.
+- [x] Confirmar “Opções de deposito:” e remoção da descrição do cabeçalho.
+- [x] Validar testes, build e revisão visual do painel.
