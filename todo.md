@@ -646,3 +646,10 @@
 - [x] Associar PAYPROS, LUXTAK, LOCAL PAYMENT SOLUTIONS, RAPYD e SAFETYPAY em todos os bancos PIX.
 - [x] Confirmar persistência no Admin e no catálogo público, sem alterar os PDFs “Como Pagar”.
 - [x] Validar visualização pública em múltiplos bancos, executar 35 testes, build e publicar checkpoint.
+
+## Associação dos PDFs “Como Pagar” por banco PIX
+- [x] Verificar a disponibilidade e integridade de PIXMERCADOPAGO, PIXNUBANK, PIXPICPAY, PIXSANTANDER, PIXCAIXA, PIXBRADESCO e PIXITAU.
+- [x] Reenviar os arquivos que não chegaram inicialmente e confirmar os sete PDFs válidos no sandbox.
+- [x] Associar cada PDF ao banco correspondente no campo “Como Pagar” de todos os provedores daquele banco PIX.
+- [x] Confirmar que os PDFs “Como Gerar” permanecem inalterados.
+- [x] Validar visualização interativa no Itaú, executar testes/build e publicar checkpoint.
