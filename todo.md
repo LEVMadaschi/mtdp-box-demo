@@ -712,10 +712,10 @@
 - [x] Validar a busca, 37 testes/build e publicar checkpoint.
 
 ## Aba Instabilidade e Downdetector
-- [ ] Avaliar as formas permitidas de integração do Downdetector.
-- [ ] Criar a nova aba lateral Instabilidade e a rota correspondente.
-- [ ] Implementar a visualização ou integração compatível com a fonte de dados disponível.
-- [ ] Validar navegação, testes/build e publicar checkpoint.
+- [x] Avaliar as formas permitidas de integração do Downdetector.
+- [x] Criação da nova aba lateral Instabilidade cancelada conforme solicitado pelo usuário.
+- [x] Implementação de visualização ou integração cancelada conforme solicitado pelo usuário.
+- [x] Encerrar a solicitação sem alterar a navegação nem publicar uma integração do Downdetector.
 
 ## Tutoriais BOLETO — Como Gerar
 - [x] Converter os tutoriais PAYPROS e SAFETYPAY de geração de boleto para PDF.
