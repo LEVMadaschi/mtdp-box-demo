@@ -722,3 +722,14 @@
 - [x] Enviar os PDFs ao armazenamento de documentos do MTDP BOX.
 - [x] Associar o PDF PAYPROS e o PDF SAFETYPAY ao botão Como Gerar de todos os bancos em BOLETO.
 - [x] Validar os vínculos públicos, 38 testes/build e publicar checkpoint.
+
+## Tutorial TED — PAYPROS
+- [x] Examinar o material enviado e estruturar o passo a passo de geração de TED.
+- [x] Criar o PowerPoint seguindo o padrão visual dos tutoriais de BOLETO e destacando TED na capa.
+- [x] Validar e entregar o tutorial de TED em arquivo separado.
+
+## Tutorial TED — Como Gerar no site
+- [x] Converter o tutorial PAYPROS de geração de TED para PDF.
+- [x] Enviar o PDF ao armazenamento de documentos do MTDP BOX.
+- [x] Associar o PDF ao botão Como Gerar da PAYPROS em todos os bancos TED.
+- [x] Validar os vínculos públicos, 39 testes/build e publicar checkpoint.
