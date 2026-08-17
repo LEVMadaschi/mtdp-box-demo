@@ -625,3 +625,10 @@
 - [x] Permitir upload, substituição, seleção e exclusão dos dois PDFs no Admin PIX.
 - [x] Simplificar a organização do Admin PIX, removendo controles repetidos.
 - [x] Validar autorização, persistência, responsividade, testes e publicação.
+
+## Verificação: botões duplos do PIX não encontrados pelo usuário
+- [x] Reproduzir o fluxo público PIX até a tela do provedor e confirmar a presença dos botões “Como Gerar” e “Como Pagar”.
+- [x] Identificar se os botões estavam ausentes na implementação pública publicada, embora os campos existissem no Admin/backend.
+- [x] Corrigir a renderização ou o layout dos dois botões, inserindo-os no painel lateral da tela final do provedor PIX.
+- [x] Adicionar ou atualizar a cobertura de regressão existente da rota pública PIX e validar a compilação da tela corrigida.
+- [x] Validar novamente no navegador local, executar 35 testes e concluir o build de produção antes do checkpoint.
