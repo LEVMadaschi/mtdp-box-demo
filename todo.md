@@ -612,3 +612,9 @@
 - [x] Confirmar “Escolha seu Metodos de Pagamento!” com contraste branco e status “Online”.
 - [x] Confirmar “Opções de deposito:” e remoção da descrição do cabeçalho.
 - [x] Validar testes, build e revisão visual do painel.
+
+## Prévia suspensa de notificações
+
+- [x] Criar menu suspenso no sino com as últimas notícias e status pendente.
+- [x] Permitir abrir uma notícia específica ou acessar a Central completa pelo menu.
+- [x] Validar fechamento, responsividade, leitura, testes e publicação.
