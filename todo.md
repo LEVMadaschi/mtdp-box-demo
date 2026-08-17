@@ -632,3 +632,10 @@
 - [x] Corrigir a renderização ou o layout dos dois botões, inserindo-os no painel lateral da tela final do provedor PIX.
 - [x] Adicionar ou atualizar a cobertura de regressão existente da rota pública PIX e validar a compilação da tela corrigida.
 - [x] Validar novamente no navegador local, executar 35 testes e concluir o build de produção antes do checkpoint.
+
+## Melhoria: visualização interna e seletor dos PDFs PIX
+- [x] Alternar “Como Gerar” e “Como Pagar” dentro do visualizador da própria tela, sem abrir nova aba.
+- [x] Destacar claramente o tutorial atualmente selecionado em todos os bancos e provedores PIX.
+- [x] Remover o botão “Concluir visualização” da tela final do PIX.
+- [x] Garantir estados adequados quando um dos PDFs ainda não estiver configurado.
+- [x] Atualizar testes, validar responsividade, executar build e publicar checkpoint.
