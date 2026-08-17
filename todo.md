@@ -672,3 +672,10 @@
 - [x] Atualizar o visualizador público TED para alternar os dois PDFs dentro do site e destacar o tutorial selecionado.
 - [x] Preservar a compatibilidade das demais rotas e do estado ativo da barra lateral.
 - [x] Validar TED, executar 35 testes/build e publicar checkpoint.
+
+## Três etapas do Cartão Amarelo
+- [x] Modelar três documentos independentes no provedor CARTÃO AMARELO: “PREENCHER OS DADOS”, “GERAR VIRTUAL” e “AVISO VIAGEM OU DE COMPRA”.
+- [x] Adicionar no Admin Cartão os campos, seleção e upload separados das três etapas.
+- [x] Atualizar o visualizador público Cartão com os três botões, seleção destacada e visualização interna.
+- [x] Aplicar a configuração em todos os bancos que possuem CARTÃO AMARELO, preservando os demais provedores.
+- [x] Validar Cartão, 35 testes/build e publicar checkpoint.
