@@ -693,3 +693,9 @@
 - [x] Transformar a escolha de PDFs em cartões simples com nome, status, seleção, upload e remoção de vínculo.
 - [x] Unificar a seleção de PDFs nos documentos duplos do PIX/BOLETO/TED e nas três etapas do Cartão Amarelo.
 - [x] Validar usabilidade desktop/mobile, preservar funções, executar 35 testes/build e publicar checkpoint.
+
+## Revisão técnica e estabilidade
+- [x] Auditar logs, tipos, build e trechos frágeis do Admin.
+- [x] Corrigir erros residuais, variáveis CSS inconsistentes e código temporário ou não utilizado.
+- [x] Fortalecer a cobertura dos fluxos administrativos e de documentos.
+- [x] Validar rotas públicas e administrativas, testes/build e publicar checkpoint.

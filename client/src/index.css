@@ -3,7 +3,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-:root { font-family: 'IBM Plex Sans', sans-serif; color-scheme: dark; font-synthesis: none; --navy:#06101f; --navy-2:#08172a; --surface:#0b1b31; --surface-2:#0e2340; --line:rgba(158,188,219,.15); --muted:#8292a7; --text:#eaf2fb; --cyan:#25c9d8; --lime:#b8e65a; --blue:#4b8dff; --ease-out:cubic-bezier(.23,1,.32,1); }
+:root { font-family: 'IBM Plex Sans', sans-serif; color-scheme: dark; font-synthesis: none; --navy:#06101f; --navy-2:#08172a; --surface:#0b1b31; --surface-2:#0e2340; --line:rgba(158,188,219,.15); --muted:#8292a7; --text:#eaf2fb; --cyan:#25c9d8; --lime:#b8e65a; --blue:#4b8dff; --accent-cyan:var(--cyan); --accent-lime:var(--lime); --accent-blue:var(--blue); --border-color:var(--line); --text-primary:var(--text); --text-muted:var(--muted); --ease-out:cubic-bezier(.23,1,.32,1); }
 * { box-sizing:border-box; }
 html,body,#root { min-height:100%; margin:0; }
 button,input { font:inherit; }
