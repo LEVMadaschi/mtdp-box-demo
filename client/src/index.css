@@ -462,3 +462,14 @@ button:active { transform:scale(.98); }
 .simple-pdf-current{display:flex;align-items:center;gap:8px;min-height:39px;margin:10px 0;color:#d9e8f2;font-size:11px}.simple-pdf-current svg{color:var(--cyan);flex:0 0 auto}.simple-pdf-current span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .simple-pdf-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:8px}.simple-pdf-controls label{display:grid;gap:6px;color:#8fa7ba;font-size:9px;letter-spacing:.08em;text-transform:uppercase}.simple-pdf-controls select{height:37px;border:1px solid rgba(158,188,219,.2);border-radius:7px;background:#081a2d;color:#edf7ff;padding:0 9px;font-size:11px;text-transform:none;letter-spacing:0;outline:none}.simple-pdf-controls select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(37,201,216,.1)}.simple-pdf-controls .secondary-button,.simple-pdf-controls .danger-button{height:37px;white-space:nowrap;font-size:10px;padding:0 10px}
 @media(max-width:720px){.simple-pdf-controls{grid-template-columns:1fr 1fr}.simple-pdf-controls label{grid-column:1/-1}.simple-pdf-controls .secondary-button,.simple-pdf-controls .danger-button{justify-content:center;width:100%}.simple-pdf-status{font-size:8px;padding:3px 5px}}
+
+/* Cartões de documentos para BOLETO, TED e Cartão — mesmo padrão do PIX */
+.module-admin-form .visual-form-grid{gap:12px}
+.module-admin-form .module-pdf-card{display:grid;gap:10px;padding:12px;border:1px solid rgba(158,188,219,.16);border-radius:10px;background:rgba(4,17,31,.48)}
+.module-admin-form .module-pdf-card:focus-within{border-color:rgba(37,201,216,.55);background:linear-gradient(135deg,rgba(15,50,71,.72),rgba(4,17,31,.58));box-shadow:0 0 .9rem rgba(37,201,216,.08)}
+.module-admin-form .module-pdf-card-head{display:flex;align-items:center;gap:9px;color:#edf8ff;font:600 12px 'Space Grotesk'}
+.module-admin-form .module-pdf-card label{display:grid;gap:6px;color:#8fa7ba;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.module-admin-form .module-pdf-card select{height:37px;border:1px solid rgba(158,188,219,.2);border-radius:7px;background:#081a2d;color:#edf7ff;padding:0 9px;font-size:11px;letter-spacing:0;text-transform:none;outline:none}
+.module-admin-form .module-pdf-card select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(37,201,216,.1)}
+.module-admin-form .module-pdf-card .secondary-button{justify-self:start;min-height:37px;font-size:10px;padding:0 11px}
+@media(max-width:720px){.module-admin-form .module-pdf-card .secondary-button{width:100%;justify-content:center}}

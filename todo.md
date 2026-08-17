@@ -699,3 +699,9 @@
 - [x] Corrigir erros residuais, variáveis CSS inconsistentes e código temporário ou não utilizado.
 - [x] Fortalecer a cobertura dos fluxos administrativos e de documentos.
 - [x] Validar rotas públicas e administrativas, testes/build e publicar checkpoint.
+
+## Padronização visual dos módulos no Admin
+- [x] Comparar a organização do PIX com BOLETO, TED e Cartão.
+- [x] Criar cartões e seletores de documentos reutilizáveis para os módulos.
+- [x] Aplicar a estética PIX em BOLETO, TED e Cartão, incluindo as três etapas do Cartão Amarelo.
+- [x] Validar desktop/mobile, 37 testes/build e publicar checkpoint.
