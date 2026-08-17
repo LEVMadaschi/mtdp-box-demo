@@ -665,3 +665,10 @@
 - [x] Reproduzir e corrigir a barra lateral para que somente o módulo ativo permaneça destacado nas rotas BOLETO, banco e provedor.
 - [x] Ajustar a tela pública BOLETO para seguir o padrão visual da aba PIX, incluindo cards, espaçamento, cabeçalho e painel de tutoriais.
 - [x] Validar visualmente BOLETO, PIX e TED, executar 35 testes/build e publicar checkpoint.
+
+## Tutoriais duplos na aba TED
+- [x] Normalizar campos independentes `generateDocumentName` e `payDocumentName` para bancos e provedores TED.
+- [x] Adicionar no Admin TED campos e uploads separados para “Como Gerar” e “Como Pagar”.
+- [x] Atualizar o visualizador público TED para alternar os dois PDFs dentro do site e destacar o tutorial selecionado.
+- [x] Preservar a compatibilidade das demais rotas e do estado ativo da barra lateral.
+- [x] Validar TED, executar 35 testes/build e publicar checkpoint.
