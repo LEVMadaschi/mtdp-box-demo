@@ -749,3 +749,14 @@
 - [x] Enviar o PDF ao armazenamento de documentos do MTDP BOX.
 - [x] Associar o PDF à etapa Preencher os Dados em todos os provedores Cartão Amarelo.
 - [x] Validar os vínculos públicos, 40 testes/build e publicar checkpoint.
+
+## Tutoriais TED por banco
+- [x] Examinar a pasta TEDBANCOS e identificar os três roteiros de banco.
+- [x] Criar um PowerPoint TED separado para cada banco no padrão MTDP BOX.
+- [x] Validar e entregar os três tutoriais independentes.
+
+## Tutoriais TED — Como Pagar por banco
+- [x] Converter os tutoriais de Banco do Brasil, Bradesco e Santander para PDF.
+- [x] Enviar os três PDFs ao armazenamento de documentos do MTDP BOX.
+- [x] Associar cada PDF ao botão Como Pagar do provedor TED no banco correspondente.
+- [x] Validar os três vínculos públicos, 41 testes/build e publicar checkpoint.
