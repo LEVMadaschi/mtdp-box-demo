@@ -686,3 +686,10 @@
 - [x] Separar visualmente configurações gerais, dados do provedor, documentos e ações destrutivas.
 - [x] Reduzir botões repetidos e melhorar estados de seleção, carregamento, sucesso e erro.
 - [x] Validar usabilidade desktop/mobile, preservar funções existentes, executar 35 testes/build e publicar checkpoint.
+
+## Segunda reformulação do Admin — concluída
+- [x] Reduzir a quantidade de conteúdo visível simultaneamente nas telas PIX, BOLETO, TED e Cartão.
+- [x] Criar uma seleção guiada de módulo, banco e provedor com resumo da rota atual.
+- [x] Transformar a escolha de PDFs em cartões simples com nome, status, seleção, upload e remoção de vínculo.
+- [x] Unificar a seleção de PDFs nos documentos duplos do PIX/BOLETO/TED e nas três etapas do Cartão Amarelo.
+- [x] Validar usabilidade desktop/mobile, preservar funções, executar 35 testes/build e publicar checkpoint.
