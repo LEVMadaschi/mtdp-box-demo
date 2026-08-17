@@ -760,3 +760,8 @@
 - [x] Enviar os três PDFs ao armazenamento de documentos do MTDP BOX.
 - [x] Associar cada PDF ao botão Como Pagar do provedor TED no banco correspondente.
 - [x] Validar os três vínculos públicos, 41 testes/build e publicar checkpoint.
+
+## Remoção de GPAY / APPLE PAY no Cartão
+- [x] Confirmar todas as ocorrências de GPAY / APPLE PAY nos bancos de Cartão de crédito.
+- [x] Remover o provedor e os vínculos correspondentes em todos os bancos.
+- [x] Validar o catálogo restante, 42 testes/build e publicar checkpoint.
