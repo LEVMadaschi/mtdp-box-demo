@@ -679,3 +679,10 @@
 - [x] Atualizar o visualizador público Cartão com os três botões, seleção destacada e visualização interna.
 - [x] Aplicar a configuração em todos os bancos que possuem CARTÃO AMARELO, preservando os demais provedores.
 - [x] Validar Cartão, 35 testes/build e publicar checkpoint.
+
+## Simplificação do Admin de pagamentos
+- [x] Auditar e mapear os controles confusos ou repetidos nas seções PIX, BOLETO, TED e Cartão.
+- [x] Criar uma navegação guiada com etapas claras: módulo, banco, provedor, documentos e salvar.
+- [x] Separar visualmente configurações gerais, dados do provedor, documentos e ações destrutivas.
+- [x] Reduzir botões repetidos e melhorar estados de seleção, carregamento, sucesso e erro.
+- [x] Validar usabilidade desktop/mobile, preservar funções existentes, executar 35 testes/build e publicar checkpoint.
