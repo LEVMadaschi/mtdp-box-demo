@@ -733,3 +733,19 @@
 - [x] Enviar o PDF ao armazenamento de documentos do MTDP BOX.
 - [x] Associar o PDF ao botão Como Gerar da PAYPROS em todos os bancos TED.
 - [x] Validar os vínculos públicos, 39 testes/build e publicar checkpoint.
+
+## Tutorial Cartão Amarelo — Preencher os Dados
+- [x] Estruturar os oito passos de preenchimento do cartão.
+- [x] Criar o PowerPoint com a identidade MTDP BOX e destaque para Cartão Amarelo.
+- [x] Validar e entregar o tutorial em arquivo separado.
+
+## Simplificação do tutorial Cartão Amarelo
+- [x] Reduzir o tutorial para dois slides objetivos.
+- [x] Reunir o preenchimento e a confirmação final em instruções fáceis de acompanhar.
+- [x] Validar e entregar a versão simplificada.
+
+## Tutorial Cartão Amarelo — Preencher os Dados no site
+- [x] Converter o tutorial simplificado para PDF.
+- [x] Enviar o PDF ao armazenamento de documentos do MTDP BOX.
+- [x] Associar o PDF à etapa Preencher os Dados em todos os provedores Cartão Amarelo.
+- [x] Validar os vínculos públicos, 40 testes/build e publicar checkpoint.
