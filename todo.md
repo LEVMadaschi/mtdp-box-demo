@@ -639,3 +639,10 @@
 - [x] Remover o botão “Concluir visualização” da tela final do PIX.
 - [x] Garantir estados adequados quando um dos PDFs ainda não estiver configurado.
 - [x] Atualizar testes, validar responsividade, executar build e publicar checkpoint.
+
+## Associação global dos PDFs “Como Gerar” PIX
+- [x] Validar os cinco arquivos enviados e mapear cada nome ao provedor correspondente.
+- [x] Enviar os PDFs ao armazenamento do projeto usando o fluxo oficial de assets.
+- [x] Associar PAYPROS, LUXTAK, LOCAL PAYMENT SOLUTIONS, RAPYD e SAFETYPAY em todos os bancos PIX.
+- [x] Confirmar persistência no Admin e no catálogo público, sem alterar os PDFs “Como Pagar”.
+- [x] Validar visualização pública em múltiplos bancos, executar 35 testes, build e publicar checkpoint.
