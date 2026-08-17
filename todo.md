@@ -710,3 +710,15 @@
 - [x] Adicionar campo de busca por nome nos documentos PIX.
 - [x] Aplicar o mesmo filtro nos documentos de BOLETO, TED e Cartão.
 - [x] Validar a busca, 37 testes/build e publicar checkpoint.
+
+## Aba Instabilidade e Downdetector
+- [ ] Avaliar as formas permitidas de integração do Downdetector.
+- [ ] Criar a nova aba lateral Instabilidade e a rota correspondente.
+- [ ] Implementar a visualização ou integração compatível com a fonte de dados disponível.
+- [ ] Validar navegação, testes/build e publicar checkpoint.
+
+## Tutoriais BOLETO — Como Gerar
+- [x] Converter os tutoriais PAYPROS e SAFETYPAY de geração de boleto para PDF.
+- [x] Enviar os PDFs ao armazenamento de documentos do MTDP BOX.
+- [x] Associar o PDF PAYPROS e o PDF SAFETYPAY ao botão Como Gerar de todos os bancos em BOLETO.
+- [x] Validar os vínculos públicos, 38 testes/build e publicar checkpoint.
