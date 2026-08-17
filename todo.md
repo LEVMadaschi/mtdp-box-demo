@@ -705,3 +705,8 @@
 - [x] Criar cartões e seletores de documentos reutilizáveis para os módulos.
 - [x] Aplicar a estética PIX em BOLETO, TED e Cartão, incluindo as três etapas do Cartão Amarelo.
 - [x] Validar desktop/mobile, 37 testes/build e publicar checkpoint.
+
+## Busca de PDFs no Admin
+- [x] Adicionar campo de busca por nome nos documentos PIX.
+- [x] Aplicar o mesmo filtro nos documentos de BOLETO, TED e Cartão.
+- [x] Validar a busca, 37 testes/build e publicar checkpoint.
