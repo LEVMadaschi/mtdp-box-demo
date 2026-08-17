@@ -653,3 +653,10 @@
 - [x] Associar cada PDF ao banco correspondente no campo “Como Pagar” de todos os provedores daquele banco PIX.
 - [x] Confirmar que os PDFs “Como Gerar” permanecem inalterados.
 - [x] Validar visualização interativa no Itaú, executar testes/build e publicar checkpoint.
+
+## Tutoriais duplos na aba BOLETO
+- [x] Normalizar campos independentes `generateDocumentName` e `payDocumentName` para todos os bancos e provedores BOLETO.
+- [x] Adicionar no Admin BOLETO campos e uploads separados para “Como Gerar” e “Como Pagar”.
+- [x] Atualizar o visualizador público BOLETO para alternar os dois PDFs dentro do site e destacar o tutorial selecionado.
+- [x] Manter o fluxo de TED e Cartão compatível com o documento único existente.
+- [x] Validar fluxo público no Itaú, Admin BOLETO, 35 testes e build de produção.

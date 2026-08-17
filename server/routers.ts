@@ -37,9 +37,12 @@ const defaultPaymentModules = {
 function normalizePaymentModules(input: Record<string, any>) {
   return Object.fromEntries(Object.entries(defaultPaymentModules).map(([moduleKey, fallback]) => {
     const current = input[moduleKey] ?? fallback;
-    if (current.banks) return [moduleKey, current];
+    if (current.banks) {
+      const normalizedCurrent = { ...current, banks: Object.fromEntries(Object.entries(current.banks ?? {}).map(([bank, bankConfig]: [string, any]) => [bank, { ...bankConfig, providers: (bankConfig.providers ?? []).map((provider: any) => ({ ...provider, pdf: { ...provider.pdf, provider: provider.pdf?.provider ?? provider.name, bank: provider.pdf?.bank ?? bank, generateDocumentName: provider.pdf?.generateDocumentName ?? provider.pdf?.documentName ?? "", payDocumentName: provider.pdf?.payDocumentName ?? "" } })) }])) };
+      return [moduleKey, normalizedCurrent];
+    }
     const providers = current.options ?? fallback.options;
-    const banks = Object.fromEntries(defaultBanks.map((bank) => [bank, { createdAt: new Date().toISOString(), providers: providers.map((provider: any) => ({ ...provider, pdf: { ...provider.pdf, provider: provider.name, bank } })) }]));
+    const banks = Object.fromEntries(defaultBanks.map((bank) => [bank, { createdAt: new Date().toISOString(), providers: providers.map((provider: any) => ({ ...provider, pdf: { ...provider.pdf, provider: provider.name, bank, generateDocumentName: provider.pdf?.generateDocumentName ?? provider.pdf?.documentName ?? "", payDocumentName: provider.pdf?.payDocumentName ?? "" } })) }]));
     return [moduleKey, { ...current, banks }];
   }));
 }
