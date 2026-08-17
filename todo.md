@@ -660,3 +660,8 @@
 - [x] Atualizar o visualizador público BOLETO para alternar os dois PDFs dentro do site e destacar o tutorial selecionado.
 - [x] Manter o fluxo de TED e Cartão compatível com o documento único existente.
 - [x] Validar fluxo público no Itaú, Admin BOLETO, 35 testes e build de produção.
+
+## Refinamento visual e seleção lateral da aba BOLETO
+- [x] Reproduzir e corrigir a barra lateral para que somente o módulo ativo permaneça destacado nas rotas BOLETO, banco e provedor.
+- [x] Ajustar a tela pública BOLETO para seguir o padrão visual da aba PIX, incluindo cards, espaçamento, cabeçalho e painel de tutoriais.
+- [x] Validar visualmente BOLETO, PIX e TED, executar 35 testes/build e publicar checkpoint.
