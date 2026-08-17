@@ -5,9 +5,12 @@ function clearProviderPdfReferences(catalog: ProviderCatalog, assetUrl: string) 
   const cleaned = Object.fromEntries(Object.entries(catalog).map(([bank, config]) => [bank, {
     ...config,
     providers: (config.providers ?? []).map((provider: any) => {
-      if (provider.pdf?.documentName !== assetUrl) return provider;
+      const matchesLegacy = provider.pdf?.documentName === assetUrl;
+      const matchesGenerate = provider.pdf?.generateDocumentName === assetUrl;
+      const matchesPay = provider.pdf?.payDocumentName === assetUrl;
+      if (!matchesLegacy && !matchesGenerate && !matchesPay) return provider;
       clearedCount += 1;
-      return { ...provider, pdf: { ...provider.pdf, documentName: "" } };
+      return { ...provider, pdf: { ...provider.pdf, documentName: matchesLegacy ? "" : provider.pdf?.documentName ?? "", generateDocumentName: matchesGenerate ? "" : provider.pdf?.generateDocumentName ?? provider.pdf?.documentName ?? "", payDocumentName: matchesPay ? "" : provider.pdf?.payDocumentName ?? "" } };
     }),
   }]));
   return { catalog: cleaned, clearedCount };

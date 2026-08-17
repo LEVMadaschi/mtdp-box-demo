@@ -618,3 +618,10 @@
 - [x] Criar menu suspenso no sino com as últimas notícias e status pendente.
 - [x] Permitir abrir uma notícia específica ou acessar a Central completa pelo menu.
 - [x] Validar fechamento, responsividade, leitura, testes e publicação.
+
+## PDFs duplos por provedor na aba PIX
+- [x] Adicionar campos independentes “Como Gerar” e “Como Pagar” para cada provedor PIX.
+- [x] Fazer os botões públicos abrirem o PDF designado de cada provedor.
+- [x] Permitir upload, substituição, seleção e exclusão dos dois PDFs no Admin PIX.
+- [x] Simplificar a organização do Admin PIX, removendo controles repetidos.
+- [x] Validar autorização, persistência, responsividade, testes e publicação.
