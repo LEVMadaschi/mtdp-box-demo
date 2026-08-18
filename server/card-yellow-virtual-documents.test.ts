@@ -21,6 +21,7 @@ describe("documento Gerar Virtual do Cartão Amarelo", () => {
 
     const pdf = result.cartao.banks.Nubank.providers[0].pdf;
     expect(pdf.virtualDocumentName).toBe(virtualDocument);
+    expect(pdf.virtualDocumentName).not.toMatch(/\s/);
     expect(pdf.fillDataDocumentName).toBe(fillDataDocument);
     expect(pdf.travelNoticeDocumentName).toBe("");
   });

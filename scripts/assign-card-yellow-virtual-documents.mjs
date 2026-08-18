@@ -4,7 +4,7 @@ const documents = {
   "Banco do Brasil": { url: "/manus-storage/CARTAO_VIRTUAL_BANCO_DO_BRASIL_04ff2aa3.pdf", fileName: "CARTAO_VIRTUAL_BANCO_DO_BRASIL.pdf", assetKey: "cartao-amarelo-virtual-banco-do-brasil-04ff2aa3" },
   Bradesco: { url: "/manus-storage/CARTAO_VIRTUAL_BRADESCO_9045262a.pdf", fileName: "CARTAO_VIRTUAL_BRADESCO.pdf", assetKey: "cartao-amarelo-virtual-bradesco-9045262a" },
   Caixa: { url: "/manus-storage/CARTAO_VIRTUAL_CAIXA_b14799a8.pdf", fileName: "CARTAO_VIRTUAL_CAIXA.pdf", assetKey: "cartao-amarelo-virtual-caixa-b14799a8" },
-  Itaú: { url: "/manus-storage/CARTAO VIRTUAL ITAU_b79d85ad.pdf", fileName: "CARTAO_VIRTUAL_ITAU.pdf", assetKey: "cartao-amarelo-virtual-itau-b79d85ad" },
+  Itaú: { url: "/manus-storage/CARTAO_VIRTUAL_ITAU_f84bc531.pdf", fileName: "CARTAO_VIRTUAL_ITAU.pdf", assetKey: "cartao-amarelo-virtual-itau-f84bc531" },
   "Mercado Pago": { url: "/manus-storage/CARTAO_VIRTUAL_MERCADO_PAGO_109578c1.pdf", fileName: "CARTAO_VIRTUAL_MERCADO_PAGO.pdf", assetKey: "cartao-amarelo-virtual-mercado-pago-109578c1" },
   Nubank: { url: "/manus-storage/CARTAO_VIRTUAL_NUBANK_ca62f0c3.pdf", fileName: "CARTAO_VIRTUAL_NUBANK.pdf", assetKey: "cartao-amarelo-virtual-nubank-ca62f0c3" },
   PicPay: { url: "/manus-storage/CARTAO_VIRTUAL_PICPAY_d1861882.pdf", fileName: "CARTAO_VIRTUAL_PICPAY.pdf", assetKey: "cartao-amarelo-virtual-picpay-d1861882" },

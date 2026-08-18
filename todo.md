@@ -799,3 +799,8 @@
 - [x] Inventariar os PDFs enviados e mapear cada arquivo ao banco correspondente.
 - [x] Enviar os documentos ao armazenamento e vinculá-los à etapa Autenticação do Cartão Amarelo.
 - [x] Validar os vínculos no catálogo, no visualizador público, testes/build e publicar checkpoint.
+
+## Correção Cartão Amarelo — Gerar Virtual
+- [x] Identificar os vínculos Gerar Virtual que causam AccessDenied.
+- [x] Corrigir as referências de PDF e registrar os ativos com URLs acessíveis.
+- [x] Validar o visualizador interno, testes/build e publicar checkpoint.

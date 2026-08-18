@@ -4,7 +4,7 @@ const expected = {
   "Banco do Brasil": "/manus-storage/CARTAO_VIRTUAL_BANCO_DO_BRASIL_04ff2aa3.pdf",
   Bradesco: "/manus-storage/CARTAO_VIRTUAL_BRADESCO_9045262a.pdf",
   Caixa: "/manus-storage/CARTAO_VIRTUAL_CAIXA_b14799a8.pdf",
-  Itaú: "/manus-storage/CARTAO VIRTUAL ITAU_b79d85ad.pdf",
+  Itaú: "/manus-storage/CARTAO_VIRTUAL_ITAU_f84bc531.pdf",
   "Mercado Pago": "/manus-storage/CARTAO_VIRTUAL_MERCADO_PAGO_109578c1.pdf",
   Nubank: "/manus-storage/CARTAO_VIRTUAL_NUBANK_ca62f0c3.pdf",
   PicPay: "/manus-storage/CARTAO_VIRTUAL_PICPAY_d1861882.pdf",
