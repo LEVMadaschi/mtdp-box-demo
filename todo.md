@@ -776,3 +776,11 @@
 - [x] Converter os 12 tutoriais bancários para PDF e enviar os arquivos ao armazenamento.
 - [x] Substituir o PDF Como Pagar de todos os provedores PIX nos bancos correspondentes.
 - [x] Validar os vínculos públicos, testes/build e publicar checkpoint.
+
+## Conferência de cobertura PIX — Como Pagar
+- [x] Identificar e informar os bancos PIX que ainda não possuem PDF em Como Pagar.
+
+## PDFs Cartão Amarelo — Gerar Virtual
+- [x] Inventariar os PDFs enviados e mapear cada arquivo ao banco correspondente.
+- [x] Enviar os documentos ao armazenamento e vinculá-los a Gerar Virtual do Cartão Amarelo.
+- [x] Validar os vínculos no catálogo, no visualizador público, testes/build e publicar checkpoint.
