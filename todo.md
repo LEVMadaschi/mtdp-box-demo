@@ -804,3 +804,8 @@
 - [x] Identificar os vínculos Gerar Virtual que causam AccessDenied.
 - [x] Corrigir as referências de PDF e registrar os ativos com URLs acessíveis.
 - [x] Validar o visualizador interno, testes/build e publicar checkpoint.
+
+## Auditoria preventiva — URLs de PDFs
+- [x] Identificar referências de PDF com espaços em PIX, BOLETO, TED e Cartão de crédito.
+- [x] Reenviar documentos com nomes compatíveis e substituir os vínculos afetados.
+- [x] Validar catálogo, visualizadores, testes/build e publicar checkpoint.
