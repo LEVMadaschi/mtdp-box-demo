@@ -150,21 +150,77 @@ function ModulePdf({ module, selectedBank = "Itaú", selectedModuleOptionId = ""
   const config = bootstrap.data?.paymentModules?.[module] ?? { title: module, options: [] };
   const bankConfig = config.banks?.[selectedBank as string] ?? { providers: [] };
   const option = bankConfig.providers?.find((item: any) => item.id === selectedModuleOptionId || item.route === selectedModuleRoute) ?? bankConfig.providers?.[0] ?? config.options?.[0];
-  const [selectedTutorial, setSelectedTutorial] = useState<"generate" | "pay" | "fill" | "virtual" | "travel">("generate");
+  const [selectedTutorial, setSelectedTutorial] = useState<"generate" | "pay" | "fill" | "virtual" | "travel" | "authentication">("generate");
   useEffect(() => setSelectedTutorial(module === "cartao" && String(option?.name ?? "").toLocaleUpperCase("pt-BR").includes("CARTÃO AMARELO") ? "fill" : "generate"), [module, selectedBank, selectedModuleOptionId, selectedModuleRoute, option?.name]);
   if (!option) return <Placeholder title={module.toUpperCase()} onNavigate={onNavigate} />;
   const pdf = option.pdf ?? {};
   const isCartaoAmarelo = module === "cartao" && String(option.name ?? "").toLocaleUpperCase("pt-BR").includes("CARTÃO AMARELO");
   const isTutorialModule = module === "boleto" || module === "ted" || isCartaoAmarelo;
   const tutorialModuleLabel = module.toUpperCase();
-  const tutorialKey = selectedTutorial === "fill" ? "fillDataDocumentName" : selectedTutorial === "virtual" ? "virtualDocumentName" : selectedTutorial === "travel" ? "travelNoticeDocumentName" : selectedTutorial === "pay" ? "payDocumentName" : "generateDocumentName";
+  const tutorialKey = selectedTutorial === "fill" ? "fillDataDocumentName" : selectedTutorial === "virtual" ? "virtualDocumentName" : selectedTutorial === "travel" ? "travelNoticeDocumentName" : selectedTutorial === "authentication" ? "authenticationDocumentName" : selectedTutorial === "pay" ? "payDocumentName" : "generateDocumentName";
   const selectedUrl = isTutorialModule ? (selectedTutorial === "generate" ? (pdf.generateDocumentName || pdf.documentName || "") : (pdf[tutorialKey] || "")) : (pdf.documentName || "");
   const hasPdfUrl = (value: unknown): value is string => typeof value === "string" && (value.startsWith("http://") || value.startsWith("https://") || value.startsWith("/manus-storage/"));
   const isPdfUrl = hasPdfUrl(selectedUrl);
-  const selectedLabel = !isTutorialModule ? "Documento da rota" : selectedTutorial === "fill" ? "PREENCHER OS DADOS" : selectedTutorial === "virtual" ? "GERAR VIRTUAL" : selectedTutorial === "travel" ? "AVISO VIAGEM OU DE COMPRA" : selectedTutorial === "generate" ? "Como Gerar" : selectedTutorial === "pay" ? "Como Pagar" : "Documento da rota";
-  const tutorialOptions = isCartaoAmarelo ? [{ key: "fill", label: "PREENCHER OS DADOS", field: "fillDataDocumentName" }, { key: "virtual", label: "GERAR VIRTUAL", field: "virtualDocumentName" }, { key: "travel", label: "AVISO VIAGEM OU DE COMPRA", field: "travelNoticeDocumentName" }] : [{ key: "generate", label: "Como Gerar", field: "generateDocumentName" }, { key: "pay", label: "Como Pagar", field: "payDocumentName" }];
+  const selectedLabel = !isTutorialModule ? "Documento da rota" : selectedTutorial === "fill" ? "PREENCHER OS DADOS" : selectedTutorial === "virtual" ? "GERAR VIRTUAL" : selectedTutorial === "travel" ? "AVISO VIAGEM OU DE COMPRA" : selectedTutorial === "authentication" ? "AUTENTICAÇÃO" : selectedTutorial === "generate" ? "Como Gerar" : selectedTutorial === "pay" ? "Como Pagar" : "Documento da rota";
+  const tutorialOptions = isCartaoAmarelo ? [{ key: "fill", label: "PREENCHER OS DADOS", field: "fillDataDocumentName" }, { key: "virtual", label: "GERAR VIRTUAL", field: "virtualDocumentName" }, { key: "travel", label: "AVISO VIAGEM OU DE COMPRA", field: "travelNoticeDocumentName" }, { key: "authentication", label: "AUTENTICAÇÃO", field: "authenticationDocumentName" }] : [{ key: "generate", label: "Como Gerar", field: "generateDocumentName" }, { key: "pay", label: "Como Pagar", field: "payDocumentName" }];
   return <><button className="back-link" onClick={() => onNavigate(`${module}-providers` as ViewKey, selectedBank)}><ArrowLeft size={15} /> Voltar para opções</button><PageHeading eyebrow={`${module.toUpperCase()} / ${option.name}`} title={config.documentHeading ?? "Informações da operação"} description={pdf.subtitle ?? "Confira o documento antes de continuar."} /><div className="pdf-layout"><section className="pdf-viewer"><div className="pdf-toolbar"><span><FileText size={16} /> {isPdfUrl ? selectedLabel : (pdf.documentName || selectedLabel)}</span><span>100%</span></div>{isPdfUrl ? <div className="uploaded-pdf-frame"><iframe src={selectedUrl} title={`${selectedLabel} de ${option.name}`} /></div> : <div className="paper"><div className="paper-brand"><strong>MTDP BOX</strong></div><div className="paper-kicker">DOCUMENTO DE OPERAÇÃO · {module.toUpperCase()}</div><h2>{selectedLabel}: {pdf.title ?? option.name}</h2><p className="paper-subtitle">{pdf.subtitle ?? "Documento ainda não configurado para esta etapa."}</p><div className="paper-rule" /><div className="paper-details"><div><span>Banco de origem</span><strong>{selectedBank}</strong></div><div><span>Provedor selecionado</span><strong>{option.name}</strong></div><div><span>Prioridade</span><strong>{option.tag}</strong></div><div><span>Limite por transação</span><strong>{option.transaction}</strong></div><div><span>Limite diário</span><strong>{option.day}</strong></div></div><div className="paper-callout"><ShieldCheck size={18} /><div><strong>{pdf.calloutTitle ?? "Operação protegida"}</strong><span>{pdf.calloutText ?? "Confira os parâmetros da rota."}</span></div></div><div className="paper-footer"><span>MTDP BOX · CONFIDENCIAL</span><span>01 / 01</span></div></div>}</section><aside className="pdf-side-card"><div className="side-icon"><FileText size={20} /></div><h3>Documento pronto</h3><p>O PDF concentra os dados da rota escolhida e pode ser revisado antes da próxima etapa.</p>{isTutorialModule ? <><div className="pdf-actions" aria-label={`Tutoriais do provedor ${tutorialModuleLabel}`}><div className="pdf-actions-title"><BookOpen size={16} /> Tutoriais {tutorialModuleLabel}</div><p className="pdf-actions-help">Escolha o material que deseja consultar para este provedor.</p>{tutorialOptions.map((item) => { const url = item.key === "generate" ? (pdf.generateDocumentName || pdf.documentName || "") : (pdf as any)[item.field] || ""; const available = hasPdfUrl(url); return <button type="button" key={item.key} className={`pdf-choice-button ${selectedTutorial === item.key ? "active" : ""} ${!available ? "disabled-action" : ""}`} onClick={() => available && setSelectedTutorial(item.key as any)} aria-pressed={selectedTutorial === item.key} disabled={!available}><span><FileText size={16} /> {item.label}</span>{selectedTutorial === item.key && <strong>Selecionado</strong>}</button>; })}{tutorialOptions.some((item) => !hasPdfUrl(item.key === "generate" ? (pdf.generateDocumentName || pdf.documentName || "") : (pdf as any)[item.field] || "")) && <span className="pdf-action-status">Alguns tutoriais ainda não foram configurados para este provedor.</span>}</div><button className="secondary-button full" onClick={() => onNavigate(module)}>Trocar provedor</button></> : <button className="primary-button full" onClick={() => onNavigate(module)}>Concluir visualização <ArrowRight size={16} /></button>}</aside></div></>;
 }
+function CardAuthenticationAdmin() {
+  const { user, isAuthenticated } = useAuth();
+  const adminData = trpc.content.adminData.useQuery(undefined, { enabled: Boolean(isAuthenticated && user?.role === "admin") });
+  const updateSetting = trpc.content.updateSetting.useMutation();
+  const uploadAsset = trpc.content.uploadAsset.useMutation();
+  const utils = trpc.useUtils();
+  const [bank, setBank] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const fileInput = useRef<HTMLInputElement>(null);
+  const paymentModules = adminData.data?.paymentModules ?? {};
+  const cardBanks = paymentModules.cartao?.banks ?? {};
+  const bankNames = Object.keys(cardBanks).sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true, sensitivity: "base" }));
+  const selectedBank = bankNames.includes(bank) ? bank : bankNames[0] ?? "";
+  const bankConfig = cardBanks[selectedBank] ?? { providers: [] };
+  const yellowCard = (bankConfig.providers ?? []).find((provider: any) => String(provider?.name ?? "").toLocaleUpperCase("pt-BR").includes("CARTÃO AMARELO"));
+  const pdfAssets = (adminData.data?.pdfAssets ?? []) as any[];
+  const authenticationUrl = yellowCard?.pdf?.authenticationDocumentName ?? "";
+
+  const saveAuthentication = async (url: string) => {
+    if (!selectedBank || !yellowCard) return;
+    setBusy(true);
+    try {
+      const nextModules = { ...paymentModules, cartao: { ...paymentModules.cartao, banks: { ...cardBanks, [selectedBank]: { ...bankConfig, providers: bankConfig.providers.map((provider: any) => provider.id === yellowCard.id ? { ...provider, pdf: { ...provider.pdf, bank: selectedBank, provider: "CARTÃO AMARELO", authenticationDocumentName: url } } : provider) } } } };
+      await updateSetting.mutateAsync({ key: "paymentModules", value: JSON.stringify(nextModules) });
+      await Promise.all([utils.content.bootstrap.invalidate(), utils.content.adminData.invalidate()]);
+      setMessage(url ? "PDF de Autenticação associado com sucesso." : "Vínculo de Autenticação removido.");
+    } catch {
+      setMessage("Não foi possível salvar o PDF de Autenticação.");
+    } finally {
+      setBusy(false);
+      setTimeout(() => setMessage(""), 3500);
+    }
+  };
+
+  const uploadAuthentication = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file || !selectedBank || !yellowCard) return;
+    if (file.type !== "application/pdf") { setMessage("Selecione um arquivo PDF para Autenticação."); event.target.value = ""; return; }
+    setBusy(true);
+    try {
+      const base64 = await new Promise<string>((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).split(",")[1] ?? ""); reader.onerror = reject; reader.readAsDataURL(file); });
+      const uploaded = await uploadAsset.mutateAsync({ assetKey: "cartao-amarelo-autenticacao", fileName: file.name, mimeType: "application/pdf", base64 });
+      await saveAuthentication(uploaded.url);
+    } catch {
+      setMessage("Não foi possível enviar o PDF de Autenticação.");
+      setBusy(false);
+    } finally {
+      event.target.value = "";
+    }
+  };
+
+  if (!isAuthenticated || user?.role !== "admin") return null;
+  return <section className="card-authentication-console"><div className="visual-form-card module-admin-form"><div className="editor-heading"><div><span className="tool-kicker">CARTÃO AMARELO</span><h3>Autenticação</h3><p className="form-help">Escolha o banco e associe o PDF desta nova etapa.</p></div></div>{message && <div className="save-confirmation"><ShieldCheck size={15} /> {message}</div>}<div className="visual-selectors"><label>Banco<select value={selectedBank} onChange={(event) => setBank(event.target.value)}>{bankNames.map((name) => <option key={name} value={name}>{name}</option>)}</select></label></div>{yellowCard ? <div className="module-pdf-card"><div className="module-pdf-card-head"><span className="simple-pdf-step">6</span><strong>AUTENTICAÇÃO</strong></div><PdfAssetPicker pdfAssets={pdfAssets} value={authenticationUrl} label="Selecionar PDF" onChange={saveAuthentication} /><div className="admin-inline-actions"><button type="button" className="secondary-button" onClick={() => fileInput.current?.click()} disabled={busy}><UploadCloud size={14} /> Enviar AUTENTICAÇÃO</button>{authenticationUrl && <button type="button" className="danger-button" onClick={() => saveAuthentication("")} disabled={busy}><Trash2 size={14} /> Remover vínculo</button>}</div></div> : <div className="empty-search-state"><FileText size={18} /><strong>Cartão Amarelo não encontrado</strong><span>Este banco ainda não possui o provedor necessário.</span></div>}<input ref={fileInput} type="file" accept="application/pdf" onChange={uploadAuthentication} hidden /></div></section>;
+}
+
 function PdfAssetPicker({ pdfAssets, value, onChange, label = "Selecionar arquivo" }: any) {
   const [query, setQuery] = useState("");
   const normalizedQuery = query.trim().toLocaleLowerCase("pt-BR");
@@ -353,7 +409,7 @@ export default function Home({ view, selectedBank, selectedProviderId, selectedP
   if (view === "cartao-providers") return <ModuleProviders module="cartao" selectedBank={selectedBank} onNavigate={onNavigate} />;
   if (view === "module-pdf") return <ModulePdf view={view} module={selectedModuleKey ?? "boleto"} selectedBank={selectedBank} selectedModuleOptionId={selectedModuleOptionId} selectedModuleRoute={selectedModuleRoute} onNavigate={onNavigate} />;
   if (view === "painel") return <Dashboard view={view} onNavigate={onNavigate} />;
-  if (view === "admin") return <SimpleAdmin view={view} onNavigate={onNavigate} />;
+  if (view === "admin") return <><SimpleAdmin view={view} onNavigate={onNavigate} /><CardAuthenticationAdmin /></>;
     if (view === "calculadora") return <CalculatorPage />;
   if (view === "noticias") return <NewsPage />;
   const title = menu.find((item) => item.id === view)?.label || "Painel";

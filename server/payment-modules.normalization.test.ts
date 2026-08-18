@@ -25,7 +25,7 @@ describe("normalização dos documentos de pagamento", () => {
     expect(tedPdf.payDocumentName).toBe("");
   });
 
-  it("mantém as três etapas especiais do Cartão Amarelo", () => {
+  it("mantém as quatro etapas especiais do Cartão Amarelo", () => {
     const normalized = normalizePaymentModules({
       cartao: {
         banks: {
@@ -37,6 +37,7 @@ describe("normalização dos documentos de pagamento", () => {
                 fillDataDocumentName: "/docs/preencher.pdf",
                 virtualDocumentName: "/docs/virtual.pdf",
                 travelNoticeDocumentName: "/docs/aviso.pdf",
+                authenticationDocumentName: "/docs/autenticacao.pdf",
               },
             }],
           },
@@ -48,5 +49,6 @@ describe("normalização dos documentos de pagamento", () => {
     expect(pdf.fillDataDocumentName).toBe("/docs/preencher.pdf");
     expect(pdf.virtualDocumentName).toBe("/docs/virtual.pdf");
     expect(pdf.travelNoticeDocumentName).toBe("/docs/aviso.pdf");
+    expect(pdf.authenticationDocumentName).toBe("/docs/autenticacao.pdf");
   });
 });

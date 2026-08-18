@@ -789,3 +789,8 @@
 - [x] Inventariar os PDFs enviados e mapear cada arquivo ao banco correspondente.
 - [x] Enviar os documentos ao armazenamento e vinculá-los a Aviso Viagem ou de Compra do Cartão Amarelo.
 - [x] Validar os vínculos no catálogo, no visualizador público, testes/build e publicar checkpoint.
+
+## Nova etapa Cartão Amarelo — Autenticação
+- [x] Adicionar o campo de documento Autenticação ao catálogo persistente do Cartão Amarelo.
+- [x] Exibir e configurar o botão Autenticação no visualizador público e no Admin para todos os bancos.
+- [x] Validar persistência, interface, testes/build e publicar checkpoint.

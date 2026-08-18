@@ -18,4 +18,27 @@ describe("PDF reference cleanup", () => {
     const rereadCatalog = JSON.parse(JSON.stringify(cleared));
     expect(rereadCatalog.documentName).toBe("");
   });
+
+  it("clears the Authentication document without changing the other Card steps", () => {
+    const result = clearPdfReferences({
+      Nubank: {
+        providers: [{
+          id: "cartao-01",
+          pdf: {
+            fillDataDocumentName: "/pdf/preencher.pdf",
+            virtualDocumentName: "/pdf/virtual.pdf",
+            travelNoticeDocumentName: "/pdf/aviso.pdf",
+            authenticationDocumentName: "/pdf/autenticacao.pdf",
+          },
+        }],
+      },
+    }, "/pdf/autenticacao.pdf");
+
+    const pdf = result.pixByBank.Nubank.providers[0].pdf;
+    expect(result.clearedCount).toBe(1);
+    expect(pdf.authenticationDocumentName).toBe("");
+    expect(pdf.fillDataDocumentName).toBe("/pdf/preencher.pdf");
+    expect(pdf.virtualDocumentName).toBe("/pdf/virtual.pdf");
+    expect(pdf.travelNoticeDocumentName).toBe("/pdf/aviso.pdf");
+  });
 });
