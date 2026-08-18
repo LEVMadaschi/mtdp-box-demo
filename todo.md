@@ -765,3 +765,14 @@
 - [x] Confirmar todas as ocorrências de GPAY / APPLE PAY nos bancos de Cartão de crédito.
 - [x] Remover o provedor e os vínculos correspondentes em todos os bancos.
 - [x] Validar o catálogo restante, 42 testes/build e publicar checkpoint.
+
+## Tutoriais da pasta COMPLETOS
+- [x] Extrair a pasta, identificar todos os bancos e revisar as imagens marcadas em vermelho.
+- [x] Criar um PowerPoint independente para cada banco seguindo o padrão MTDP BOX.
+- [x] Validar e entregar todos os tutoriais separados.
+
+## Tutoriais PIX — Como Pagar por banco
+- [x] Confirmar os bancos correspondentes e a cobertura de provedores PIX.
+- [x] Converter os 12 tutoriais bancários para PDF e enviar os arquivos ao armazenamento.
+- [x] Substituir o PDF Como Pagar de todos os provedores PIX nos bancos correspondentes.
+- [x] Validar os vínculos públicos, testes/build e publicar checkpoint.
