@@ -784,3 +784,8 @@
 - [x] Inventariar os PDFs enviados e mapear cada arquivo ao banco correspondente.
 - [x] Enviar os documentos ao armazenamento e vinculá-los a Gerar Virtual do Cartão Amarelo.
 - [x] Validar os vínculos no catálogo, no visualizador público, testes/build e publicar checkpoint.
+
+## PDFs Cartão Amarelo — Aviso Viagem ou de Compra
+- [x] Inventariar os PDFs enviados e mapear cada arquivo ao banco correspondente.
+- [x] Enviar os documentos ao armazenamento e vinculá-los a Aviso Viagem ou de Compra do Cartão Amarelo.
+- [x] Validar os vínculos no catálogo, no visualizador público, testes/build e publicar checkpoint.
