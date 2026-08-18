@@ -814,3 +814,7 @@
 - [x] Inventariar as logos enviadas e mapear cada arquivo ao provedor correspondente.
 - [x] Atualizar as imagens dos provedores e ajustar seu enquadramento visual na Calculadora.
 - [x] Validar a Calculadora em desktop/mobile, testes/build e publicar checkpoint.
+
+## Aviso operacional — PIX
+- [x] Adicionar aviso destacado sobre SafetyPay antes da lista de bancos PIX.
+- [x] Validar o aviso em desktop/mobile, testes/build e publicar checkpoint.

@@ -8,6 +8,7 @@ import type { ViewKey } from "../App";
 import { buildPixCatalog, isRecentlyAddedBank, sortBankNames } from "@shared/pix-routing";
 import { defaultCalculatorConfig, normalizeCalculatorConfig, type CalculatorConfig } from "@shared/calculator";
 import { filterBankNames } from "@shared/bank-search";
+import { PIX_SAFETYPAY_NOTICE } from "@shared/pix-operational-notice";
 import { updateModuleProviderStatusAcrossBanks, updateProviderStatusAcrossBanks, type ProviderOperationalStatus } from "@shared/provider-status";
 import { CalculatorPage } from "@/components/CalculatorPage";
 import { CalculatorAdminSection } from "@/components/CalculatorAdminSection";
@@ -85,6 +86,7 @@ function PixBanks({ onNavigate }: Props) {
   const filtered = useMemo(() => activeBanks.filter((bank) => bank.toLowerCase().includes(query.toLowerCase())), [activeBanks, query]);
   return <>
     <PageHeading eyebrow="Meios de pagamento / PIX" title={siteCopy?.pixHeading ?? "Escolha o banco"} description={siteCopy?.pixDescription ?? "Selecione o banco de origem para continuar com a operação PIX."}><div className="secure-note"><LockKeyhole size={15} /><span>Ambiente seguro<br /><b>Dados protegidos</b></span></div></PageHeading>
+    <div className="pix-safetypay-notice" role="note"><ShieldCheck size={18} /><div><span>INFORMAÇÃO IMPORTANTE</span><strong>{PIX_SAFETYPAY_NOTICE}</strong></div></div>
     <BankSearchToolbar query={query} onQueryChange={setQuery} total={activeBanks.length} filtered={filtered.length} />
     <section className="bank-grid">{filtered.map((bank, index) => { const isNew = isRecentlyAddedBank((bootstrap.data?.pixByBank?.[bank] as any)?.createdAt); return <button className={`bank-card ${isNew ? "bank-card-new" : ""}`} key={bank} onClick={() => onNavigate("pix-providers" as ViewKey, bank)}><div className="bank-logo" style={{ ["--brand-hue" as string]: `${(index * 27) % 360}` }}>{bankAssets[bank] ? <img src={bankAssets[bank]} alt={`Logo do ${bank}`} /> : <span aria-label={`Iniciais de ${bank}`}>{bank.split(" ").map((word) => word[0]).slice(0, 2).join("")}</span>}</div><div className="bank-card-copy"><strong>{bank}</strong>{isNew && <span className="new-bank-badge">Novo</span>}</div><ArrowRight size={14} /></button>; })}</section>
     <div className="info-strip"><Sparkles size={17} /><div><strong>Pronto para escolher</strong><span>O provedor 01 está configurado como prioridade para esta rota.</span></div></div>
