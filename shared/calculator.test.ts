@@ -33,4 +33,12 @@ describe("calculator rules", () => {
     expect(config.amounts).toEqual([100, 200]);
     expect(calculateAll(config)).toHaveLength(0);
   });
+
+  it("usa as logos específicas para CC, SafetyPay, PAYPROS e LUXTAK", () => {
+    const images = Object.fromEntries(defaultCalculatorConfig.providers.map((provider) => [provider.id, provider.image]));
+    expect(images.cc).toContain("CARTAO_AMARELO");
+    expect(images.safetypay).toContain("SAFETYPAY");
+    expect(images.paypros).toContain("PAYPROS");
+    expect(images.luxtak).toContain("LUXTAK");
+  });
 });

@@ -49,13 +49,13 @@ export const defaultCalculatorConfig: CalculatorConfig = {
   references: { market: 5.2173, previousClose: 5.1884, secondary: 0.8644, ccReference: 6.0349 },
   amounts: [100, 200, 500, 1000],
   providers: [
-    { id: "cc", name: "CC", rateMode: "composite", rate: 0, markupPercent: 6.38, active: true, image: "/manus-storage/provedor01_10c616aa.png" },
+    { id: "cc", name: "CC", rateMode: "composite", rate: 0, markupPercent: 6.38, active: true, image: "/manus-storage/CARTAO_AMARELO_4afdd579.png" },
     { id: "payretailers", name: "PayRetailers", rateMode: "marketMarkup", rate: 0, markupPercent: 3, active: true, image: "/manus-storage/provedor02_5ab3ae52.png" },
-    { id: "safetypay", name: "SafetyPay", rateMode: "fixed", rate: 5.7194, active: true, image: "/manus-storage/provedor03_cb1a712d.png" },
+    { id: "safetypay", name: "SafetyPay", rateMode: "fixed", rate: 5.7194, active: true, image: "/manus-storage/SAFETYPAY_6f488fe9.png" },
     { id: "pagsmile", name: "PagSmile", rateMode: "marketMarkup", rate: 0, markupPercent: 8.5, active: true, image: "/manus-storage/provedor01_10c616aa.png" },
     { id: "zmg", name: "ZMG", rateMode: "alias", rate: 0, aliasOf: "payretailers", active: true, image: "/manus-storage/provedor02_5ab3ae52.png" },
-    { id: "paypros", name: "PayPros", rateMode: "fixed", rate: 5.4072, active: true, image: "/manus-storage/provedor03_cb1a712d.png" },
-    { id: "luxtak", name: "Luxtak", rateMode: "marketMarkup", rate: 0, markupPercent: 5, active: true, image: "/manus-storage/provedor01_10c616aa.png" },
+    { id: "paypros", name: "PayPros", rateMode: "fixed", rate: 5.4072, active: true, image: "/manus-storage/PAYPROS_9b57dee4.png" },
+    { id: "luxtak", name: "Luxtak", rateMode: "marketMarkup", rate: 0, markupPercent: 5, active: true, image: "/manus-storage/LUXTAK_20c822aa.png" },
     { id: "nuvei", name: "Nuvei", rateMode: "marketMarkup", rate: 0, markupPercent: 2.9, active: true, image: "/manus-storage/provedor02_5ab3ae52.png" },
   ],
 };

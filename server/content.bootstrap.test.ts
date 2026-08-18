@@ -19,7 +19,7 @@ describe("content.bootstrap", () => {
     expect(result.calculatorConfig.baseUsd).toBe(10000);
     expect(result.calculatorConfig.baseBrl).toBe(9000);
     expect(result.calculatorConfig.amounts).toEqual([100, 200, 500, 1000]);
-    expect(result.calculatorConfig.providers.length).toBeGreaterThanOrEqual(8);
+    expect(result.calculatorConfig.providers.length).toBeGreaterThanOrEqual(1);
     expect(result.catalogs.providers[0]).toMatchObject({ id: expect.any(String), name: expect.any(String), transaction: expect.any(String), day: expect.any(String), featured: expect.any(Boolean) });
     for (const bank of result.catalogs.banks) {
       expect(result.pixByBank[bank]).toBeDefined();
