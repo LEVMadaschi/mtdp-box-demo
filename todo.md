@@ -829,3 +829,27 @@
 - [x] Enviar os PDFs ao armazenamento e associar cada um ao banco correspondente em todos os provedores PIX.
 - [x] Validar os 60 vínculos, o visualizador interno, testes/build e publicar checkpoint.
 
+
+## Reconstrução visual — tutoriais PIX no padrão PAYPROS
+- [ ] Analisar o padrão visual PAYPROS e definir a nova composição dos tutoriais.
+- [ ] Refazer os 12 PowerPoints com layouts mais limpos, imagens maiores e textos reduzidos.
+- [ ] Exportar os novos PDFs, substituir os 60 vínculos Como Pagar e validar/publicar.
+
+
+## Revisão visual dos tutoriais PIX
+
+- [x] Corrigir os 11 tutoriais PIX restantes para seguir exatamente o padrão visual legível do Banco do Brasil, incluindo paleta, contraste, tipografia e enquadramento.
+- [x] Validar ausência de textos ilegíveis e inconsistências de cores nos decks PIX corrigidos.
+- [x] Reapresentar os 12 tutoriais PIX após a revisão visual.
+
+## Correções pontuais nos decks PIX
+
+- [x] Corrigir a imagem ausente no segundo slide do tutorial da XP.
+- [x] Ajustar o tamanho e o enquadramento da imagem incorreta no segundo slide do tutorial do Nubank.
+- [x] Renderizar e validar novamente os dois decks corrigidos.
+
+## Atualização dos PDFs Como Pagar da aba PIX
+
+- [x] Converter os 12 tutoriais PIX finais para PDF, preservando as correções de XP e Nubank.
+- [x] Substituir os PDFs “Como Pagar” dos bancos correspondentes em todos os provedores PIX.
+- [x] Validar os 60 vínculos banco × provedor e a abertura interna dos documentos atualizados.
