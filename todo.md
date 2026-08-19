@@ -831,9 +831,9 @@
 
 
 ## Reconstrução visual — tutoriais PIX no padrão PAYPROS
-- [ ] Analisar o padrão visual PAYPROS e definir a nova composição dos tutoriais.
-- [ ] Refazer os 12 PowerPoints com layouts mais limpos, imagens maiores e textos reduzidos.
-- [ ] Exportar os novos PDFs, substituir os 60 vínculos Como Pagar e validar/publicar.
+- [x] Analisar o padrão visual PAYPROS e definir a nova composição dos tutoriais.
+- [x] Refazer os 12 PowerPoints com layouts mais limpos, imagens maiores e textos reduzidos.
+- [x] Exportar os novos PDFs, substituir os 60 vínculos Como Pagar e validar/publicar.
 
 
 ## Revisão visual dos tutoriais PIX
