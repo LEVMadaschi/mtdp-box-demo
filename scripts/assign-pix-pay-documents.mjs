@@ -1,18 +1,18 @@
 import mysql from "mysql2/promise";
 
 const documents = {
-  "Banco do Brasil": { url: "/manus-storage/Passo_a_passo___Banco_do_Brasil_f18bb508.pdf", fileName: "PIX_COMO_PAGAR_BANCO_DO_BRASIL.pdf", assetKey: "pix-como-pagar-banco-do-brasil-f18bb508" },
-  Bradesco: { url: "/manus-storage/Passo_a_passo___Bradesco_39fa56ce.pdf", fileName: "PIX_COMO_PAGAR_BRADESCO.pdf", assetKey: "pix-como-pagar-bradesco-39fa56ce" },
-  "C6 Bank": { url: "/manus-storage/Passo_a_passo___C6_Bank_f0df595c.pdf", fileName: "PIX_COMO_PAGAR_C6_BANK.pdf", assetKey: "pix-como-pagar-c6-bank-f0df595c" },
-  Caixa: { url: "/manus-storage/Passo_a_passo___Caixa_295196a4.pdf", fileName: "PIX_COMO_PAGAR_CAIXA.pdf", assetKey: "pix-como-pagar-caixa-295196a4" },
-  Inter: { url: "/manus-storage/Passo_a_passo___Inter_ac7746ed.pdf", fileName: "PIX_COMO_PAGAR_INTER.pdf", assetKey: "pix-como-pagar-inter-ac7746ed" },
-  "Itaú": { url: "/manus-storage/Passo_a_passo___Ita_f12488f4.pdf", fileName: "PIX_COMO_PAGAR_ITAU.pdf", assetKey: "pix-como-pagar-itau-f12488f4" },
-  "Mercado Pago": { url: "/manus-storage/Passo_a_passo___Mercado_Pago_5eea08cc.pdf", fileName: "PIX_COMO_PAGAR_MERCADO_PAGO.pdf", assetKey: "pix-como-pagar-mercado-pago-5eea08cc" },
-  Neon: { url: "/manus-storage/Passo_a_passo___Neon_06090920.pdf", fileName: "PIX_COMO_PAGAR_NEON.pdf", assetKey: "pix-como-pagar-neon-06090920" },
-  Nubank: { url: "/manus-storage/Passo_a_passo___Nubank_d7dab13a.pdf", fileName: "PIX_COMO_PAGAR_NUBANK.pdf", assetKey: "pix-como-pagar-nubank-d7dab13a" },
-  PagBank: { url: "/manus-storage/Passo_a_passo___PagBank_75b0afd7.pdf", fileName: "PIX_COMO_PAGAR_PAGBANK.pdf", assetKey: "pix-como-pagar-pagbank-75b0afd7" },
-  Sicoob: { url: "/manus-storage/Passo_a_passo___Sicoob_f3fd1649.pdf", fileName: "PIX_COMO_PAGAR_SICOOB.pdf", assetKey: "pix-como-pagar-sicoob-f3fd1649" },
-  XP: { url: "/manus-storage/Passo_a_passo___XP_f83d94ec.pdf", fileName: "PIX_COMO_PAGAR_XP.pdf", assetKey: "pix-como-pagar-xp-f83d94ec" },
+  "Banco do Brasil": { url: "/manus-storage/PIX_COMO_PAGAR_BANCO_DO_BRASIL_a5c79e07.pdf", fileName: "PIX_COMO_PAGAR_BANCO_DO_BRASIL.pdf", assetKey: "pix-como-pagar-banco-do-brasil-a5c79e07" },
+  Bradesco: { url: "/manus-storage/PIX_COMO_PAGAR_BRADESCO_e5d2d4b5.pdf", fileName: "PIX_COMO_PAGAR_BRADESCO.pdf", assetKey: "pix-como-pagar-bradesco-e5d2d4b5" },
+  "C6 Bank": { url: "/manus-storage/PIX_COMO_PAGAR_C6_BANK_23dd927b.pdf", fileName: "PIX_COMO_PAGAR_C6_BANK.pdf", assetKey: "pix-como-pagar-c6-bank-23dd927b" },
+  Caixa: { url: "/manus-storage/PIX_COMO_PAGAR_CAIXA_a43ef77f.pdf", fileName: "PIX_COMO_PAGAR_CAIXA.pdf", assetKey: "pix-como-pagar-caixa-a43ef77f" },
+  Inter: { url: "/manus-storage/PIX_COMO_PAGAR_INTER_89fb3cee.pdf", fileName: "PIX_COMO_PAGAR_INTER.pdf", assetKey: "pix-como-pagar-inter-89fb3cee" },
+  "Itaú": { url: "/manus-storage/PIX_COMO_PAGAR_ITAU_68aaaa62.pdf", fileName: "PIX_COMO_PAGAR_ITAU.pdf", assetKey: "pix-como-pagar-itau-68aaaa62" },
+  "Mercado Pago": { url: "/manus-storage/PIX_COMO_PAGAR_MERCADO_PAGO_7ae70c29.pdf", fileName: "PIX_COMO_PAGAR_MERCADO_PAGO.pdf", assetKey: "pix-como-pagar-mercado-pago-7ae70c29" },
+  Neon: { url: "/manus-storage/PIX_COMO_PAGAR_NEON_cb341c8b.pdf", fileName: "PIX_COMO_PAGAR_NEON.pdf", assetKey: "pix-como-pagar-neon-cb341c8b" },
+  Nubank: { url: "/manus-storage/PIX_COMO_PAGAR_NUBANK_bd5b1fe4.pdf", fileName: "PIX_COMO_PAGAR_NUBANK.pdf", assetKey: "pix-como-pagar-nubank-bd5b1fe4" },
+  PagBank: { url: "/manus-storage/PIX_COMO_PAGAR_PAGBANK_6745f025.pdf", fileName: "PIX_COMO_PAGAR_PAGBANK.pdf", assetKey: "pix-como-pagar-pagbank-6745f025" },
+  Sicoob: { url: "/manus-storage/PIX_COMO_PAGAR_SICOOB_06f340ae.pdf", fileName: "PIX_COMO_PAGAR_SICOOB.pdf", assetKey: "pix-como-pagar-sicoob-06f340ae" },
+  XP: { url: "/manus-storage/PIX_COMO_PAGAR_XP_10c97d60.pdf", fileName: "PIX_COMO_PAGAR_XP.pdf", assetKey: "pix-como-pagar-xp-10c97d60" },
 };
 
 if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL não configurada.");

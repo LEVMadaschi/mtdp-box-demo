@@ -818,3 +818,14 @@
 ## Aviso operacional — PIX
 - [x] Adicionar aviso destacado sobre SafetyPay antes da lista de bancos PIX.
 - [x] Validar o aviso em desktop/mobile, testes/build e publicar checkpoint.
+
+## Tutoriais PIX por banco — reconstrução
+- [x] Inventariar as pastas, imagens e instruções do arquivo COMPLETOS.zip.
+- [x] Definir os roteiros individuais e reconstruir um PowerPoint por banco no padrão MTDP BOX.
+- [x] Revisar e entregar os arquivos gerados.
+
+## PDFs PIX — Como Pagar por banco
+- [x] Exportar os 12 tutoriais reconstruídos para PDF.
+- [x] Enviar os PDFs ao armazenamento e associar cada um ao banco correspondente em todos os provedores PIX.
+- [x] Validar os 60 vínculos, o visualizador interno, testes/build e publicar checkpoint.
+

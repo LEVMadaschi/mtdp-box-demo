@@ -1,18 +1,18 @@
 import mysql from "mysql2/promise";
 
 const expected = {
-  "Banco do Brasil": "/manus-storage/Passo_a_passo___Banco_do_Brasil_f18bb508.pdf",
-  Bradesco: "/manus-storage/Passo_a_passo___Bradesco_39fa56ce.pdf",
-  "C6 Bank": "/manus-storage/Passo_a_passo___C6_Bank_f0df595c.pdf",
-  Caixa: "/manus-storage/Passo_a_passo___Caixa_295196a4.pdf",
-  Inter: "/manus-storage/Passo_a_passo___Inter_ac7746ed.pdf",
-  "Itaú": "/manus-storage/Passo_a_passo___Ita_f12488f4.pdf",
-  "Mercado Pago": "/manus-storage/Passo_a_passo___Mercado_Pago_5eea08cc.pdf",
-  Neon: "/manus-storage/Passo_a_passo___Neon_06090920.pdf",
-  Nubank: "/manus-storage/Passo_a_passo___Nubank_d7dab13a.pdf",
-  PagBank: "/manus-storage/Passo_a_passo___PagBank_75b0afd7.pdf",
-  Sicoob: "/manus-storage/Passo_a_passo___Sicoob_f3fd1649.pdf",
-  XP: "/manus-storage/Passo_a_passo___XP_f83d94ec.pdf",
+  "Banco do Brasil": "/manus-storage/PIX_COMO_PAGAR_BANCO_DO_BRASIL_a5c79e07.pdf",
+  Bradesco: "/manus-storage/PIX_COMO_PAGAR_BRADESCO_e5d2d4b5.pdf",
+  "C6 Bank": "/manus-storage/PIX_COMO_PAGAR_C6_BANK_23dd927b.pdf",
+  Caixa: "/manus-storage/PIX_COMO_PAGAR_CAIXA_a43ef77f.pdf",
+  Inter: "/manus-storage/PIX_COMO_PAGAR_INTER_89fb3cee.pdf",
+  "Itaú": "/manus-storage/PIX_COMO_PAGAR_ITAU_68aaaa62.pdf",
+  "Mercado Pago": "/manus-storage/PIX_COMO_PAGAR_MERCADO_PAGO_7ae70c29.pdf",
+  Neon: "/manus-storage/PIX_COMO_PAGAR_NEON_cb341c8b.pdf",
+  Nubank: "/manus-storage/PIX_COMO_PAGAR_NUBANK_bd5b1fe4.pdf",
+  PagBank: "/manus-storage/PIX_COMO_PAGAR_PAGBANK_6745f025.pdf",
+  Sicoob: "/manus-storage/PIX_COMO_PAGAR_SICOOB_06f340ae.pdf",
+  XP: "/manus-storage/PIX_COMO_PAGAR_XP_10c97d60.pdf",
 };
 
 const connection = await mysql.createConnection(process.env.DATABASE_URL);
@@ -22,12 +22,7 @@ try {
   const pixByBank = JSON.parse(rows[0]?.settingValue ?? "{}");
   const results = Object.entries(expected).flatMap(([bankName, documentUrl]) => {
     const providers = pixByBank[bankName]?.providers ?? [];
-    return providers.map((provider) => ({
-      bankName,
-      provider: provider.name,
-      expected: documentUrl,
-      actual: provider?.pdf?.payDocumentName ?? null,
-    }));
+    return providers.map((provider) => ({ bankName, provider: provider.name, expected: documentUrl, actual: provider?.pdf?.payDocumentName ?? null }));
   });
   const wrong = results.filter((result) => result.actual !== result.expected);
   const bankCounts = Object.keys(expected).map((bankName) => ({ bankName, providers: pixByBank[bankName]?.providers?.length ?? 0 }));
