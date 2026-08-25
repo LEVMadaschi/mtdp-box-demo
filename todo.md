@@ -853,3 +853,10 @@
 - [x] Converter os 12 tutoriais PIX finais para PDF, preservando as correções de XP e Nubank.
 - [x] Substituir os PDFs “Como Pagar” dos bancos correspondentes em todos os provedores PIX.
 - [x] Validar os 60 vínculos banco × provedor e a abertura interna dos documentos atualizados.
+
+## Correção de carregamento do dashboard
+
+- [x] Diagnosticar a falha na consulta da tabela siteSettings e identificar se é schema, conexão ou dados.
+- [x] Corrigir a causa preservando as configurações existentes.
+- [x] Adicionar ou atualizar teste de regressão para a leitura de siteSettings.
+- [x] Validar o carregamento público e salvar checkpoint da correção.

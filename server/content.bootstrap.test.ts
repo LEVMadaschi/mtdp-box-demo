@@ -13,6 +13,7 @@ const context: TrpcContext = {
 describe("content.bootstrap", () => {
   it("exposes the operational PIX catalog", async () => {
     const result = await appRouter.createCaller(context).content.bootstrap();
+    expect(result.settings).toMatchObject({ brandName: expect.any(String) });
     expect(result.catalogs.banks).toContain("Itaú");
     expect(result.navigation.slice(0, 2).map((item: any) => item.route)).toEqual(["painel", "pix"]);
     expect(result.catalogs.providers.length).toBeGreaterThanOrEqual(3);
