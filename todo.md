@@ -866,3 +866,9 @@
 - [x] Verificar se o aviso PIX exibe “utilize a Luxtak” no código atual.
 - [x] Corrigir manualmente o texto caso a edição visual não tenha sido aplicada.
 - [x] Validar o resultado e salvar novo checkpoint.
+
+## Ajuste final do texto do aviso PIX
+
+- [x] Verificar a origem compartilhada do aviso PIX.
+- [x] Alterar o texto para “Para contas jurídicas utilize a Luxtak”.
+- [x] Atualizar o teste, validar a rota PIX e salvar checkpoint.
