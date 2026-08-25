@@ -872,3 +872,9 @@
 - [x] Verificar a origem compartilhada do aviso PIX.
 - [x] Alterar o texto para “Para contas jurídicas utilize a Luxtak”.
 - [x] Atualizar o teste, validar a rota PIX e salvar checkpoint.
+
+## Correção do visualizador de PDFs Como Gerar
+
+- [x] Auditar por que os PDFs “Como Gerar” iniciam download em vez de abrir inline.
+- [x] Corrigir o fluxo de visualização interna sem quebrar “Como Pagar” e demais tutoriais.
+- [x] Validar a abertura inline no navegador, atualizar testes e salvar checkpoint.
