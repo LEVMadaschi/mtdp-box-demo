@@ -884,3 +884,14 @@
 - [x] Auditar as ocorrências do SafetyPay nas configurações PIX e BOLETO.
 - [x] Remover o SafetyPay de todos os bancos e referências administrativas correspondentes.
 - [x] Validar que as abas PIX e BOLETO não exibem mais o provedor e salvar checkpoint.
+
+## Novo Tutorial Pagtree
+
+- [x] Criar tutorial “Como Gerar” Pagtree no padrão PAYPROS com imagens e roteiro do ZIP.
+
+## Novo provedor PAGTREE na aba PIX
+
+- [x] Converter o PowerPoint Pagtree atualizado para PDF e preparar a logo enviada.
+- [x] Adicionar o provedor PAGTREE a todos os bancos da aba PIX com limite de 2.500 USD por transação e ilimitado por dia.
+- [x] Associar o PDF “Como Gerar” Pagtree e manter o “Como Pagar” correspondente de cada banco.
+- [x] Validar os vínculos, a rota pública e salvar checkpoint.

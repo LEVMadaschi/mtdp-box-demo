@@ -7,6 +7,7 @@ describe("PIX provider routing", () => {
       providers: [
         { id: "01", route: "provedor-01", pdf: { documentName: "/manus-storage/updated.pdf" } },
         { id: "02", route: "provedor-02", pdf: { documentName: "/manus-storage/other.pdf" } },
+        { id: "06", name: "PAGTREE", route: "pagtree", pdf: { documentName: "/manus-storage/PAGTREE_Como_Gerar_PIX_da160386.pdf", generateDocumentName: "/manus-storage/PAGTREE_Como_Gerar_PIX_da160386.pdf", payDocumentName: "/manus-storage/itau-como-pagar.pdf" } },
       ],
     },
   };
@@ -17,6 +18,11 @@ describe("PIX provider routing", () => {
 
   it("returns the updated document associated with that provider", () => {
     expect(resolvePixDocumentName(pixByBank, "Itaú", "provedor-01")).toBe("/manus-storage/updated.pdf");
+  });
+
+  it("resolves the PAGTREE route and its generate document", () => {
+    expect(resolvePixProvider(pixByBank, "Itaú", "pagtree")).toMatchObject({ id: "06", name: "PAGTREE", route: "pagtree" });
+    expect(resolvePixDocumentName(pixByBank, "Itaú", "pagtree")).toBe("/manus-storage/PAGTREE_Como_Gerar_PIX_da160386.pdf");
   });
 
   it("marks only recent persisted bank timestamps as new", () => {
