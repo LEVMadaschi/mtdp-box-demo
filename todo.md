@@ -878,3 +878,9 @@
 - [x] Auditar por que os PDFs “Como Gerar” iniciam download em vez de abrir inline.
 - [x] Corrigir o fluxo de visualização interna sem quebrar “Como Pagar” e demais tutoriais.
 - [x] Validar a abertura inline no navegador, atualizar testes e salvar checkpoint.
+
+## Remoção do SafetyPay
+
+- [x] Auditar as ocorrências do SafetyPay nas configurações PIX e BOLETO.
+- [x] Remover o SafetyPay de todos os bancos e referências administrativas correspondentes.
+- [x] Validar que as abas PIX e BOLETO não exibem mais o provedor e salvar checkpoint.

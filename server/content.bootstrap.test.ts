@@ -17,6 +17,7 @@ describe("content.bootstrap", () => {
     expect(result.catalogs.banks).toContain("Itaú");
     expect(result.navigation.slice(0, 2).map((item: any) => item.route)).toEqual(["painel", "pix"]);
     expect(result.catalogs.providers.length).toBeGreaterThanOrEqual(3);
+    expect(result.catalogs.providers.some((provider: any) => provider.name === "SAFETYPAY")).toBe(false);
     expect(result.calculatorConfig.baseUsd).toBe(10000);
     expect(result.calculatorConfig.baseBrl).toBe(9000);
     expect(result.calculatorConfig.amounts).toEqual([100, 200, 500, 1000]);
@@ -25,9 +26,13 @@ describe("content.bootstrap", () => {
     for (const bank of result.catalogs.banks) {
       expect(result.pixByBank[bank]).toBeDefined();
       expect(result.pixByBank[bank].providers.length).toBeGreaterThanOrEqual(1);
+      expect(result.pixByBank[bank].providers.some((provider: any) => provider.name === "SAFETYPAY")).toBe(false);
       const routes = result.pixByBank[bank].providers.map((provider: any) => provider.route);
       expect(new Set(routes).size).toBe(routes.length);
       expect(result.pixByBank[bank].providers[0]).toMatchObject({ route: expect.any(String), pdf: { title: expect.any(String), subtitle: expect.any(String), documentName: expect.any(String) } });
+    }
+    for (const bank of Object.values((result.paymentModules as any).boleto?.banks ?? {})) {
+      expect((bank as any).providers?.some((provider: any) => provider.name === "SAFETYPAY")).toBe(false);
     }
   });
 
