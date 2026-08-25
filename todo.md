@@ -860,3 +860,9 @@
 - [x] Corrigir a causa preservando as configurações existentes.
 - [x] Adicionar ou atualizar teste de regressão para a leitura de siteSettings.
 - [x] Validar o carregamento público e salvar checkpoint da correção.
+
+## Ajuste visual do aviso PIX
+
+- [x] Verificar se o aviso PIX exibe “utilize a Luxtak” no código atual.
+- [x] Corrigir manualmente o texto caso a edição visual não tenha sido aplicada.
+- [x] Validar o resultado e salvar novo checkpoint.
