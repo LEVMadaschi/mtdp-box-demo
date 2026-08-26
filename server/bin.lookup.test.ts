@@ -39,4 +39,9 @@ describe("content.binLookup", () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("", { status: 404 })));
     await expect(appRouter.createCaller(context).content.binLookup({ bin: "999999" })).rejects.toMatchObject({ code: "NOT_FOUND" });
   });
+
+  it("converts an upstream timeout into a controlled error", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new DOMException("aborted", "TimeoutError")));
+    await expect(appRouter.createCaller(context).content.binLookup({ bin: "405316" })).rejects.toMatchObject({ code: "TIMEOUT", message: expect.stringContaining("demorou") });
+  });
 });

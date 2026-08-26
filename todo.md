@@ -908,3 +908,9 @@
 
 - [x] Posicionar Checkagem BIN imediatamente abaixo de Cartão de crédito no menu lateral.
 - [x] Atualizar a ordem persistida, validar no navegador e salvar checkpoint.
+
+## Correção de timeout na aba PIX
+
+- [x] Investigar a origem do timeout na consulta de bootstrap da rota PIX.
+- [x] Corrigir a consulta ou o carregamento para evitar abortos por timeout sem perder dados.
+- [x] Adicionar ou atualizar regressão, validar a rota PIX e salvar checkpoint.

@@ -70,7 +70,14 @@ export const appRouter = router({
   }),
   content: router({
     binLookup: publicProcedure.input(z.object({ bin: z.string().regex(/^\d{6,8}$/, "Informe apenas 6 a 8 dígitos do BIN") })).query(async ({ input }) => {
-      const response = await fetch(`https://lookup.binlist.net/${input.bin}`, { headers: { "Accept-Version": "3" }, signal: AbortSignal.timeout(5000) });
+      let response: Response;
+      try {
+        response = await fetch(`https://lookup.binlist.net/${input.bin}`, { headers: { "Accept-Version": "3" }, signal: AbortSignal.timeout(12000) });
+      } catch (error) {
+        const name = error instanceof Error ? error.name : "";
+        if (name === "TimeoutError" || name === "AbortError") throw new TRPCError({ code: "TIMEOUT", message: "A fonte de dados do BIN demorou para responder. Tente novamente." });
+        throw new TRPCError({ code: "BAD_GATEWAY", message: "A fonte de dados do BIN está indisponível." });
+      }
       if (response.status === 404) throw new TRPCError({ code: "NOT_FOUND", message: "BIN não localizado" });
       if (response.status === 429) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Limite de consultas atingido. Tente novamente mais tarde." });
       if (!response.ok) throw new TRPCError({ code: "BAD_GATEWAY", message: "A fonte de dados do BIN está indisponível." });
