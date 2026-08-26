@@ -18,6 +18,7 @@ describe("parseRoute", () => {
     ["/painel", "painel"],
     ["/admin", "admin"],
     ["/calculadora", "calculadora"],
+    ["/bin", "bin"],
     ["/noticias", "noticias"],
     ["/pix", "pix"],
   ])("restaura %s como %s", (path, view) => {

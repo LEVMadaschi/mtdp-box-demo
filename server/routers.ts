@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
@@ -17,8 +18,9 @@ const defaultNavigation = [
   { itemKey: "ted", label: "TED", icon: "landmark", route: "ted", displayOrder: 3, visible: 1 },
   { itemKey: "cartao", label: "Cartão de crédito", icon: "card", route: "cartao", displayOrder: 4, visible: 1 },
   { itemKey: "calculadora", label: "Calculadora", icon: "calculator", route: "calculadora", displayOrder: 5, visible: 1 },
-  { itemKey: "noticias", label: "Notícias", icon: "news", route: "noticias", displayOrder: 6, visible: 1 },
-  { itemKey: "admin", label: "Admin", icon: "shield", route: "admin", displayOrder: 7, visible: 1 },
+  { itemKey: "bin", label: "Checkagem BIN", icon: "bin", route: "bin", displayOrder: 6, visible: 1 },
+  { itemKey: "noticias", label: "Notícias", icon: "news", route: "noticias", displayOrder: 7, visible: 1 },
+  { itemKey: "admin", label: "Admin", icon: "shield", route: "admin", displayOrder: 8, visible: 1 },
 ];
 
 const defaultBanks = ["Itaú", "Santander", "Nubank", "PicPay", "Mercado Pago", "Mercantil", "Bradesco", "Inter", "Banco do Brasil", "Caixa", "Sicoob", "PagBank", "C6 Bank", "Sicredi", "Neon", "Porto Seguro", "BV", "BTG", "XP", "Safra", "Banestes", "Banrisul", "Cresol", "PAN", "Digio", "Next", "Agibank", "99 Pay", "BRB"];
@@ -67,6 +69,14 @@ export const appRouter = router({
     }),
   }),
   content: router({
+    binLookup: publicProcedure.input(z.object({ bin: z.string().regex(/^\d{6,8}$/, "Informe apenas 6 a 8 dígitos do BIN") })).query(async ({ input }) => {
+      const response = await fetch(`https://lookup.binlist.net/${input.bin}`, { headers: { "Accept-Version": "3" }, signal: AbortSignal.timeout(5000) });
+      if (response.status === 404) throw new TRPCError({ code: "NOT_FOUND", message: "BIN não localizado" });
+      if (response.status === 429) throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Limite de consultas atingido. Tente novamente mais tarde." });
+      if (!response.ok) throw new TRPCError({ code: "BAD_GATEWAY", message: "A fonte de dados do BIN está indisponível." });
+      const data = await response.json() as Record<string, any>;
+      return { bin: input.bin, scheme: data.scheme ?? null, brand: data.brand ?? null, type: data.type ?? null, prepaid: data.prepaid ?? null, number: data.number ?? null, country: data.country ?? null, bank: data.bank ?? null };
+    }),
     bootstrap: publicProcedure.query(async () => {
       const [settings, navigation, pdfAssets] = await Promise.all([listSettings(), listNavigation(), listMediaAssets()]);
       const settingMap = Object.fromEntries(settings.map((item) => [item.settingKey, item.settingValue]));

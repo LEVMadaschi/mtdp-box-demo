@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { resolvePixProvider } from "@shared/pix-routing";
 import Home, { Sidebar } from "./pages/Home";
 
-export type ViewKey = "painel" | "pix" | "pix-providers" | "pix-pdf" | "boleto" | "boleto-banks" | "boleto-providers" | "ted" | "ted-banks" | "ted-providers" | "cartao" | "cartao-banks" | "cartao-providers" | "module-pdf" | "calculadora" | "noticias" | "admin";
+export type ViewKey = "painel" | "pix" | "pix-providers" | "pix-pdf" | "boleto" | "boleto-banks" | "boleto-providers" | "ted" | "ted-banks" | "ted-providers" | "cartao" | "cartao-banks" | "cartao-providers" | "module-pdf" | "calculadora" | "bin" | "noticias" | "admin";
 type ModuleKey = "boleto" | "ted" | "cartao";
 
 function formatNewsPreviewDate(value: string) {
@@ -26,6 +26,7 @@ export function parseRoute(path: string, data: any): RouteState {
   if (cleanPath === "/" || cleanPath === "/painel") return { view: "painel" };
   if (cleanPath === "/pix") return { view: "pix" };
   if (cleanPath === "/calculadora") return { view: "calculadora" };
+  if (cleanPath === "/bin") return { view: "bin" };
   if (cleanPath === "/noticias") return { view: "noticias" };
   if (cleanPath === "/admin") return { view: "admin" };
 
@@ -129,6 +130,7 @@ export default function App() {
     else if ((module === "boleto" || module === "ted" || module === "cartao") && (next.endsWith("-banks") || next === module)) url = `/${module}`;
     else if ((module === "boleto" || module === "ted" || module === "cartao") && next.endsWith("-providers") && bank) url = `/${module}/${encodeURIComponent(bank)}`;
     else if (next === "module-pdf" && bank && providerRoute) url = `/${module}/${encodeURIComponent(bank)}/${encodeURIComponent(providerRoute)}`;
+    else if (next === "bin") url = "/bin";
     else if (next !== "painel") url = `/${next}`;
     window.history.pushState({}, "", url);
   };

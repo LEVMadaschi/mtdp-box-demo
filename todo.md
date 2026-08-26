@@ -895,3 +895,11 @@
 - [x] Adicionar o provedor PAGTREE a todos os bancos da aba PIX com limite de 2.500 USD por transação e ilimitado por dia.
 - [x] Associar o PDF “Como Gerar” Pagtree e manter o “Como Pagar” correspondente de cada banco.
 - [x] Validar os vínculos, a rota pública e salvar checkpoint.
+
+## Consulta BIN de cartões
+
+- [x] Definir a fonte de dados da consulta BIN/IIN e configurar eventual credencial.
+- [x] Criar a aba de consulta com validação para aceitar somente 6 a 8 dígitos.
+- [x] Exibir banco/emissor, bandeira, país, tipo e nível quando retornados pela fonte.
+- [x] Adicionar estados de erro, dados não encontrados e aviso para nunca inserir o número completo do cartão.
+- [x] Criar testes, validar no navegador e salvar checkpoint.
