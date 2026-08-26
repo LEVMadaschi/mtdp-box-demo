@@ -903,3 +903,8 @@
 - [x] Exibir banco/emissor, bandeira, país, tipo e nível quando retornados pela fonte.
 - [x] Adicionar estados de erro, dados não encontrados e aviso para nunca inserir o número completo do cartão.
 - [x] Criar testes, validar no navegador e salvar checkpoint.
+
+## Reordenação da Checkagem BIN
+
+- [x] Posicionar Checkagem BIN imediatamente abaixo de Cartão de crédito no menu lateral.
+- [x] Atualizar a ordem persistida, validar no navegador e salvar checkpoint.

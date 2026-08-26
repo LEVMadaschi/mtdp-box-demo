@@ -17,8 +17,8 @@ const defaultNavigation = [
   { itemKey: "boleto", label: "BOLETO", icon: "receipt", route: "boleto", displayOrder: 2, visible: 1 },
   { itemKey: "ted", label: "TED", icon: "landmark", route: "ted", displayOrder: 3, visible: 1 },
   { itemKey: "cartao", label: "Cartão de crédito", icon: "card", route: "cartao", displayOrder: 4, visible: 1 },
-  { itemKey: "calculadora", label: "Calculadora", icon: "calculator", route: "calculadora", displayOrder: 5, visible: 1 },
-  { itemKey: "bin", label: "Checkagem BIN", icon: "bin", route: "bin", displayOrder: 6, visible: 1 },
+  { itemKey: "bin", label: "Checkagem BIN", icon: "bin", route: "bin", displayOrder: 5, visible: 1 },
+  { itemKey: "calculadora", label: "Calculadora", icon: "calculator", route: "calculadora", displayOrder: 6, visible: 1 },
   { itemKey: "noticias", label: "Notícias", icon: "news", route: "noticias", displayOrder: 7, visible: 1 },
   { itemKey: "admin", label: "Admin", icon: "shield", route: "admin", displayOrder: 8, visible: 1 },
 ];
@@ -49,7 +49,7 @@ export function normalizePaymentModules(input: Record<string, any>) {
   }));
 }
 function readPaymentModules(value: string | undefined) { return normalizePaymentModules(readJsonSetting<Record<string, any>>(value, defaultPaymentModules)); }
-const navigationRank: Record<string, number> = { painel: 0, pix: 1, boleto: 2, ted: 3, cartao: 4, calculadora: 5, noticias: 6, admin: 7 };
+const navigationRank: Record<string, number> = { painel: 0, pix: 1, boleto: 2, ted: 3, cartao: 4, bin: 5, calculadora: 6, noticias: 7, admin: 8 };
 function orderNavigation(items: any[]) { return [...items].sort((a, b) => (navigationRank[a.route] ?? 99) - (navigationRank[b.route] ?? 99)); }
 function readJsonSetting<T>(value: string | undefined, fallback: T): T { if (!value) return fallback; try { return JSON.parse(value) as T; } catch { return fallback; } }
 const providerPdfSchema = z.object({ title: z.string().max(240).optional(), subtitle: z.string().max(2000).optional(), documentName: z.string().max(1000).optional(), generateDocumentName: z.string().max(1000).optional(), payDocumentName: z.string().max(1000).optional(), fillDataDocumentName: z.string().max(1000).optional(), virtualDocumentName: z.string().max(1000).optional(), travelNoticeDocumentName: z.string().max(1000).optional(), provider: z.string().max(160).optional(), transaction: z.string().max(120).optional(), day: z.string().max(120).optional(), priority: z.string().max(80).optional(), calloutTitle: z.string().max(240).optional(), calloutText: z.string().max(1000).optional() }).optional();

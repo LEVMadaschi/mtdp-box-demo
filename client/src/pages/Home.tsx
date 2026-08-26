@@ -33,8 +33,8 @@ const menu = [
   { id: "boleto", label: "Boleto", icon: Receipt },
   { id: "ted", label: "TED", icon: Landmark },
   { id: "cartao", label: "Cartão de crédito", icon: CreditCard },
-  { id: "calculadora", label: "Calculadora", icon: Calculator },
   { id: "bin", label: "Checkagem BIN", icon: KeyRound },
+  { id: "calculadora", label: "Calculadora", icon: Calculator },
   { id: "noticias", label: "Notícias", icon: Newspaper },
   { id: "admin", label: "Admin", icon: ShieldCheck },
 ] as const;
