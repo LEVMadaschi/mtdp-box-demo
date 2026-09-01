@@ -922,9 +922,9 @@
 
 ## Remoção de PDF: Como Pagar Boleto Itaú
 
-- [ ] Localizar o ativo e as associações do PDF “Como Pagar Boleto Itaú”.
-- [ ] Excluir o arquivo da biblioteca e limpar referências em BOLETO.
-- [ ] Validar a ausência do arquivo no Admin e no fluxo público.
+- [x] Localizar o ativo e as associações do PDF “Como Pagar Boleto Itaú”.
+- [x] Excluir o arquivo da biblioteca e limpar referências em BOLETO.
+- [x] Validar a ausência do arquivo no Admin e no fluxo público.
 
 ## Gerenciamento PDF no Admin
 
