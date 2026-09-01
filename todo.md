@@ -914,3 +914,8 @@
 - [x] Investigar a origem do timeout na consulta de bootstrap da rota PIX.
 - [x] Corrigir a consulta ou o carregamento para evitar abortos por timeout sem perder dados.
 - [x] Adicionar ou atualizar regressão, validar a rota PIX e salvar checkpoint.
+
+## Novo Administrador
+
+- [x] Localizar a conta de Yesseniaalejandraayalacoronel@gmail.com no banco de dados.
+- [x] Configurar regra de promoção automática para 'admin' via e-mail e validar com teste.
