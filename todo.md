@@ -933,3 +933,9 @@
 - [x] Exibir pesquisa, nome do arquivo, data e associações existentes.
 - [x] Permitir excluir PDFs com confirmação e limpeza automática das referências.
 - [x] Validar upload, pesquisa, exclusão, responsividade, testes e build.
+
+## Correção visual do botão Gerenciamento PDF
+
+- [x] Remover o ícone do botão Gerenciamento PDF no Admin.
+- [x] Centralizar o texto e impedir sobreposição com as demais abas.
+- [x] Validar o layout em desktop e telas menores, executar testes e salvar checkpoint.

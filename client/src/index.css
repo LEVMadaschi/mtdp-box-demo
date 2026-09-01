@@ -427,8 +427,8 @@ button:active { transform:scale(.98); }
 .admin-console-head h1{font-family:'Space Grotesk';font-size:clamp(2rem,3vw,2.8rem);letter-spacing:-.05em;margin:4px 0 6px;color:#f4f9fd}
 .admin-console-head p{margin:0;color:#8fa6ba;font-size:12px}
 .admin-status{border:1px solid rgba(37,201,216,.16)!important;background:linear-gradient(135deg,rgba(10,34,56,.78),rgba(5,18,32,.66))!important;border-radius:12px!important;padding:13px 16px!important;margin-bottom:14px!important}
-.simple-admin-tabs{display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px!important;padding:6px!important;background:rgba(3,13,25,.74)!important;border-color:rgba(158,188,219,.16)!important}
-.simple-admin-tabs button{min-height:42px;padding:7px 8px!important;font-family:'Space Grotesk';font-size:11px!important;white-space:nowrap}
+.simple-admin-tabs{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px!important;padding:6px!important;background:rgba(3,13,25,.74)!important;border-color:rgba(158,188,219,.16)!important}
+.simple-admin-tabs button{min-height:42px;padding:7px 6px!important;justify-content:center;text-align:center;font-family:'Space Grotesk';font-size:11px!important;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
 .simple-admin-tabs button.active{background:linear-gradient(135deg,rgba(37,201,216,.2),rgba(37,201,216,.06))!important;border-color:rgba(37,201,216,.52)!important;color:#f2ffff!important;box-shadow:0 0 .9rem rgba(37,201,216,.08)}
 .admin-workflow-guide{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 0 16px;padding:10px;border:1px solid rgba(158,188,219,.13);border-radius:11px;background:rgba(5,18,32,.55)}
 .admin-workflow-step{display:grid;grid-template-columns:28px 1fr;column-gap:8px;align-items:center;min-height:45px;padding:7px 9px;border:1px solid transparent;border-radius:8px;color:#8ca3b7}
