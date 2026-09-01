@@ -919,3 +919,17 @@
 
 - [x] Localizar a conta de Yesseniaalejandraayalacoronel@gmail.com no banco de dados.
 - [x] Configurar regra de promoção automática para 'admin' via e-mail e validar com teste.
+
+## Remoção de PDF: Como Pagar Boleto Itaú
+
+- [ ] Localizar o ativo e as associações do PDF “Como Pagar Boleto Itaú”.
+- [ ] Excluir o arquivo da biblioteca e limpar referências em BOLETO.
+- [ ] Validar a ausência do arquivo no Admin e no fluxo público.
+
+## Gerenciamento PDF no Admin
+
+- [x] Criar uma seção independente chamada “Gerenciamento PDF” no Admin.
+- [x] Permitir adicionar PDFs à biblioteca com feedback de envio.
+- [x] Exibir pesquisa, nome do arquivo, data e associações existentes.
+- [x] Permitir excluir PDFs com confirmação e limpeza automática das referências.
+- [x] Validar upload, pesquisa, exclusão, responsividade, testes e build.
