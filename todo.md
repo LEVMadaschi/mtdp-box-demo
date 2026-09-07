@@ -942,6 +942,6 @@
 
 ## Remoção de botão em App.tsx
 
-- [ ] Identificar e remover o botão marcado com "delet this" em App.tsx.
-- [ ] Validar que a navegação e o layout não foram quebrados.
+- [x] Identificar e remover o botão marcado com "delet this" em App.tsx.
+- [x] Validar que a navegação e o layout não foram quebrados.
 *** End Patch
