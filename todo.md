@@ -939,3 +939,9 @@
 - [x] Remover o ícone do botão Gerenciamento PDF no Admin.
 - [x] Centralizar o texto e impedir sobreposição com as demais abas.
 - [x] Validar o layout em desktop e telas menores, executar testes e salvar checkpoint.
+
+## Remoção de botão em App.tsx
+
+- [ ] Identificar e remover o botão marcado com "delet this" em App.tsx.
+- [ ] Validar que a navegação e o layout não foram quebrados.
+*** End Patch
