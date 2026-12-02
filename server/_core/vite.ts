@@ -6,13 +6,14 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import viteConfig from "../../vite.config";
 
-export async function setupVite(app: Express, server: Server, port: number) {
+export async function setupVite(app: Express, server: Server) {
   const serverOptions = {
     middlewareMode: true,
-    // Express is also the WebSocket server. Tell the browser the public port;
-    // otherwise Vite falls back to its standalone default (5173), which is not
-    // exposed by the WebDev proxy.
-    hmr: { server, clientPort: port },
+    // The WebDev HTTP proxy does not reliably tunnel Vite's HMR WebSocket.
+    // Disable HMR in middleware mode to prevent the browser from attempting a
+    // connection that is immediately closed. File changes still restart the
+    // development server through the project's watcher.
+    hmr: false,
     allowedHosts: true as const,
   };
 
@@ -41,7 +42,13 @@ export async function setupVite(app: Express, server: Server, port: number) {
         `src="/src/main.tsx"`,
         `src="/src/main.tsx?v=${nanoid()}"`
       );
-      const page = await vite.transformIndexHtml(url, template);
+      // HMR is disabled because the WebDev proxy closes its WebSocket. Vite
+      // may still inject /@vite/client in middleware mode, so remove only
+      // that optional client script while keeping all other HTML transforms.
+      const page = (await vite.transformIndexHtml(url, template)).replace(
+        /\s*<script[^>]+src=["']\/\@vite\/client["'][^>]*><\/script>/gi,
+        ""
+      );
       res.status(200).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);
